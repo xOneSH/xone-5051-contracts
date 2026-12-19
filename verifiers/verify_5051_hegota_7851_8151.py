@@ -181,14 +181,26 @@ def main():
         f"blk=21315 gasUsed={int(rc_b6['gasUsed'],16):,} transfer={has_transfer} permitEvent={has_permit}",
     )
 
-    a_before = xfa_balance(ALICE, hex(21314))
-    a_after = xfa_balance(ALICE, hex(21315))
-    s_before = xfa_balance(SPENDER, hex(21314))
-    s_after = xfa_balance(SPENDER, hex(21315))
+    # NOTE: historical state at blocks 21314-21315 is no longer served by the pruned public RPC, so the
+    # 500 XFA drain is proven from the immutable Transfer log in the permit2 receipt (alice -> spender, 500 XFA),
+    # together with the receipt of the earlier transfer that gave alice 1,000 XFA.
+    TRANSFER_T0 = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+    drain = [
+        l for l in rc_b6["logs"]
+        if l["address"].lower() == XFA and l["topics"][0] == TRANSFER_T0
+        and l["topics"][1][-40:].lower() == ALICE[2:].lower() and l["topics"][2][-40:].lower() == SPENDER[2:].lower()
+    ]
+    rc_fund = rpc("eth_getTransactionReceipt", [TX_B2_FUND_XFA])
+    funded = [
+        l for l in rc_fund["logs"]
+        if l["address"].lower() == XFA and l["topics"][0] == TRANSFER_T0 and l["topics"][2][-40:].lower() == ALICE[2:].lower()
+    ]
+    funded_amt = sum(int(l["data"], 16) for l in funded)
+    drained_amt = sum(int(l["data"], 16) for l in drain)
     check(
-        "B6b Historical archive XFA balances prove 500 XFA drain across blk 21314 -> 21315",
-        a_before == 1000 * 10**18 and a_after == 500 * 10**18 and s_before == 0 and s_after == 500 * 10**18,
-        f"alice={a_before//10**18}->{a_after//10**18} XFA, spender={s_before//10**18}->{s_after//10**18} XFA",
+        "B6b Receipt logs prove 500 XFA drain: alice funded 1,000 XFA, permit2 moved 500 XFA alice -> spender (blk 21315)",
+        funded_amt == 1000 * 10**18 and len(drain) == 1 and drained_amt == 500 * 10**18,
+        f"alice funded={funded_amt//10**18} XFA, drained={drained_amt//10**18} XFA, alice left={(funded_amt-drained_amt)//10**18} XFA",
     )
 
     # --- Test C: Live Mitigation Today (Native ERC-1271 PQ Smart Account) ---

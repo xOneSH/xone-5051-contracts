@@ -236,6 +236,21 @@ Manifest: [`deployments/wave13.json`](deployments/wave13.json)
 | `EIP-1167 cloneB` | `0x018869cd04cf9add119a62926ebdc7f8e231b016` | `0x518d7e5e76caca03fd67231d41fa1766ceb3e51801a7408a244b6cd041604895` | 26157 | EIP-1167 cloneB created by BeaconCloneFactory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
 | `EIP-1167 cloneC` | `0xe27d508aa6e2eaef962853d6b86fae4071d45c14` | `0x2dcd8cd65d4dd1fa1b5769ec46160012799837345c263c84dd9b14c2cb89cd76` | 26159 | EIP-1167 cloneC created by BeaconCloneFactory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
 
+## Wave 14: EIP-7851 and EIP-8151 live, EIP-7702 tx.origin reentrancy, ERC-8801 crypto-agile PQ account, ERC-8547 action-log anchors
+
+Manifest: [`deployments/wave14.json`](deployments/wave14.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `SelfDelegateHelper` | `0x58491e9a51ae2b50e3d284da480510e412017f67` | `0x8e222b216f54167bf01aae0ec619b84c3211ce471832505c763dc45ae2081c2b` | 26998 | EIP-7851 SETSELFDELEGATE helper (4 B runtime 0x600035a7) | raw init code `0x63600035a76000526004601cf3` (4 B runtime `0x600035a7`) |
+| `PQ7851Account` | `0x7db645b966da3b0af1a08dfbd45a6026e3fa173b` | `0x445534c20537d751159c49d160f6890e94b2ef5e3b0b7d37fd143713fefc6e01` | 26999 | EIP-7851 / EIP-8151 PQ account implementation (0xef0100 -> 0xef0101, ERC-1271 ML-DSA-65, Bogota vouching) | [`contracts/wave14/Wave14.sol`](contracts/wave14/Wave14.sol) |
+| `Wave14GaslessToken` | `0xf89e84498ac42e893fdf2b691aaae00350e7dc66` | `0xa974a07d684ba18095d44f8a3e90d57da5641b9d26af2fc38cef2cf48b8fa5be` | 27001 | ERC-2612 permit / ERC-3009 / Permit2 / ERC-1271 gasless token | [`contracts/wave14/Wave14.sol`](contracts/wave14/Wave14.sol) |
+| `UnupgradeableMultisig` | `0xe80157ba7fe315da6eb876561096d46a9d5e6b04` | `0x32d7c349382233fb45133b983f1d10295b07fe90641f383a7892498437eb6c91` | 27003 | Unupgradeable ECDSA multisig using legacy ecrecover (EIP-8151 vouching target) | [`contracts/wave14/Wave14.sol`](contracts/wave14/Wave14.sol) |
+| `VulnerableOriginVault` | `0x380e6f363eed8fb90d03b2263a4c131ac759bb23` | `0x8fd5f4eeee77bc57053a3ff9a0422a56b2b2e2ac12ed824c6250092b34ac4dcc` | 27176 | Vault guarded by tx.origin == msg.sender | [`contracts/wave14/Wave14.sol`](contracts/wave14/Wave14.sol) |
+| `SafeReentrancyVault` | `0xb71b215e058814a30b7bd17f475022f562cedab3` | `0x46d5408bdd13e56aaca27e7d6e64b3643d2d345ecc103607da3d977bc08a1a8c` | 27177 | Vault guarded by EIP-1153 transient reentrancy lock | [`contracts/wave14/Wave14.sol`](contracts/wave14/Wave14.sol) |
+| `Reentering7702Attacker` | `0x92410c0a5c2a27b4039606eba0638f2a6fc02837` | `0xfa0ce705eea51bf568387f4cd212f4298ac58f3c3cbf275445d96f9eb98d4436` | 27178 | EIP-7702 delegate that re-enters on receive() | [`contracts/wave14/Wave14_T234.sol`](contracts/wave14/Wave14_T234.sol) |
+| `ERC8801And8547Account` | `0xe9a5f19e7957758e58925f975baa819b218486b6` | `0xc6b39872bc1b46c3df0aa1d55c7ba820141288d228f687cad85bd71aef9bd591` | 27568 | ERC-8801 crypto-agile PQ account (0x0113 / 0x0115) + ERC-8547 action-log Merkle anchor (pure Yul, 713 B) | [`contracts/wave14/ERC8801And8547.yul`](contracts/wave14/ERC8801And8547.yul) |
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -269,4 +284,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 146** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 154** (plus the accounts referenced by the Hegota probe).

@@ -1,0 +1,16 @@
+{
+  "name": "xone-5051-ts-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:5051": "node run_ts_sdk.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5",
+    "viem": "^2.21.54"
+  }
+}

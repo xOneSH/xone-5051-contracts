@@ -173,6 +173,47 @@ Manifest: [`deployments/wave10.json`](deployments/wave10.json)
 | `RoyaltyMarketplace` | `0xdcec3209f28bec83063b764a4ce09c019fd69c89` | `0x8381a23564de4eda76586bcf9475c9eaf140128ee93d09b66c33d145970a7042` | 23981 | Royalty marketplace | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
 | `BatchDisperse` | `0xde08191777a79e0f15706190a2ab34e46ce5dd2d` | `0xc409dfebfe9781b3ff84aa6c90aca86235216ca03a1eebd2e449901ba9a9d3c1` | 23982 | Batch disperse | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
 
+## Wave 11: Concentrated liquidity AMM, clearing Dutch auction, PQ Merkle airdrop, covered calls, PQ trade escrow, ERC-4626 aggregator, TypeScript SDK
+
+Manifest: [`deployments/wave11.json`](deployments/wave11.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `CLMMToken0` | `0x34bcf204b8d9dc5dcc324963c905910ef0a5d9d7` | `0x19c0abf4c03b6c7b2348c6dde7c3ebc9889418655531d14b0e7f9b2cfadca9f7` | 24439 | Concentrated liquidity AMM token 0 | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `CLMMToken1` | `0xaa7aa8e4d8705c5e1ab55959e077d45c02a32614` | `0xc16d49f70e25a0482f3f6188cc327eb78cf329bba13de8e6e5c2e3b6215c5351` | 24440 | Concentrated liquidity AMM token 1 | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `ConcentratedPool` | `0x1ae681e5b93835b6ed3311f6ba3514b98232e064` | `0xba962c8881a447f2242b66e282d4ec318dfcbbf0a4f8ac7cb8954a41daacbf60` | 24441 | Uniswap v3-style concentrated liquidity pool | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `ClearingDutchAuction` | `0x38afade79404b9d894c85a0cceae6617a61f5ef5` | `0x4445397c734c0da438cd70bc59cc77fe6d2f5bb89ec8c68472c6b66c6419a7f1` | 24463 | Uniform clearing-price Dutch auction | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `AirdropToken` | `0xac3ce39e78a829187233d5d49881119b94fa0efc` | `0xd86b33843dba125a31fe26537db08e242d242906dc2ef92881aaf821bda7e8ad` | 24475 | Merkle airdrop token | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `PQMerkleDistributor` | `0xa7825a41e66b6d1417f9743a31df7e37ba77ac31` | `0x27aa8cdcbe96324cc54d6d0d657df47b936d5c4d72c51ab28259a961e049fb1f` | 24476 | Merkle airdrop with ML-DSA-65 delegated claim (0x0113) | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `CoveredCallVault` | `0xaa10b167956274d1025e86dcfb1ef714995bc58b` | `0xe9e86e846483cbd2e3fa7163bc12a2b8bf457ce484324f03f4c44c6319767f43` | 24484 | European covered call vault | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `TradeFinancePQEscrow` | `0x7f24a72fa7b2f7efaf92b3b20c8d16b817f18538` | `0x427220dc952c19c06cce24c6cf2cc069add2458605290598f2f3f04cfc8e47c8` | 24501 | Trade finance escrow with ML-DSA-65 arbiter award (0x0113) | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `VaultUSDC` | `0x08f0e3c3d7b208f248447809263b55bc779c2e54` | `0x26cf24fe5882557f6df4f321eb5c4d3c41d822bfdf716d361d7425d39e546358` | 24508 | ERC-4626 vault underlying token | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `MockYieldStrategyA` | `0xa9175af3919c8d5d2251a92384f4eae4709f78b2` | `0x3132f77837a24b02a04f503784deb9622ce4a93b58cb327cc491be887ba09af4` | 24509 | Yield strategy A | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `MockYieldStrategyB` | `0xd2f8437058789b8c13bd19c8bcfbe02b52c8acb3` | `0x61a72eef9cd15585556c66ee7d68c3a4c50c88a193e999ec1217ea3444d8170d` | 24511 | Yield strategy B | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `MultiStrategyERC4626Vault` | `0x367f9ffb4b511f509d5ca2f3c407cc3cccd57388` | `0x0b77c9866d714b1a42081753eb026cb113b03074b1455a7e42771d58ca3fc1c4` | 24512 | ERC-4626 multi-strategy vault (virtual-offset inflation defense) | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+| `TSCounterBox` | `0xfe8bc16c3e3fad6b5a63c4c723a7f60f2ffd8ee7` | `0x1d3316d80ae21c891d6a016ec09b524b859ee1b87a5ebb7736e412b05b42160d` | 24553 | TypeScript SDK counter (deployed with ethers v6) | [`contracts/wave11/Wave11.sol`](contracts/wave11/Wave11.sol) |
+
+## Wave 12: ERC-5192 soulbound, PQ EAS attestations, ERC-6909, EIP-1153 hook pool, HTLC, Vickrey auction, PT/YT, batch SVG NFT, web3.py
+
+Manifest: [`deployments/wave12.json`](deployments/wave12.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `SoulboundCredential5192` | `0xb2e0944bb2d08030de6fcc0f8e1455ea55908f9a` | `0x0f55107f396c7669be553e3964ecc120ceb80673fb6281c7c5e14a82e89fbc91` | 25019 | ERC-5192 soulbound credential | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `PQEASRegistry` | `0x1c6d9b470b564d0358d79dcf01bdf6b03bd0d919` | `0x97a38f42e084af2ef8ab13241d20a91fa600a79d548eaeb30f4e5f09e87cc769` | 25020 | PQ attestation registry (ML-DSA-65 via 0x0113) | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `ERC6909MultiToken` | `0x704022410c58962fba0a4eaffa012b9d584f77ac` | `0x03edcf72e65ad7effced31e75f123eb90575d6dbc9b47f5d83ab669a9ae30aad` | 25029 | ERC-6909 multi-token | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `DynamicFeeHook` | `0x6c45ecf11e58a41e06691cbfadce62b361c4fb82` | `0x1007e3f8bcba2ca64a16a049cbd6be378eb6a1e99bb10a4ce4b7360927d2f989` | 25031 | Dynamic fee swap hook | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `SingletonHookPool` | `0xae1e22f29e73a73e3f801c6967f40757c2cf93a7` | `0xe9e1f895c6917319c5108804589f825e0de4f2e78c3296058164d3cfba260a35` | 25032 | Singleton pool with hooks and EIP-1153 transient storage | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `FlashAccountingRouter` | `0x79df26a007cbcb15f92d150a3619ca328b8b0168` | `0x3877bde15a80dedb25ab992ef7a9323c098be07a7a475022c8eef2c65271f64e` | 25094 | Flash-accounting unlock router | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `HTLCAtomicSwap` | `0x4ea67019058aa1b374f386280b2344ac902f022b` | `0xe7f31fe2fcfed3f5095db843f8f7cf2b513311b98ec46e444ba3fa87033117ba` | 25107 | HTLC atomic swap | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `VickreyAuction` | `0x7fabb43b3b06d69f6bedff78fcedf2be1bae33a0` | `0xac6bbee0b84aa94d4de0e3a8b592ec7ab7d7ce26a5cf06824d58a3476748cdd9` | 25118 | Vickrey second-price auction | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `PTYTUnderlying` | `0x113ac3a3f8983c0e2a639dff965a3fd0561d316c` | `0x244f743abb98f8701059a30115902b54ee258fb95207b9678be27d526403c990` | 25191 | PT/YT underlying token | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `PrincipalToken` | `0x0a7eb5afd176adcf6fe376651f546150d077703e` | `0x6b605988da8517774ccf66ac1458f84f16914a8c2be40b0f71cf318233b5d69d` | 25192 | Principal token (PT) | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `YieldToken` | `0x909dfb0ba56857da74da127742a67e3953e15b18` | `0xf3b22eba2165646aa75a2cee9eaf8c29259130b84da0206c9fb00a67790ffb5b` | 25193 | Yield token (YT) | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `YieldBearingVault` | `0x80908cb3fea1bf06bbb9fb2931af0fae4af5dff1` | `0xb7c6e037974174efeba219474c9be4c305e6d5338b626c8e53d07ffb838d7039` | 25194 | Yield-bearing vault | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `PTYTTokenizer` | `0xea1bb09bbbbac66bc300482a8e1278b129bb4b14` | `0x9a61ca6975d403a9e7e4cd812cffca61809a6a54729def0625c7e0818cda1fc0` | 25195 | Pendle-style PT/YT tokenizer | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+| `PQBatchSVGNFT` | `0xfe19042075ef04bf9a764883ddc9b6fba138931f` | `0xb29bb7d53925010f7b94200445d698f499da8f7d47e383c9f0baac875ce53e83` | 25210 | Consecutive batch-mint on-chain SVG NFT with ML-DSA-65 voucher (0x0113) | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -206,4 +247,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 104** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 131** (plus the accounts referenced by the Hegota probe).

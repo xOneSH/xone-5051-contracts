@@ -214,6 +214,28 @@ Manifest: [`deployments/wave12.json`](deployments/wave12.json)
 | `PTYTTokenizer` | `0xea1bb09bbbbac66bc300482a8e1278b129bb4b14` | `0x9a61ca6975d403a9e7e4cd812cffca61809a6a54729def0625c7e0818cda1fc0` | 25195 | Pendle-style PT/YT tokenizer | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
 | `PQBatchSVGNFT` | `0xfe19042075ef04bf9a764883ddc9b6fba138931f` | `0xb29bb7d53925010f7b94200445d698f499da8f7d47e383c9f0baac875ce53e83` | 25210 | Consecutive batch-mint on-chain SVG NFT with ML-DSA-65 voucher (0x0113) | [`contracts/wave12/Wave12.sol`](contracts/wave12/Wave12.sol) |
 
+## Wave 13: PQ Send with Undo vault, hybrid 2-of-3 PQ treasury, subscription billing, bonding curve AMM, EIP-1167 beacon clones, Go client
+
+Manifest: [`deployments/wave13.json`](deployments/wave13.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `PQReversibleVault` | `0x3caeeee5d03510060afc8968ca4de4db9f41ac08` | `0x131f4ce26b6e413a5508ce61020b8f290595324a95a5ea7020a63b8de924e52a` | 25693 | PQ Send with Undo vault (ML-DSA-65 clawback via 0x0113) | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `HybridPQTreasury` | `0x0b64fcc5cc9e50161233b44fe8f349a2152d9baf` | `0x72b27232c1e24911cdaa9b0628e7224a4edff639512a47e4164b154bd8da97f3` | 25708 | Hybrid 2-of-3 PQ treasury (0x0113 ML-DSA-65 + 0x0115 SLH-DSA-128s) | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `SubBillingToken` | `0x899e1399ff158233c58beeaa0e97da4c049cf866` | `0xd89d578ec216cb7cd4f427333c805faa98b285923830c053f01282ebd875d4aa` | 25774 | Subscription billing token (sbUSD) | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `SubscriptionBilling` | `0xbfab6001e7b1c94d6f1f1dc4061d1bcf697267b4` | `0x1a45f7a8484a313ddb25043fedad0b4dd557ae5642cd719cf0633196dd4e316f` | 25775 | On-chain subscription and pull-payment billing | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `LaunchToken` | `0xf53ce5d43234d0256024c493082b7b5d23792cbb` | `0x21b3303c8cee4236dd596f78c0dc69275f4b37dd88d1898e88f3696266b9b2ee` | 25795 | Bonding curve launch token | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `CurveAMM` | `0xff99af4186be6e021d8be53f7323bb74cdde9134` | `0x46cd86e89a3a3d9759002995d9247c9a063df2b257c82ce80c85ae942c7c7a19` | 25979 | Constant-product AMM after graduation | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `BondingCurveLaunchpad` | `0x02bf482b221bc6403ea89263dd27269e04e0d1ba` | `0x3cab567af488c9ccfbbc78381d4e6a0c1c04e601c0dea152aa63571c3c45e6c6` | 25980 | Bonding curve launchpad with auto-graduation | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `CounterImplV1` | `0xefc8ce1e533f0d60387d075cac696be36132a161` | `0x9a5512054e1557d78b756df54c4d85221a7826c86780797659b0f30f3ded6dfc` | 26064 | Beacon implementation V1 (+1) | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `CounterImplV2` | `0xe6b6a846903f61711e1f0dedcf4c5eaa3f86ebb1` | `0xc314db657b7f2462a80088d713918828a9002a06d695470f1dc0088a621f2e38` | 26150 | Beacon implementation V2 (+10) | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `UpgradeableBeacon` | `0xfacdfe9e21ec154372a9ce6fef25a404c24c972d` | `0xdb6e54c93543ab12cdea6c6e80aab1d9db7e2c0419a1068039d593fcded91133` | 26151 | ERC-1967 UpgradeableBeacon | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `BeaconProxy` | `0xf9bf35fa468299bc83a4de3183c72d730b377c86` | `0x0a9586a7c36e665245e588e701157d41aa2aa55a2f9394508474958048c4bcb9` | 26152 | Beacon proxy | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `BeaconCloneFactory` | `0xf039c15497b440ba0c1227c4f5e03ba75a6850d5` | `0x67c214ab83ae1bc21cdedafda0410a867ab69ccbfb843dcc053311b0a26767a5` | 26154 | EIP-1167 beacon clone factory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `EIP-1167 cloneA` | `0x3d46d46cbbd5682bf7866fff4511b2dc94737108` | `0x943a5c265f11dd652fe119423784e9a2c4e165783b6072f5a7c44f00000b7caf` | 26156 | EIP-1167 cloneA created by BeaconCloneFactory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `EIP-1167 cloneB` | `0x018869cd04cf9add119a62926ebdc7f8e231b016` | `0x518d7e5e76caca03fd67231d41fa1766ceb3e51801a7408a244b6cd041604895` | 26157 | EIP-1167 cloneB created by BeaconCloneFactory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+| `EIP-1167 cloneC` | `0xe27d508aa6e2eaef962853d6b86fae4071d45c14` | `0x2dcd8cd65d4dd1fa1b5769ec46160012799837345c263c84dd9b14c2cb89cd76` | 26159 | EIP-1167 cloneC created by BeaconCloneFactory | [`contracts/wave13/Wave13.sol`](contracts/wave13/Wave13.sol) |
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -247,4 +269,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 131** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 146** (plus the accounts referenced by the Hegota probe).

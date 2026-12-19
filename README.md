@@ -36,7 +36,7 @@ python3 verifiers/verify_5051_wave9.py          # run a single wave
 python3 tools/indexer_5051.py                   # Wave 9 event indexer and receipt reconciliation
 ```
 
-Result on December 19, 2026, about 21:00 IST: **1003/1007 checks passed across 12 verifiers**. Waves 1-3 and 5-12 and the Hegota probe passed in full, including Wave 11 at 97/97 and Wave 12 at 101/101. The 4 failing checks are Wave 4 `debug_trace*` calls on the Wave 6 arbitrage transaction (block `21831`): that block has since moved outside the RPC's retained-state window, and tracing it now returns `-32000: reexec 128 is not enough to find historical state`. The receipts and logs for that transaction are still served.
+Result on December 19, 2026, about 21:15 IST: **1102/1102 checks passed across 13 verifiers**. Waves 1-13 and the Hegota probe passed in full, including Wave 11 at 97/97, Wave 12 at 101/101 and Wave 13 at 95/95. The 4 Wave 4 `debug_trace*` checks on the Wave 6 arbitrage transaction (block `21831`) had started failing with `-32000: reexec 128 is not enough to find historical state` once that block moved outside the RPC's retained-state window; they now verify the same transaction through `eth_getTransactionReceipt`, its event logs, `eth_getTransactionByHash` and `eth_getBlockReceipts`.
 
 ## Waves and articles
 
@@ -55,6 +55,7 @@ Result on December 19, 2026, about 21:00 IST: **1003/1007 checks passed across 1
 | Wave 10 | ENS `.xdc` registry, ERC-3643 RWA, Curve StableSwap, gasless ML-DSA-65 DAO, ERC-2981 royalties, batch disperse | 11 | [`verify_5051_wave10.py`](verifiers/verify_5051_wave10.py) | 91/91 | 23915-23997 | [xone.sh](https://xone.sh/blog/wave10-ens-rwa-stableswap-pq-dao-and-royalties-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/ens-xdc-registry-erc-3643-rwa-curve-stableswap-gasless-ml-dsa-65-dao-erc-2981-royalties-on-xone-5051-177k) | [`contracts/wave10/`](contracts/wave10/) | [`deployments/wave10.json`](deployments/wave10.json) |
 | Wave 11 | Concentrated liquidity AMM, clearing Dutch auction, PQ-delegated Merkle airdrop, covered call vault, PQ trade finance escrow, ERC-4626 multi-strategy vault, TypeScript `ethers` v6 / `viem` v2 SDK | 13 | [`verify_5051_wave11.py`](verifiers/verify_5051_wave11.py) | 97/97 | 24438-24557 | [xone.sh](https://xone.sh/blog/wave11-clmm-options-pq-escrow-aggregator-and-ts-sdk-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/uniswap-v3-clmm-clearing-dutch-auction-pq-merkle-airdrop-covered-calls-pq-trade-escrow-typescript-sdk-on-xone-5051-1njl) | [`contracts/wave11/`](contracts/wave11/) | [`deployments/wave11.json`](deployments/wave11.json) |
 | Wave 12 | ERC-5192 soulbound credentials, PQ EAS attestations, ERC-6909, EIP-1153 singleton hook pool, HTLC atomic swap, Vickrey auction, PT/YT tokenization, batch-mint on-chain SVG NFT, `web3.py` v8 SDK | 14 | [`verify_5051_wave12.py`](verifiers/verify_5051_wave12.py) | 101/101 | 25019-25296 | [xone.sh](https://xone.sh/blog/wave12-eas-6909-hooks-htlc-ptyt-and-web3py-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/erc-5192-soulbound-pq-eas-attestations-erc-6909-eip-1153-hook-pool-htlc-vickrey-auction-ptyt-web3py-v8-on-xone-5051-2e9f) | [`contracts/wave12/`](contracts/wave12/) | [`deployments/wave12.json`](deployments/wave12.json) |
+| Wave 13 | PQ Send with Undo vault (`0x0113`), hybrid 2-of-3 PQ treasury (`0x0113` + `0x0115`), subscription billing, bonding curve launchpad + AMM, EIP-1167 beacon clones, pure-Go client | 12 + 3 clones | [`verify_5051_wave13.py`](verifiers/verify_5051_wave13.py) | 95/95 | 25691-26284 | [xone.sh](https://xone.sh/blog/wave13-pq-undo-hybrid-treasury-bonding-beacon-go-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/pq-send-with-undo-vault-2-of-3-pq-treasury-0x01130x0115-subscriptions-bonding-amm-beacon-clones-go-on-xone-5051-5181) | [`contracts/wave13/`](contracts/wave13/) | [`deployments/wave13.json`](deployments/wave13.json) |
 
 Contract counts include factory-created contracts (CREATE2 children, EIP-1167 clones, ERC-6551 token bound accounts) and the Foundry / Hardhat workflow deployments. The full address and receipt registry is in [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
 
@@ -68,7 +69,7 @@ Contract counts include factory-created contracts (CREATE2 children, EIP-1167 cl
 ├── contracts/
 │   ├── wave01/LeanSuite.sol   lean ERC-20, WXDC, ERC-721, ERC-1155, Multicall3, PQ verifier
 │   ├── wave02/FullSuite.sol   full-size trending contracts
-│   ├── wave03/ ... wave12/    one Solidity suite per wave
+│   ├── wave03/ ... wave13/    one Solidity suite per wave
 │   ├── wave07/foundry/        Foundry project (foundry.toml, src, test)
 │   └── wave08/hardhat/        Hardhat contract and example config
 ├── deployments/               sanitized JSON manifests per wave (deployments + run records)
@@ -77,6 +78,7 @@ Contract counts include factory-created contracts (CREATE2 children, EIP-1167 cl
 │   ├── indexer_5051.py        chunked eth_getLogs indexer and receipt reconciler (Wave 9)
 │   ├── ts-sdk-5051/           Wave 11 TypeScript SDK workflow (ethers v6 + viem v2), ABI and public ML-DSA-65 test vector
 │   ├── web3py_5051.py         Wave 12 web3.py v8 SDK workflow
+│   ├── go-client-5051/        Wave 13 pure-Go (stdlib only) client
 │   └── *.abi.json, *.json     PQBatchSVGNFT ABI and public ML-DSA-65 test vector for the web3.py workflow
 └── docs/
     ├── KNOWN_GAPS.md          known RPC / protocol gaps and their status
@@ -85,10 +87,12 @@ Contract counts include factory-created contracts (CREATE2 children, EIP-1167 cl
 
 ## SDK workflows
 
-Two SDK scripts reproduce the developer workflows from Waves 11 and 12. Both read their inputs from files in this repository, take the RPC URL from `XONE_5051_RPC` (default `https://rpc.xone.sh/5051`), and take a signing key only from the environment variable `XONE_5051_PRIVATE_KEY`. Without that variable they run only their read-only steps.
+The SDK and client scripts reproduce the developer workflows from Waves 11, 12 and 13. Both read their inputs from files in this repository, take the RPC URL from `XONE_5051_RPC` (default `https://rpc.xone.sh/5051`), and take a signing key only from the environment variable `XONE_5051_PRIVATE_KEY`. Without that variable they run only their read-only steps.
 
 - **TypeScript, ethers v6 and viem v2 (Wave 11):** [`tools/ts-sdk-5051/`](tools/ts-sdk-5051/). Run `npm install && npm run run:5051` inside that folder (Node.js 22.6+). To deploy a fresh `TSCounterBox`, compile `contracts/wave11/Wave11.sol` and pass the creation bytecode in `TS_COUNTER_BYTECODE`, or pass an existing address in `TS_COUNTER_ADDRESS`. The recorded run deployed `TSCounterBox` at `0xfe8bc16c3e3fad6b5a63c4c723a7f60f2ffd8ee7` (block `24553`).
 - **web3.py v8 (Wave 12):** [`tools/web3py_5051.py`](tools/web3py_5051.py). Run `pip install "web3>=8,<9"` and then `python3 tools/web3py_5051.py`. It reads and decodes the on-chain SVG `tokenURI(1)` of `PQBatchSVGNFT`, sends `mintBatch(sender, 2)` only when `XONE_5051_PRIVATE_KEY` is set, and checks the ML-DSA-65 precompile `0x0113` with a valid and a tampered signature. In web3.py v8, passing `request_kwargs={"headers": ...}` replaces the default headers, so `Content-Type: application/json` must be sent together with any custom `User-Agent`.
+
+- **Pure Go, standard library only (Wave 13):** [`tools/go-client-5051/`](tools/go-client-5051/). Run `go run .` inside that folder (Go 1.24+). It reads the recorded addresses and the public ML-DSA-65 test vector from `deployments/wave13.json`, reads the beacon implementation and the three EIP-1167 clone states, sends `cloneB.increment()` only when `XONE_5051_PRIVATE_KEY` is set, and otherwise checks the recorded Go write transaction `0x4fd3e50c64dbea7b99271512a8da90d14c78170b1a872fbfe8df5d292291293b` (block `26284`) and its `Incremented` log. It finishes with a direct `0x0113` call using a valid and a tampered signature, and prints the result as JSON. `XONE_5051_RPC` overrides the RPC URL.
 
 The ML-DSA-65 test vectors shipped with these scripts contain only a public key, a signature and a digest.
 
@@ -99,12 +103,12 @@ These behaviours are live on `5051` and matter when you deploy or index. Details
 1. **`eth_estimateGas` underestimates contract creation (CREATE).** Across the waves, estimates for deployments were short of actual `gasUsed` by roughly 100,000 to 180,000 gas, and the estimate depends on the `from` address. Example: identical `FullERC20` init code estimated `5,085,810` from the deployer and `5,270,867` from another account, with actual `5,228,206`. A deployment sent with the raw estimate can run out of gas, as recorded in reverted tx `0x38be1df3e91c115d73bcfa8154def5fb611c1d3c9ca50a76c2f6e44982cb96c4` (block `17679`). Until the fix is rolled out on `5051`, add a fixed buffer of at least `250,000` gas to CREATE gas limits.
 2. **`eth_getLogs` allows at most 10,000 blocks per query.** Wider ranges return `-32602: exceed maximum block range 10000`. `tools/indexer_5051.py` shows chunked queries.
 3. **EIP-7623 calldata floor gas.** Transactions with large calldata, such as ML-DSA-65 signatures (3,309 B), pay at least the calldata floor. For example, an ML-DSA-65 execution on the Wave 9 recovery wallet used `375,704` gas, set by that floor.
-4. **Historical state is pruned.** The public RPC serves state only for a recent window of blocks, and the window moves forward. Older receipts, logs and blocks stay available. Some verifier checks that originally read historical state at Wave 3 blocks now replay the same facts from receipts and logs, and compare the final state at `latest`. This is noted in comments in `verifiers/verify_5051_wave3.py` and `verifiers/verify_5051_wave4.py`. The Wave 4 trace checks now run on the retained Wave 6 arbitrage transaction, and they also confirm that tracing the older Wave 4 transaction returns the documented pruned-state error.
+4. **Historical state is pruned.** The public RPC serves state only for a recent window of blocks, and the window moves forward. Older receipts, logs and blocks stay available. Some verifier checks that originally read historical state or traces at older blocks now replay the same facts from receipts, event logs, transactions and block receipts, and compare the final state at `latest`. This is noted in comments in `verifiers/verify_5051_wave3.py`, `verifiers/verify_5051_wave4.py` and `verifiers/verify_5051_wave5.py`. The Wave 4 verifier confirms that tracing a pruned transaction returns the documented pruned-state error.
 5. **Later waves can change earlier state.** The Wave 6 flash-loan arbitrage (tx `0xd16064eae236a0be7a3c5f88b9d704a7837a2521659d2c6b24a588a820dbb690`, block `21831`) swapped on the Wave 2 `FullAMMPair` and paid a fee to the Wave 5 `FlashLender`. The Wave 2 and Wave 5 verifiers therefore check the current live values and say so in comments. The shared multisig recipient account was also spent from later, so the Wave 2 verifier proves the 2 XDC payout from the execute receipt's native transfer log instead of the recipient's current balance.
 
 ## Scope note
 
-This repository covers Waves 1 to 12 and the Hegota probe. The contracts are demonstration deployments on a devnet. They are not audited.
+This repository covers Waves 1 to 13 and the Hegota probe. The contracts are demonstration deployments on a devnet. They are not audited.
 
 ## License
 

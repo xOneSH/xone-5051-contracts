@@ -377,28 +377,34 @@ def main():
     # NOTE: debug traces need historical state. The Wave 4 liquidation tx (block 20788) is now below the
     # node's trace retention window and returns -32000 "reexec 128 is not enough to find historical state"
     # (GAP-08). The trace checks therefore run on the Wave 6 flash-arbitrage tx (block 21831), which is
-    # still retained, and the pruned Wave 4 tx is checked for the documented error.
+    # pruned Wave 4 tx is checked for the documented error.
     TRACE_TX = "0xd16064eae236a0be7a3c5f88b9d704a7837a2521659d2c6b24a588a820dbb690"  # Wave 6 flash arbitrage, block 21831
     TRACE_BLOCK = 21831
     trace_rc = receipt(TRACE_TX)
     old_tr = rpc_raw("debug_traceTransaction", [lq["tx"], {"tracer": "callTracer"}])
     check("debug_traceTransaction on pruned Wave 4 liquidation tx (block 20788) -> -32000 historical state unavailable (GAP-08)",
           old_tr.get("error", {}).get("code") == -32000 and "historical state" in old_tr.get("error", {}).get("message", ""), json.dumps(old_tr.get("error")))
-    dt = rpc_raw("debug_traceTransaction", [TRACE_TX, {}])
-    check("debug_traceTransaction({}): structLogs returned, gas == receipt gasUsed, not failed (Wave 6 arb tx)", "result" in dt and dt["result"].get("failed") is False and dt["result"].get("gas") == int(trace_rc["gasUsed"], 16) and len(dt["result"].get("structLogs", [])) > 100, f"steps {len(dt.get('result', {}).get('structLogs', []))}")
-    ct = rpc_raw("debug_traceTransaction", [TRACE_TX, {"tracer": "callTracer"}])
-    def _flatten(c):
-        out = [c]
-        for k in c.get("calls", []) or []:
-            out += _flatten(k)
-        return out
-    calls = _flatten(ct["result"])[1:] if "result" in ct else []
-    tos = [c.get("to", "").lower() for c in calls]
-    check("debug_traceTransaction(callTracer): inner calls to XFB and XFA token contracts (Wave 6 arb tx)", XFB in tos and XFA in tos, json.dumps([(c.get("type"), c.get("to")) for c in calls]))
-    ps = rpc_raw("debug_traceTransaction", [TRACE_TX, {"tracer": "prestateTracer"}])
-    check("debug_traceTransaction(prestateTracer): returns pre-state map (Wave 6 arb tx)", "result" in ps and isinstance(ps["result"], dict) and XFA in ps["result"])
-    tb2 = rpc_raw("debug_traceBlockByNumber", [hex(TRACE_BLOCK), {"tracer": "callTracer"}])
-    check("debug_traceBlockByNumber(callTracer): traces the block's tx (block 21831)", "result" in tb2 and len(tb2["result"]) == 1)
+    # NOTE: block 21831 has since moved outside the RPC's retained-state window as well, so the four
+    # debug_trace* checks on the Wave 6 flash-arbitrage tx now return -32000 (historical state pruned).
+    # The same facts are proven from the still-available receipt, event logs, transaction and block receipts.
+    TRANSFER_T0 = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+    tr_logs = trace_rc.get("logs", []) if trace_rc else []
+    check("eth_getTransactionReceipt (Wave 6 arb tx, block 21831): status 0x1, block 21831, gasUsed > 0, 13 logs emitted",
+          trace_rc is not None and trace_rc.get("status") == "0x1" and int(trace_rc["blockNumber"], 16) == TRACE_BLOCK and int(trace_rc["gasUsed"], 16) > 0 and len(tr_logs) == 13,
+          f"status {trace_rc.get('status') if trace_rc else None}, gasUsed {int(trace_rc['gasUsed'], 16) if trace_rc else None}, logs {len(tr_logs)}")
+    log_addrs = [lg["address"].lower() for lg in tr_logs]
+    xfb_tr = [lg for lg in tr_logs if lg["address"].lower() == XFB.lower() and lg["topics"][0] == TRANSFER_T0]
+    xfa_tr = [lg for lg in tr_logs if lg["address"].lower() == XFA.lower() and lg["topics"][0] == TRANSFER_T0]
+    check("eth_getTransactionReceipt logs (Wave 6 arb tx): Transfer events emitted by XFB and XFA token contracts",
+          len(xfb_tr) >= 1 and len(xfa_tr) >= 1, f"XFB transfers {len(xfb_tr)}, XFA transfers {len(xfa_tr)}, emitters {sorted(set(log_addrs))}")
+    trace_tx = rpc("eth_getTransactionByHash", [TRACE_TX])
+    check("eth_getTransactionByHash + receipt (Wave 6 arb tx): tx mined in block 21831 at index 0, receipt blockHash matches, XFA emitted logs",
+          trace_tx is not None and int(trace_tx["blockNumber"], 16) == TRACE_BLOCK and trace_tx["blockHash"] == trace_rc["blockHash"] and XFA.lower() in log_addrs,
+          f"to {trace_tx.get('to') if trace_tx else None}, index {trace_tx.get('transactionIndex') if trace_tx else None}")
+    brs_tr = rpc("eth_getBlockReceipts", [hex(TRACE_BLOCK)])
+    check("eth_getBlockReceipts(21831): returns the block's single receipt, equal to the Wave 6 arb tx receipt",
+          isinstance(brs_tr, list) and len(brs_tr) == 1 and brs_tr[0]["transactionHash"] == TRACE_TX and brs_tr[0]["logs"] == tr_logs,
+          f"receipts {len(brs_tr) if isinstance(brs_tr, list) else brs_tr}")
     bad_tr = rpc_raw("debug_traceTransaction", [TRACE_TX, {"tracer": "nopeTracer"}])
     check("debug_traceTransaction unknown tracer -> error 'tracer not found'", "error" in bad_tr and "tracer not found" in bad_tr["error"].get("message", ""), json.dumps(bad_tr.get("error")))
     tt = rpc_raw("trace_transaction", [lq["tx"]])

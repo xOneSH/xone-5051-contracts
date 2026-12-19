@@ -25,6 +25,7 @@ VERIFIERS = [
     ("Wave 10", "verify_5051_wave10.py"),
     ("Wave 11", "verify_5051_wave11.py"),
     ("Wave 12", "verify_5051_wave12.py"),
+    ("Wave 13", "verify_5051_wave13.py"),
 ]
 
 SUMMARY_RE = re.compile(r"(?:SUMMARY:\s*|RESULT:\s*|=== SUMMARY:\s*|Summary:\s*)?(\d+)\s*/\s*(\d+)\s*(?:PASS|checks passed)", re.I)

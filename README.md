@@ -36,7 +36,7 @@ python3 verifiers/verify_5051_wave9.py          # run a single wave
 python3 tools/indexer_5051.py                   # Wave 9 event indexer and receipt reconciliation
 ```
 
-Result on December 19, 2026, about 22:50 IST: **1223/1223 checks passed across 15 verifiers** and the Hegota probe passed in full, including Wave 11 at 97/97, Wave 12 at 101/101, Wave 13 at 95/95, Wave 14 at 60/60 (including the on-chain ERC-8547 `anchorDailyRoot` write) and Wave 15 at 61/61. The 4 Wave 4 `debug_trace*` checks on the Wave 6 arbitrage transaction (block `21831`) had started failing with `-32000: reexec 128 is not enough to find historical state` once that block moved outside the RPC's retained-state window; they now verify the same transaction through `eth_getTransactionReceipt`, its event logs, `eth_getTransactionByHash` and `eth_getBlockReceipts`.
+Result on December 19, 2026, about 23:05 IST: **1306/1306 checks passed across 16 verifiers** and the Hegota probe passed in full, including Wave 11 at 97/97, Wave 12 at 101/101, Wave 13 at 95/95, Wave 14 at 60/60 (including the on-chain ERC-8547 `anchorDailyRoot` write), Wave 15 at 61/61 and Wave 16 at 83/83. The 4 Wave 4 `debug_trace*` checks on the Wave 6 arbitrage transaction (block `21831`) had started failing with `-32000: reexec 128 is not enough to find historical state` once that block moved outside the RPC's retained-state window; they now verify the same transaction through `eth_getTransactionReceipt`, its event logs, `eth_getTransactionByHash` and `eth_getBlockReceipts`.
 
 ## Waves and articles
 
@@ -58,6 +58,7 @@ Result on December 19, 2026, about 22:50 IST: **1223/1223 checks passed across 1
 | Wave 13 | PQ Send with Undo vault (`0x0113`), hybrid 2-of-3 PQ treasury (`0x0113` + `0x0115`), subscription billing, bonding curve launchpad + AMM, EIP-1167 beacon clones, pure-Go client | 12 + 3 clones | [`verify_5051_wave13.py`](verifiers/verify_5051_wave13.py) | 95/95 | 25691-26284 | [xone.sh](https://xone.sh/blog/wave13-pq-undo-hybrid-treasury-bonding-beacon-go-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/pq-send-with-undo-vault-2-of-3-pq-treasury-0x01130x0115-subscriptions-bonding-amm-beacon-clones-go-on-xone-5051-5181) | [`contracts/wave13/`](contracts/wave13/) | [`deployments/wave13.json`](deployments/wave13.json) |
 | Wave 14 | EIP-7851 (`SETSELFDELEGATE` `0xA7`, `0xef0100` -> `0xef0101`) and EIP-8151 restricted `ecrecover` with Bogota vouching, EIP-7702 `tx.origin == msg.sender` reentrancy + EIP-1153 guard, ERC-8801 crypto-agile PQ account, ERC-8547 action-log Merkle anchors | 8 | [`verify_5051_wave14.py`](verifiers/verify_5051_wave14.py) | 60/60 | 26994-27624 | [xone.sh](https://xone.sh/blog/wave14-eip7851-8151-7702-erc8801-erc8547-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/eip-7851-eip-8151-live-on-xone-5051-0xef0101-deactivation-bogota-vouching-eip-7702-reentrancy-erc-8801-erc-8547-2ecl) | [`contracts/wave14/`](contracts/wave14/) | [`deployments/wave14.json`](deployments/wave14.json) |
 | Wave 15 | ERC-7683-style PQ intent settlement and Dutch order fills signed with ML-DSA-65 (`0x0113`), BN254 / ZK precompile suite (`0x05`-`0x09`) with a Groth16-style pairing check, `0x0a` KZG point-evaluation probe, live Rust client | 4 + 2 superseded | [`verify_5051_wave15.py`](verifiers/verify_5051_wave15.py) | 61/61 | 28469-28882 | [xone.sh](https://xone.sh/blog/wave15-erc7683-dutch-bn254-groth16-rust-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/pq-intents-dutch-orders-bn254-pairings-and-a-rust-client-on-xone-5051-2fff) | [`contracts/wave15/`](contracts/wave15/) | [`deployments/wave15.json`](deployments/wave15.json) |
+| Wave 16 | EIP-8565 `VOUCH` (`0xa5`) probe, live `DELEGATECALL` `TSTORE` vouch-spoofing under Bogota EIP-8151 rules, hybrid secp256k1 AND ML-DSA-65 (`0x0113`) account with one-way `dropClassicalKey()`, ERC-8547 anchor completion, ERC-7683 PQ intent escrow with ML-DSA-65 filler quotes, zero-crate Rust client | 7 + 2 abandoned | [`verify_5051_wave16.py`](verifiers/verify_5051_wave16.py) | 83/83 | 28469-28838 | [xone.sh](https://xone.sh/blog/wave16-eip8565-vouch-hybrid-mldsa-erc7683-rust-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/eip-8565-vouch-probe-hybrid-secp256k1-ml-dsa-65-account-erc-8547-anchor-completion-erc-7683-pq-intent-escrow-on-xone-5051-5226) | [`contracts/wave16/`](contracts/wave16/) | [`deployments/wave16.json`](deployments/wave16.json) |
 
 Contract counts include factory-created contracts (CREATE2 children, EIP-1167 clones, ERC-6551 token bound accounts) and the Foundry / Hardhat workflow deployments. The full address and receipt registry is in [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
 
@@ -71,8 +72,8 @@ Contract counts include factory-created contracts (CREATE2 children, EIP-1167 cl
 ├── contracts/
 │   ├── wave01/LeanSuite.sol   lean ERC-20, WXDC, ERC-721, ERC-1155, Multicall3, PQ verifier
 │   ├── wave02/FullSuite.sol   full-size trending contracts
-│   ├── wave03/ ... wave15/    one Solidity suite per wave (Wave 14 also ships the deployed pure-Yul source,
-│   │                          Wave 15 also ships the Rust client)
+│   ├── wave03/ ... wave16/    one Solidity suite per wave (Wave 14 also ships the deployed pure-Yul source,
+│   │                          Waves 15 and 16 also ship a Rust client)
 │   ├── wave07/foundry/        Foundry project (foundry.toml, src, test)
 │   └── wave08/hardhat/        Hardhat contract and example config
 ├── deployments/               sanitized JSON manifests per wave (deployments + run records)
@@ -101,6 +102,8 @@ The ML-DSA-65 test vectors shipped with these scripts contain only a public key,
 
 - **Rust (Wave 15):** [`contracts/wave15/rust-client/`](contracts/wave15/rust-client/). Run `cargo build --release && ./target/release/wave15_rust_client` inside that folder. It reads the recorded addresses and pairing input from `deployments/wave15.json` and the public ML-DSA-65 test vector from `mldsa_vectors.json`, reads `ZKPrecompileSuite.verifiedCount()` and `PQIntentSettlement7683.orderCount()`, sends `verifyAndRecordProof` only when `XONE_5051_PRIVATE_KEY` is set, and otherwise checks the recorded Rust write transaction `0xbf85d5816d6f8fd4369d8b9f35569a026bd6aec16c6a5094953074aabb57acbf` (block `28882`) and its `ProofVerified` log. It finishes with direct `0x0113` calls using a valid and a tampered signature. `XONE_5051_RPC` overrides the RPC URL.
 
+- **Rust, zero external crates (Wave 16):** [`contracts/wave16/rust-client/`](contracts/wave16/rust-client/). Run `cargo build --release && ./target/release/xone_5051_rust_client 0x5587b377Cff2824C49FDB4C4d31B99C59D0829d2 0xDAb8127ddb4366dD413e83921964E2451e2Dde8c 0xf7C7De12ECA984d8c9d5B7ddAc1a37D996133d48 0xe9A5f19E7957758e58925F975BaA819b218486b6 0xe5F6682985429b39811e219f9Ec618fbFE8467ff 0x82d957e8d670cfa811009cd0bba473df0977000d9b155d29ce8b6f43d5d044e8 0xe1e382a4e7954bdcf8eee88945bbb58288627ed183eec52271e05ef209b439ad` inside that folder. It is read-only, sends JSON-RPC over HTTPS through the system `curl`, and reads the hybrid account nonce, `classicalDropped()` and balance, the settler `orderCount()` and both orders, the `VouchProbe` `0xa5` error, `dailyRoot(20261219)` on the ERC-8547 account, and the `0xef0101` code of the migrated EOA. It prints `RUST_CLIENT_RESULT: OK` when the chain ID and PQ stage match.
+
 ## Known RPC and gas notes
 
 These behaviours are live on `5051` and matter when you deploy or index. Details and evidence are in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md).
@@ -113,7 +116,7 @@ These behaviours are live on `5051` and matter when you deploy or index. Details
 
 ## Scope note
 
-This repository covers Waves 1 to 15 and the Hegota probe. The contracts are demonstration deployments on a devnet. They are not audited.
+This repository covers Waves 1 to 16 and the Hegota probe. The contracts are demonstration deployments on a devnet. They are not audited.
 
 ## License
 

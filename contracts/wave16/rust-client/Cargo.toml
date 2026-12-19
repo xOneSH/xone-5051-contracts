@@ -1,0 +1,10 @@
+[package]
+name = "xone_5051_rust_client"
+version = "0.1.0"
+edition = "2021"
+
+# Zero external crates: JSON-RPC over HTTPS via the system `curl` binary (std::process).
+[dependencies]
+
+[profile.release]
+opt-level = 2

@@ -1,0 +1,861 @@
+{
+  "wave": "wave16",
+  "title": "EIP-8565 VOUCH probe, DELEGATECALL TSTORE vouch-spoofing, hybrid secp256k1 AND ML-DSA-65 account, ERC-8547 anchor completion, ERC-7683 PQ intent escrow and zero-crate Rust client",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+  "blocks": "28469-28838",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun; VouchProbe and ControlProbe deployed as raw bytecode",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave16.py",
+    "result": "83/83 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave16-eip8565-vouch-hybrid-mldsa-erc7683-rust-on-5051/",
+    "xdcDev": "https://www.xdc.dev/xone/eip-8565-vouch-probe-hybrid-secp256k1-ml-dsa-65-account-erc-8547-anchor-completion-erc-7683-pq-intent-escrow-on-xone-5051-5226"
+  },
+  "deployments": [
+    {
+      "name": "VouchProbe",
+      "address": "0xf7C7De12ECA984d8c9d5B7ddAc1a37D996133d48",
+      "deployTx": "0x6728c500469ceb9667c982077c219b4cf8e225a2d5e051fd7d1a2568ac110d5b",
+      "block": 28585,
+      "status": 1,
+      "runtimeBytes": 13,
+      "gasUsed": 227898,
+      "estimateGas": 44677,
+      "estimateMinusUsed": -183221,
+      "source": "raw bytecode 0x600d600c600039600d6000f36001602aa560015f5260205ff3",
+      "track": "Track 1a: EIP-8565 VOUCH (0xa5) probe, raw bytecode"
+    },
+    {
+      "name": "ControlProbe",
+      "address": "0x0FD0453f77199859445F2b654388a93837F5aCfA",
+      "deployTx": "0x1152bd22307fb05f5a505e64205820e5c3be55378a87de91393b7607bd3dfb93",
+      "block": 28586,
+      "status": 1,
+      "runtimeBytes": 13,
+      "gasUsed": 227898,
+      "estimateGas": 44677,
+      "estimateMinusUsed": -183221,
+      "source": "raw bytecode (VouchProbe init with 0xa5 replaced by 0x5b)",
+      "track": "Track 1a: control probe (0x5b JUMPDEST instead of 0xa5), raw bytecode"
+    },
+    {
+      "name": "TStoreDelegateLib",
+      "address": "0x1274D0Cd3b1200cC09dC10Eaa5e4fbd5686176BB",
+      "deployTx": "0xf21153f5117c1085bc6db3d1426214a09f1f3dbd5af9a81bbcd3d5f9a5b9a6cf",
+      "block": 28597,
+      "status": 1,
+      "runtimeBytes": 153,
+      "gasUsed": 444603,
+      "estimateGas": 264242,
+      "estimateMinusUsed": -180361,
+      "source": "contracts/wave16/Wave16.sol",
+      "track": "Track 1b: DELEGATECALL library that writes transient storage"
+    },
+    {
+      "name": "MigratedSpoofAccount",
+      "address": "0x25be6b9420348a7C70e51ae5a1148A825Dc57912",
+      "deployTx": "0x5741c361a6d77344d49c7c45249347d3cd2818b5d2ffaf0d02cec9a48dad8cd9",
+      "block": 28598,
+      "status": 1,
+      "runtimeBytes": 888,
+      "gasUsed": 1582447,
+      "estimateGas": 1411116,
+      "estimateMinusUsed": -171331,
+      "source": "contracts/wave16/Wave16.sol",
+      "track": "Track 1b: 0xef0101 delegation target with spoofViaLibrary()"
+    },
+    {
+      "name": "UnupgradeableEcRecoverVerifier",
+      "address": "0x6B03f97519d92BC60659AA1D95eb9b7E76e85985",
+      "deployTx": "0xdd741f7cb828e90900cb85350f0a2f3c5ad0769d81c70e92cd81dda7f7d992d4",
+      "block": 28599,
+      "status": 1,
+      "runtimeBytes": 779,
+      "gasUsed": 1414645,
+      "estimateGas": 1241982,
+      "estimateMinusUsed": -172663,
+      "source": "contracts/wave16/Wave16.sol",
+      "track": "Track 1b: EIP-8151 Bogota vouching verifier paying 0.002 XDC per vouched release()"
+    },
+    {
+      "name": "HybridK1AndMLDSAAccount",
+      "address": "0x5587b377Cff2824C49FDB4C4d31B99C59D0829d2",
+      "deployTx": "0x3ad091151b62f3d62353cd8caafdce8f809081077b0d711d0939d766f3866293",
+      "block": 28780,
+      "status": 1,
+      "runtimeBytes": 1506,
+      "gasUsed": 2538191,
+      "estimateGas": 2374445,
+      "estimateMinusUsed": -163746,
+      "source": "contracts/wave16/Wave16.sol",
+      "track": "Track 2: hybrid secp256k1 AND ML-DSA-65 account with one-way dropClassicalKey()"
+    },
+    {
+      "name": "ERC7683PQSettler",
+      "address": "0xDAb8127ddb4366dD413e83921964E2451e2Dde8c",
+      "deployTx": "0x9c11e5c9f09d64badf7f76d732b119d4a4651c328309c483fb406b7943ff00ea",
+      "block": 28808,
+      "status": 1,
+      "runtimeBytes": 1836,
+      "gasUsed": 3048368,
+      "estimateGas": 2888672,
+      "estimateMinusUsed": -159696,
+      "source": "contracts/wave16/Wave16.sol",
+      "track": "Track 4: ERC-7683 intent settlement escrow with ML-DSA-65 filler quotes"
+    }
+  ],
+  "supersededDeployments": [
+    {
+      "name": "HybridK1AndMLDSAAccount (v1, abandoned)",
+      "address": "0xBE95a1C7024ca8A1C8f132cF35C08BA26619a9F3",
+      "deployTx": "0xe4983d94e0a7cb16bdab018a38cedae973a650d0758a067dc6c762f9222bcbc0",
+      "block": 28717,
+      "status": 1,
+      "runtimeBytes": 1200,
+      "gasUsed": 2065035,
+      "estimateGas": 1897534,
+      "estimateMinusUsed": -167501,
+      "source": "contracts/wave16/Wave16.sol",
+      "reason": "HybridK1AndMLDSAAccount v1 had no receive(); plain XDC funding reverted. Redeployed with receive()."
+    },
+    {
+      "name": "HybridK1AndMLDSAAccount (v2, abandoned)",
+      "address": "0x17b4A9f9fe1878FAC4E6182B9329f54D553640c6",
+      "deployTx": "0xba692fc6d5c5310cbd4e12c9f66e2fe1478000ab6f9275356a795eb5d72fcdf4",
+      "block": 28722,
+      "status": 1,
+      "runtimeBytes": 1205,
+      "gasUsed": 2072741,
+      "estimateGas": 1905301,
+      "estimateMinusUsed": -167440,
+      "source": "contracts/wave16/Wave16.sol",
+      "reason": "HybridK1AndMLDSAAccount v2: valid k1 + valid ML-DSA-65 execute reverted because solc 0.8.28 --via-ir folded the mload(0x00) check after staticcall(0x0113) into a constant revert (compiler optimization issue). Redeployed with returndatacopy-based check."
+    }
+  ],
+  "supersededReason": "Two earlier HybridK1AndMLDSAAccount deployments were abandoned (v1 no receive(); v2 via-ir mload-after-staticcall miscompile). Recorded honestly.",
+  "accounts": {
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "recipient": "0x93364D720116B3bb9528276143C9858E5590fede",
+    "migrated_eoa": "0xe5F6682985429b39811e219f9Ec618fbFE8467ff",
+    "k1signer": "0x2881fec70AFAeF9e4558D7fC762e66a71AC45625"
+  },
+  "pqKeyHashes": {
+    "hybrid_ml_hash": "0x4faab3ccee85943f174bbffba7e309b14336474b155c0ad20d9fcca018113eb2",
+    "filler_ml_hash": "0x13eec9bee32543a1a38c93f083954dd9384d69a7fb94674712c6cbbb34d64fe6"
+  },
+  "tracks": {
+    "track1_eip8565_vouch": {
+      "probe_runtime_hex": "0x6001602aa560015f5260205ff3",
+      "probe_init_hex": "0x600d600c600039600d6000f36001602aa560015f5260205ff3",
+      "probe_address": "0xf7C7De12ECA984d8c9d5B7ddAc1a37D996133d48",
+      "control_address": "0x0FD0453f77199859445F2b654388a93837F5aCfA",
+      "eth_call_probe": {
+        "code": -32000,
+        "message": "invalid opcode: opcode 0xa5 not defined"
+      },
+      "eth_call_control": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "eth_estimateGas_probe": {
+        "code": -32000,
+        "message": "invalid opcode: opcode 0xa5 not defined"
+      },
+      "onchain_probe_tx": {
+        "label": "1a on-chain call VouchProbe (0xa5)",
+        "tx": "0xbc0c75ac493f60c66092ec3cc20297b7215b48bc2c5b138bd9b34ad3e885e620",
+        "block": 28588,
+        "status": 0,
+        "gasUsed": 100000,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': -32000, 'message': 'invalid opcode: opcode 0xa5 not defined'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "onchain_control_tx": {
+        "label": "1a on-chain call ControlProbe",
+        "tx": "0x24763b3685c66848084a40727ae0a7e564e0b68356a1a0112484ad95c494969b",
+        "block": 28589,
+        "status": 1,
+        "gasUsed": 15023,
+        "estGas": 15182,
+        "estMinusUsed": 159,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "probe_consumed_full_gas_limit": true,
+      "probe_gas_limit": 100000,
+      "probe_receipt_status": "0x0",
+      "probe_trace": {
+        "error": "invalid opcode: opcode 0xa5 not defined",
+        "from": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "gas": "0x186a0",
+        "gasUsed": "0x186a0",
+        "input": "0x",
+        "to": "0xf7c7de12eca984d8c9d5b7ddac1a37d996133d48",
+        "type": "CALL",
+        "value": "0x0"
+      },
+      "lib": "0x1274D0Cd3b1200cC09dC10Eaa5e4fbd5686176BB",
+      "impl": "0x25be6b9420348a7C70e51ae5a1148A825Dc57912",
+      "verifier": "0x6B03f97519d92BC60659AA1D95eb9b7E76e85985",
+      "fund_migrated": {
+        "label": "1b fund migrated EOA (0.05 XDC)",
+        "tx": "0xafee36e9a5bb2ee648d000cda68e1758680e50ff659f4d8aeb2dd6a71f76eb53",
+        "block": 28610,
+        "status": 1,
+        "gasUsed": 24067,
+        "estGas": 24405,
+        "estMinusUsed": 338,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "delegate_7702": {
+        "label": "1b Type 0x04 delegate migrated -> MigratedSpoofAccount",
+        "tx": "0x3ee5c1156159b2dffcca7237af08db6cd7e8bc5561867b046bcace796fcbe63f",
+        "type": "0x4",
+        "block": 28611,
+        "status": 1,
+        "gasUsed": 22883
+      },
+      "code_after_7702": "0xef010025be6b9420348a7c70e51ae5a1148a825dc57912",
+      "upgrade_7851": {
+        "label": "1b upgradeTo7851 (SETSELFDELEGATE 0xA7)",
+        "tx": "0x278ccc72fcbfdf9d1720994727e4ed08d2fc4ea6df830515fbd5feba88145c8b",
+        "block": 28613,
+        "status": 1,
+        "gasUsed": 28048,
+        "estGas": 28394,
+        "estMinusUsed": 346,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "code_after_7851": "0xef010125be6b9420348a7c70e51ae5a1148a825dc57912",
+      "A_release_digest": "0x90f6fe37445b09ecf512035a8c12934aa281801632cf08d1fa31744d3ae64707",
+      "A_bogota_vouch_slot": "0x7d9fc2c9a2a4d5234e8972042f68858bc93eeeb2c5c5e9eb929567ba14b6ad32",
+      "A_direct_unvouched_release_revert": {
+        "label": "1b-A direct release() by migrated ECDSA sig, NO vouch REVERT",
+        "tx": "0x53635d10ae9864e7d75899e75817d81e1226bd3c94d8a9e49f65573cf41474ed",
+        "block": 28697,
+        "status": 0,
+        "gasUsed": 25849,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "migration_rerun_artifacts": {
+        "note": "Re-running this script re-sent setup transactions; recorded for honesty.",
+        "extra_funding_txs": [
+          {
+            "tx": "0x771d32b4b83c98e9df0983f4a56a928d6395e3371e5fc6cde8f4898c119a20ce",
+            "block": 28604,
+            "status": 1,
+            "gasUsed": 21000,
+            "value_xdc": 0.05
+          },
+          {
+            "tx": "0xf3cdaece43dc725b668a322f2f380a0d281e70236e259dc6a6375ab376e3aa64",
+            "block": 28605,
+            "status": 1,
+            "gasUsed": 21000,
+            "value_xdc": 0.15
+          },
+          {
+            "tx": "0xafee36e9a5bb2ee648d000cda68e1758680e50ff659f4d8aeb2dd6a71f76eb53",
+            "block": 28610,
+            "status": 1,
+            "gasUsed": 24067,
+            "value_xdc": 0.05
+          }
+        ],
+        "first_type4_delegate_overwritten": {
+          "tx": "0xc63da959b42beeca464158acb098d091736ff534e3a2a70ea995440b64fc34fe",
+          "block": 28606,
+          "status": 1,
+          "gasUsed": 58073,
+          "type": "0x4"
+        },
+        "type4_from_0xef0101_unmined": {
+          "tx": "0xf0343ff6b4fd60fed67c6ef9db663814c5e0dbd7e972138318567fa5020a0ec9",
+          "type": "0x4",
+          "receipt": null,
+          "note": "Type 0x04 tx sent by the already-migrated 0xef0101 EOA was accepted by eth_sendRawTransaction but not mined (nonce stayed 5) - same txpool ingress behaviour as GAP-10, now also for Type 0x04."
+        }
+      },
+      "A_direct_unvouched_release_revert_history": [
+        {
+          "label": "1b-A direct release() by migrated ECDSA sig, NO vouch REVERT",
+          "tx": "0xb63e7da09e0d82cdd679a7b55018d2279f4d82502ed81d560c230375b74e9fbc",
+          "block": 28615,
+          "status": 0,
+          "gasUsed": 25861,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+          "contractAddress": null,
+          "logsCount": 0,
+          "note": "signed over wrong digest (addresses padded to 32 bytes); reverted as expected but not a valid negative control"
+        }
+      ],
+      "B_spoof_via_library": {
+        "label": "1b-B spoofViaLibrary: DELEGATECALL TStoreDelegateLib.writeSlot(bogotaSlot,1) + verifier.release()",
+        "tx": "0x0711cd0cea45b255681cf9c28e20e186314bb97bb48629193c92a49685f23043",
+        "block": 28699,
+        "status": 1,
+        "gasUsed": 268473,
+        "estGas": 275070,
+        "estMinusUsed": 6597,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "B_recipient_delta_wei": 2000000000000000,
+      "B_verifier_nonce_after": 1,
+      "B_verifier_totalReleased_wei": 2000000000000000,
+      "C_release_digest": "0x8f2270a01f7439e7900592b51c5514eab322347254919620c9632432177792e1",
+      "C_bogota_vouch_slot": "0x8f5e693a6dc31482d843b46be7f77695a71215623de9b32b0e7127206508b3dd",
+      "C_benign_library_write": {
+        "label": "1b-C benignLibraryWrite(lib, scratchSlot == bogota vouch slot)",
+        "tx": "0x790b971335d6993caae742d58c00e29e7ff2abf4a40e2065116d6c60e3e15e78",
+        "block": 28701,
+        "status": 1,
+        "gasUsed": 22702,
+        "estGas": 23038,
+        "estMinusUsed": 336,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "C_direct_release_next_tx_revert": {
+        "label": "1b-C direct release() in NEXT tx (transient cleared) REVERT",
+        "tx": "0xdc7344ec4f53491422112e1a2ef6468fab6711b359cdcd5d4cfb256445ee1b77",
+        "block": 28702,
+        "status": 0,
+        "gasUsed": 25861,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "B_trace": [
+        {
+          "depth": 0,
+          "type": "CALL",
+          "from": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+          "to": "0xe5f6682985429b39811e219f9ec618fbfe8467ff",
+          "selector": "0x12a7c1e4",
+          "output": "0x7d9fc2c9a2a4d5234e8972042f68858bc93eeeb2c5c5e9eb929567ba14b6ad32",
+          "value": "0x0",
+          "error": null
+        },
+        {
+          "depth": 1,
+          "type": "DELEGATECALL",
+          "from": "0xe5f6682985429b39811e219f9ec618fbfe8467ff",
+          "to": "0x1274d0cd3b1200cc09dc10eaa5e4fbd5686176bb",
+          "selector": "0x74121549",
+          "output": null,
+          "value": "0x0",
+          "error": null
+        },
+        {
+          "depth": 1,
+          "type": "CALL",
+          "from": "0xe5f6682985429b39811e219f9ec618fbfe8467ff",
+          "to": "0x6b03f97519d92bc60659aa1d95eb9b7e76e85985",
+          "selector": "0xa467f596",
+          "output": null,
+          "value": "0x0",
+          "error": null
+        },
+        {
+          "depth": 2,
+          "type": "STATICCALL",
+          "from": "0x6b03f97519d92bc60659aa1d95eb9b7e76e85985",
+          "to": "0x0000000000000000000000000000000000000001",
+          "selector": "0x90f6fe37",
+          "output": "0x000000000000000000000000e5f6682985429b39811e219f9ec618fbfe8467ff",
+          "value": null,
+          "error": null
+        },
+        {
+          "depth": 2,
+          "type": "CALL",
+          "from": "0x6b03f97519d92bc60659aa1d95eb9b7e76e85985",
+          "to": "0x93364d720116b3bb9528276143c9858e5590fede",
+          "selector": "0x",
+          "output": null,
+          "value": "0x71afd498d0000",
+          "error": null
+        }
+      ],
+      "C_trace": [
+        {
+          "depth": 0,
+          "type": "CALL",
+          "from": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+          "to": "0xe5f6682985429b39811e219f9ec618fbfe8467ff",
+          "selector": "0xe6c5541d",
+          "output": null,
+          "value": "0x0",
+          "error": null
+        },
+        {
+          "depth": 1,
+          "type": "DELEGATECALL",
+          "from": "0xe5f6682985429b39811e219f9ec618fbfe8467ff",
+          "to": "0x1274d0cd3b1200cc09dc10eaa5e4fbd5686176bb",
+          "selector": "0x74121549",
+          "output": null,
+          "value": "0x0",
+          "error": null
+        }
+      ]
+    },
+    "track2_hybrid_k1_mldsa": {
+      "account": "0x5587b377Cff2824C49FDB4C4d31B99C59D0829d2",
+      "fund_hybrid_0.05": {
+        "label": "t2 fund hybrid account (0.05 XDC)",
+        "tx": "0xb5d853beabed7a7f4d3c5586cc46054bea58a1734305b5c4d0a6ca60441c0886",
+        "block": 28781,
+        "status": 1,
+        "gasUsed": 21062,
+        "estGas": 21227,
+        "estMinusUsed": 165,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "step1_valid_k1_tampered_pq_revert": {
+        "label": "t2-1 valid k1 + tampered ML-DSA-65 REVERT",
+        "tx": "0x6707010d583992584440931cf5b45cab66d85212b2ce3bf417de7c78036fe206",
+        "block": 28782,
+        "status": 0,
+        "gasUsed": 371608,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step1_state": {
+        "nonce": 0,
+        "classicalDropped": false,
+        "hybrid_balance_wei": 50000000000000000,
+        "recipient_balance_wei": 13854000000000000
+      },
+      "step2_tampered_k1_valid_pq_revert": {
+        "label": "t2-2 tampered k1 + valid ML-DSA-65 REVERT",
+        "tx": "0x504a3ad128233635e7d87454c5905b86a14f7cad4e22f821ae8e82cfeba9f9f0",
+        "block": 28784,
+        "status": 0,
+        "gasUsed": 371608,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step2_state": {
+        "nonce": 0,
+        "classicalDropped": false,
+        "hybrid_balance_wei": 50000000000000000,
+        "recipient_balance_wei": 13854000000000000
+      },
+      "step3_both_valid_exec": {
+        "label": "t2-3 valid k1 AND valid ML-DSA-65 execute 0.01 XDC",
+        "tx": "0x6c19dc986c150e325bfc3ae21702f72121fa20f598d73b67d391260cea52b801",
+        "block": 28786,
+        "status": 1,
+        "gasUsed": 371608,
+        "estGas": 372712,
+        "estMinusUsed": 1104,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "step3_state": {
+        "nonce": 1,
+        "classicalDropped": false,
+        "hybrid_balance_wei": 40000000000000000,
+        "recipient_balance_wei": 23854000000000000
+      },
+      "step3_recipient_delta_wei": 10000000000000000,
+      "step4a_drop_tampered_k1_revert": {
+        "label": "t2-4a dropClassicalKey tampered k1 REVERT",
+        "tx": "0x6818cb994528a686b9661fc8631f87560d3d5f587df3b1659f496ea496fb6348",
+        "block": 28788,
+        "status": 0,
+        "gasUsed": 367512,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step4b_drop_tampered_pq_revert": {
+        "label": "t2-4b dropClassicalKey tampered ML-DSA-65 REVERT",
+        "tx": "0x98c81554a9877306676cc3e61cc61ee372d99f06c0c0bccc407d14842db33bc5",
+        "block": 28789,
+        "status": 0,
+        "gasUsed": 367512,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step4_drop_both_valid": {
+        "label": "t2-4 dropClassicalKey valid k1 AND valid ML-DSA-65",
+        "tx": "0x9b5d6f94720d2c4cf39ba6c22fac676ef213ea6c9dec0331edd9727a67231289",
+        "block": 28790,
+        "status": 1,
+        "gasUsed": 367512,
+        "estGas": 371158,
+        "estMinusUsed": 3646,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "step4_state": {
+        "nonce": 2,
+        "classicalDropped": true,
+        "hybrid_balance_wei": 40000000000000000,
+        "recipient_balance_wei": 23854000000000000
+      },
+      "step5a_postdrop_nonempty_k1_revert": {
+        "label": "t2-5a post-drop execute with non-empty k1 sig REVERT (k1 no longer accepted)",
+        "tx": "0x327d4efad7a478b173a61244679cff3b1ac88fabae411b9f97644e7396b936f5",
+        "block": 28792,
+        "status": 0,
+        "gasUsed": 371608,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step5_postdrop_pq_only_exec": {
+        "label": "t2-5 post-drop execute 0.01 XDC with ML-DSA-65 ONLY (empty k1)",
+        "tx": "0x86d1e6020461cf9807af20a9f58dbd564a0f53dd2af8c7f0ed90b6d132108219",
+        "block": 28793,
+        "status": 1,
+        "gasUsed": 365464,
+        "estGas": 370004,
+        "estMinusUsed": 4540,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "step5_state": {
+        "nonce": 3,
+        "classicalDropped": true,
+        "hybrid_balance_wei": 30000000000000000,
+        "recipient_balance_wei": 33854000000000000
+      },
+      "step5_recipient_delta_wei": 10000000000000000,
+      "step6_drop_again_revert": {
+        "label": "t2-6 dropClassicalKey again post-drop REVERT (one-way)",
+        "tx": "0x2ae902c504f5a222b8111a009bf9526516fcd0a9533555523b2a75a2dc7476d9",
+        "block": 28795,
+        "status": 0,
+        "gasUsed": 361368,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "step7_postdrop_tampered_pq_revert": {
+        "label": "t2-7 post-drop execute tampered ML-DSA-65 REVERT",
+        "tx": "0xffd992536dc8cc211028e85e59ee987bd3f017b384f7b34250fbb4a39773ed54",
+        "block": 28796,
+        "status": 0,
+        "gasUsed": 365464,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "final_state": {
+        "nonce": 3,
+        "classicalDropped": true,
+        "hybrid_balance_wei": 30000000000000000,
+        "recipient_balance_wei": 33854000000000000
+      },
+      "classicalSigner_read": "0x2881fec70afaef9e4558d7fc762e66a71ac45625"
+    },
+    "track3_erc8547_anchor_completion": {
+      "contract": "0xe9A5f19E7957758e58925F975BaA819b218486b6",
+      "dayEpoch": 20261219,
+      "merkleRoot": "0x1a1eff449d21283dc5446040c9f1f2a6d007a774f46737d26a7034863f7b7fec",
+      "status_note": "anchorDailyRoot was already broadcast on-chain earlier on 2026-12-19 (block 28469) after the deployer top-up; re-verified live in Wave 16 instead of re-broadcasting (a re-broadcast of the same dayEpoch reverts as duplicate).",
+      "anchor_onchain": {
+        "tx": "0x54d088a816a4ce307b46958fd75e7761e6fb11a40b000e8322f8d984698e1ecf",
+        "block": 28469,
+        "status": 1,
+        "gasUsed": 363416,
+        "estGas_before_anchor": 365918,
+        "to": "0xe9a5f19e7957758e58925f975baa819b218486b6",
+        "from": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "blockTimestamp": 1797698561,
+        "calldataMatchesReady": true
+      },
+      "duplicate_onchain_revert": {
+        "tx": "0x7d35cf8d2826803516999d01a906fe12ee38efb9b4522e3a138e81bf9f2bc5d5",
+        "block": 28471,
+        "status": 0,
+        "gasUsed": 363416
+      },
+      "dailyRoot_readback": "0x1a1eff449d21283dc5446040c9f1f2a6d007a774f46737d26a7034863f7b7fec",
+      "storage_slot": "0x794719be69e2d0c69e37401d21ce486fd90446a9f4b451482f77db46a4b138da",
+      "storage_readback": "0x1a1eff449d21283dc5446040c9f1f2a6d007a774f46737d26a7034863f7b7fec",
+      "verifyActionInclusion_validLeaf": true,
+      "verifyActionInclusion_forgedLeaf": false,
+      "reanchor_estimateGas_now": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      }
+    },
+    "track4_erc7683_pq_settler": {
+      "settler": "0xDAb8127ddb4366dD413e83921964E2451e2Dde8c",
+      "order1_id": "0x82d957e8d670cfa811009cd0bba473df0977000d9b155d29ce8b6f43d5d044e8",
+      "order1_open": {
+        "label": "t4 openOrder #1 (0.02 XDC escrow, deadline +1h)",
+        "tx": "0xba06855a713a3530e1aaa18add15fe712e0b8a04a4a79dbe923845642563fce2",
+        "block": 28810,
+        "status": 1,
+        "gasUsed": 466233,
+        "estGas": 471101,
+        "estMinusUsed": 4868,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "order1_after_open": {
+        "opener": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "recipient": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "amount_wei": 20000000000000000,
+        "deadline": 1797702839,
+        "status": 1
+      },
+      "settler_balance_after_open1_wei": 20000000000000000,
+      "order1_fill_digest": "0x3ba37873f12b704f9204b831ed8bdb00a1a80116b5ca09769ca27f0f7ddb71d4",
+      "order1_fill_tampered_quote_revert": {
+        "label": "t4 fillOrderWithPQQuote #1 tampered ML-DSA-65 quote REVERT",
+        "tx": "0x04352bcc751a5de23f38fcd1bc52968cc6a2e277a9293a54be71f49c29ea0624",
+        "block": 28812,
+        "status": 0,
+        "gasUsed": 363416,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "order1_fill_unregistered_filler_revert": {
+        "label": "t4 fillOrderWithPQQuote #1 unregistered filler pubkey REVERT",
+        "tx": "0xfe0b75173889e62a6c570e400003363631b3fa9cf259db63dfa6457496cb824f",
+        "block": 28814,
+        "status": 0,
+        "gasUsed": 363416,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "order1_fill_valid_quote": {
+        "label": "t4 fillOrderWithPQQuote #1 valid ML-DSA-65 quote -> settle 0.02 XDC to recipient",
+        "tx": "0x3b9607e067059ac2ace0f4eb3bb516a02d4a61a3e93055561f7c26ff06d4afa1",
+        "block": 28815,
+        "status": 1,
+        "gasUsed": 363416,
+        "estGas": 365113,
+        "estMinusUsed": 1697,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "order1_recipient_delta_wei": 20000000000000000,
+      "order1_after_fill": {
+        "opener": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "recipient": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "amount_wei": 20000000000000000,
+        "deadline": 1797702839,
+        "status": 2
+      },
+      "settler_balance_after_fill1_wei": 0,
+      "order1_fill_twice_revert": {
+        "label": "t4 fillOrderWithPQQuote #1 again (already filled) REVERT",
+        "tx": "0x602d8dc0e516615f5af68ee317bbaf983699637f58c4f0e1408fead0c7cb629a",
+        "block": 28816,
+        "status": 0,
+        "gasUsed": 363416,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "order2_id": "0xe1e382a4e7954bdcf8eee88945bbb58288627ed183eec52271e05ef209b439ad",
+      "order2_open": {
+        "label": "t4 openOrder #2 (0.01 XDC escrow, short deadline)",
+        "tx": "0x41d5b50b5c012b7aba20cc9120220df22b2c081ae4b7fd50590dc9ff4985c6ac",
+        "block": 28818,
+        "status": 1,
+        "gasUsed": 368337,
+        "estGas": 372428,
+        "estMinusUsed": 4091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "order2_after_open": {
+        "opener": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "recipient": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "amount_wei": 10000000000000000,
+        "deadline": 1797699263,
+        "status": 1
+      },
+      "order2_open_block_timestamp": 1797699259,
+      "order2_deadline": 1797699263,
+      "order2_seconds_until_deadline_at_open": 4,
+      "order2_premature_refund_revert": {
+        "label": "t4 refundExpired #2 before deadline REVERT",
+        "tx": "0xc6fbf0d05c0ecd47c1518473f5eb1d1a4cb7654a6b71014b244dbe8293a4c8de",
+        "block": 28820,
+        "status": 0,
+        "gasUsed": 18103,
+        "estGas": null,
+        "estMinusUsed": null,
+        "estError": "{'code': 3, 'data': '0x', 'message': 'execution reverted'}",
+        "contractAddress": null,
+        "logsCount": 0
+      },
+      "order2_refund_block_timestamp_before": 1797699295,
+      "order2_refund_after_deadline": {
+        "label": "t4 refundExpired #2 after deadline -> 0.01 XDC back to opener",
+        "tx": "0xf7e6411f7497218853cf77ac56def4cdd09070807a53e89267ac35b4dc02b756",
+        "block": 28838,
+        "status": 1,
+        "gasUsed": 41668,
+        "estGas": 42041,
+        "estMinusUsed": 373,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 2
+      },
+      "order2_after_refund": {
+        "opener": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "recipient": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "amount_wei": 10000000000000000,
+        "deadline": 1797699263,
+        "status": 3
+      },
+      "settler_balance_final_wei": 0,
+      "order2_opener_balance_delta_wei": -16084168000000000,
+      "order2_refund_tx_fee_wei": 26084168000000000,
+      "order2_refund_net_returned_wei": 10000000000000000,
+      "order2_refund_block_timestamp": 1797699299,
+      "orderCount": 2
+    }
+  },
+  "gap02Create": {
+    "VouchProbe": {
+      "estGas": 44677,
+      "gasUsed": 227898,
+      "estMinusUsed": -183221,
+      "runtimeBytes": 13
+    },
+    "ControlProbe": {
+      "estGas": 44677,
+      "gasUsed": 227898,
+      "estMinusUsed": -183221,
+      "runtimeBytes": 13
+    },
+    "TStoreDelegateLib": {
+      "estGas": 264242,
+      "gasUsed": 444603,
+      "estMinusUsed": -180361,
+      "runtimeBytes": 153
+    },
+    "MigratedSpoofAccount": {
+      "estGas": 1411116,
+      "gasUsed": 1582447,
+      "estMinusUsed": -171331,
+      "runtimeBytes": 888
+    },
+    "UnupgradeableEcRecoverVerifier": {
+      "estGas": 1241982,
+      "gasUsed": 1414645,
+      "estMinusUsed": -172663,
+      "runtimeBytes": 779
+    },
+    "HybridK1AndMLDSAAccount": {
+      "estGas": 2374445,
+      "gasUsed": 2538191,
+      "estMinusUsed": -163746,
+      "runtimeBytes": 1506
+    },
+    "ERC7683PQSettler": {
+      "estGas": 2888672,
+      "gasUsed": 3048368,
+      "estMinusUsed": -159696,
+      "runtimeBytes": 1836
+    },
+    "0xBE95a1C7024ca8A1C8f132cF35C08BA26619a9F3 (abandoned HybridK1AndMLDSAAccount)": {
+      "estGas": 1897534,
+      "gasUsed": 2065035,
+      "estMinusUsed": -167501,
+      "runtimeBytes": 1200
+    },
+    "0x17b4A9f9fe1878FAC4E6182B9329f54D553640c6 (abandoned HybridK1AndMLDSAAccount)": {
+      "estGas": 1905301,
+      "gasUsed": 2072741,
+      "estMinusUsed": -167440,
+      "runtimeBytes": 1205
+    }
+  },
+  "rustClientRun": {
+    "rustc_version": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
+    "cargo_version": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "transport": "std::process::Command -> system curl (zero external crates)",
+    "exit_code": 0,
+    "output": [
+      "eth_chainId              -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x13bb\"}",
+      "eth_blockNumber          -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x712f\"} (block 28975)",
+      "eth_getPqMigrationStage  -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"block\":\"0x712f\",\"chainId\":\"0x13bb\",\"stage\":\"stage4PurePq\",\"stage1Block\":\"0x78\",\"stage2Block\":\"0x12c\",\"stage3Block\":\"0x1e0\",\"stageIndex\":\"0x4\"}}",
+      "eth_getPqPrecompiles     -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":[{\"address\":\"0x0000000000000000000000000000000000000113\",\"algId\":\"0x2\",\"baseGas\":\"0x3e80\",\"gasIsPlaceholder\":true,\"input\":\"publicKey || signature || message\",\"name\":\"VERIFY_MLDSA65\",\"perWordGas\":\"0x6\",\"publicKeyBytes\":\"0x7a0\",\"signatureBytes\":\"0xced\"},{\"address\":\"0x0000000000000000000000000000000000000115\",\"algId\":\"0x4\",\"baseGas\":\"0xea60\",\"gasIsPlaceholder\":true,\"input\":\"publicKey || signature || message\",\"name\":\"VERIFY_SLHDSA_SHA2_128S\",\"perWordGas\":\"0x6\",\"publicKeyBytes\":\"0x20\",\"signatureBytes\":\"0x1eb0\"}]}",
+      "hybrid.nonce()           -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000003\"} (3)",
+      "hybrid.classicalDropped()-> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000000000000000000000000000000000000000000001\"} (true)",
+      "hybrid.classicalSigner()-> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x0000000000000000000000002881fec70afaef9e4558d7fc762e66a71ac45625\"}",
+      "hybrid balance wei       -> 30000000000000000",
+      "settler.orderCount()     -> 2",
+      "settler.getOrder(order1)    -> opener=0xca69057ab974c775899f52d66682b386f2bba7a3 recipient=0x93364d720116b3bb9528276143c9858e5590fede amountWei=20000000000000000 deadline=1797702839 status=2",
+      "settler.getOrder(order2)    -> opener=0xca69057ab974c775899f52d66682b386f2bba7a3 recipient=0x93364d720116b3bb9528276143c9858e5590fede amountWei=10000000000000000 deadline=1797699263 status=3",
+      "settler balance wei      -> 0",
+      "VouchProbe eth_call(0xa5)-> {\"error\":{\"code\":-32000,\"message\":\"invalid opcode: opcode 0xa5 not defined\"},\"id\":1,\"jsonrpc\":\"2.0\"}",
+      "erc8547.dailyRoot(20261219) -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0x1a1eff449d21283dc5446040c9f1f2a6d007a774f46737d26a7034863f7b7fec\"}",
+      "migrated eth_getCode     -> {\"id\":1,\"jsonrpc\":\"2.0\",\"result\":\"0xef010125be6b9420348a7c70e51ae5a1148a825dc57912\"}",
+      "RUST_CLIENT_RESULT: OK"
+    ],
+    "build": "cargo build --release --offline"
+  },
+  "compilerNote": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun: in inline assembly, checking mload(0x00) after staticcall(0x0113) following mstore(0x00,0) was optimized into an unconditional revert (HybridK1AndMLDSAAccount v2). Fixed by reading the result with returndatacopy.",
+  "sources": [
+    "contracts/wave16/Wave16.sol",
+    "contracts/wave16/rust-client/"
+  ]
+}

@@ -271,6 +271,29 @@ Superseded first versions (still deployed on chain):
 
 Wave 14 follow-up: the ERC-8547 `anchorDailyRoot(20261219, ...)` write on `ERC8801And8547Account` was broadcast on chain in `0x54d088a816a4ce307b46958fd75e7761e6fb11a40b000e8322f8d984698e1ecf` (block `28469`, `status: 0x1`, `363,416` gas); the duplicate `dayEpoch` write `0x7d35cf8d2826803516999d01a906fe12ee38efb9b4522e3a138e81bf9f2bc5d5` (block `28471`) reverted with `status: 0x0`.
 
+## Wave 16: EIP-8565 VOUCH probe, DELEGATECALL TSTORE vouch-spoofing, hybrid secp256k1 AND ML-DSA-65 account, ERC-8547 anchor completion, ERC-7683 PQ intent escrow, zero-crate Rust client
+
+Manifest: [`deployments/wave16.json`](deployments/wave16.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `VouchProbe` | `0xf7c7de12eca984d8c9d5b7ddac1a37d996133d48` | `0x6728c500469ceb9667c982077c219b4cf8e225a2d5e051fd7d1a2568ac110d5b` | 28585 | Track 1a: EIP-8565 `VOUCH` (`0xa5`) probe (raw bytecode) | raw bytecode 0x600d600c600039600d6000f36001602aa560015f5260205ff3 |
+| `ControlProbe` | `0x0fd0453f77199859445f2b654388a93837f5acfa` | `0x1152bd22307fb05f5a505e64205820e5c3be55378a87de91393b7607bd3dfb93` | 28586 | Track 1a: control probe (`0x5b` instead of `0xa5`, raw bytecode) | raw bytecode (VouchProbe init with 0xa5 replaced by 0x5b) |
+| `TStoreDelegateLib` | `0x1274d0cd3b1200cc09dc10eaa5e4fbd5686176bb` | `0xf21153f5117c1085bc6db3d1426214a09f1f3dbd5af9a81bbcd3d5f9a5b9a6cf` | 28597 | Track 1b: `DELEGATECALL` library that writes transient storage | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+| `MigratedSpoofAccount` | `0x25be6b9420348a7c70e51ae5a1148a825dc57912` | `0x5741c361a6d77344d49c7c45249347d3cd2818b5d2ffaf0d02cec9a48dad8cd9` | 28598 | Track 1b: `0xef0101` delegation target with `spoofViaLibrary()` | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+| `UnupgradeableEcRecoverVerifier` | `0x6b03f97519d92bc60659aa1d95eb9b7e76e85985` | `0xdd741f7cb828e90900cb85350f0a2f3c5ad0769d81c70e92cd81dda7f7d992d4` | 28599 | Track 1b: EIP-8151 Bogota vouching verifier | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+| `HybridK1AndMLDSAAccount` | `0x5587b377cff2824c49fdb4c4d31b99c59d0829d2` | `0x3ad091151b62f3d62353cd8caafdce8f809081077b0d711d0939d766f3866293` | 28780 | Track 2: hybrid secp256k1 AND ML-DSA-65 account with `dropClassicalKey()` | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+| `ERC7683PQSettler` | `0xdab8127ddb4366dd413e83921964e2451e2dde8c` | `0x9c11e5c9f09d64badf7f76d732b119d4a4651c328309c483fb406b7943ff00ea` | 28808 | Track 4: ERC-7683 PQ intent settlement escrow | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+
+Abandoned hybrid-account deployments (still deployed on chain):
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `HybridK1AndMLDSAAccount (v1, abandoned)` | `0xbe95a1c7024ca8a1c8f132cf35c08ba26619a9f3` | `0xe4983d94e0a7cb16bdab018a38cedae973a650d0758a067dc6c762f9222bcbc0` | 28717 | Abandoned: v1 had no `receive()`, so plain XDC funding reverted | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+| `HybridK1AndMLDSAAccount (v2, abandoned)` | `0x17b4a9f9fe1878fac4e6182b9329f54d553640c6` | `0xba692fc6d5c5310cbd4e12c9f66e2fe1478000ab6f9275356a795eb5d72fcdf4` | 28722 | Abandoned: v2 hit a `solc 0.8.28 --via-ir` optimization issue that turned the `mload(0x00)` check after `staticcall(0x0113)` into a constant revert | [`contracts/wave16/Wave16.sol`](contracts/wave16/Wave16.sol) |
+
+Related accounts: migrated EOA `0xe5f6682985429b39811e219f9ec618fbfe8467ff` (EIP-7702 Type `0x04` to `MigratedSpoofAccount`, then EIP-7851 `0xef0101`); ERC-8547 anchor account from Wave 14 `ERC8801And8547Account` `0xe9a5f19e7957758e58925f975baa819b218486b6`.
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -304,4 +327,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 160** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 169** (plus the accounts referenced by the Hegota probe).

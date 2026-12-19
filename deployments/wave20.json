@@ -1,0 +1,793 @@
+{
+  "wave": "wave20",
+  "title": "ML-DSA-65 spending-policy vault (merchant allowlist, per-payment cap, epoch cap, freeze, key rotation) for automated API buyers, and a unidirectional ML-DSA-65 payment channel that breaks even at 4 off-chain calls",
+  "verifiedDate": "2026-12-19",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-006270e6-19122026/linux-x86_64/rustc1.100.1",
+  "blocks": "39379-39450",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave20.py",
+    "result": "79/79 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave20-pq-policy-vault-and-mldsa-payment-channels-on-5051/"
+  },
+  "accounts": {
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "merchantA": "0x93364D720116B3bb9528276143C9858E5590fede",
+    "merchantB": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+  },
+  "agentKeys": {
+    "key1Hash": "0x7e4fc81eace4fda157dca06fc490e9a3e75726c7affa8dc94755239bd6969a7b",
+    "key2Hash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+    "pkLen": 1952,
+    "sigLen": 3309
+  },
+  "deployments": [
+    {
+      "name": "W20USDC",
+      "address": "0xb30D8745BF3Dc5391020eda56287e5cA4b18F4D7",
+      "deployTx": "0x01dd5ff806904c63dbdc7531a6b33ebe2e3868ebc065f5c133d076d719d16c22",
+      "block": 39379,
+      "status": 1,
+      "runtimeBytes": 1364,
+      "gasUsed": 2317029,
+      "estimateGas": 2151528,
+      "usedMinusEstimate": 165501,
+      "source": "contracts/wave20/Wave20.sol",
+      "track": "ERC-20 payment token (6 decimals) used by the policy vault and the payment channel"
+    },
+    {
+      "name": "PQAgentPaymentVault",
+      "address": "0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f",
+      "deployTx": "0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05",
+      "block": 39381,
+      "status": 1,
+      "runtimeBytes": 3022,
+      "gasUsed": 4991161,
+      "estimateGas": 4846884,
+      "usedMinusEstimate": 144277,
+      "source": "contracts/wave20/Wave20.sol",
+      "track": "Track 1: ML-DSA-65 spending-policy vault with merchant allowlist, per-payment cap, epoch cap, deadlines, nonce replay protection, owner freeze and key rotation"
+    },
+    {
+      "name": "PQPaymentChannel",
+      "address": "0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d",
+      "deployTx": "0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79",
+      "block": 39436,
+      "status": 1,
+      "runtimeBytes": 3075,
+      "gasUsed": 4963650,
+      "estimateGas": 4819154,
+      "usedMinusEstimate": 144496,
+      "source": "contracts/wave20/Wave20.sol",
+      "track": "Track 2: unidirectional ML-DSA-65 payment channel settling cumulative off-chain vouchers on-chain"
+    }
+  ],
+  "transactions": [
+    {
+      "track": "deploy",
+      "label": "deploy W20USDC",
+      "tx": "0x01dd5ff806904c63dbdc7531a6b33ebe2e3868ebc065f5c133d076d719d16c22",
+      "block": 39379,
+      "status": 1,
+      "gasUsed": 2317029,
+      "calldataBytes": 1390,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQAgentPaymentVault",
+      "tx": "0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05",
+      "block": 39381,
+      "status": 1,
+      "gasUsed": 4991161,
+      "calldataBytes": 3253,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 mint 1000 W20USD to deployer",
+      "tx": "0x02a83c2ba34d7601260ec883babb8713c8abb8123c55109034e7408b3cd9de53",
+      "block": 39383,
+      "status": 1,
+      "gasUsed": 238156,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 fund vault 500 W20USD",
+      "tx": "0x53d0020ea9add96b884a73f78c409e0f975925a598f8c29233e7a4db11f6af8a",
+      "block": 39384,
+      "status": 1,
+      "gasUsed": 140613,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 allowlist Merchant A",
+      "tx": "0xb38369e49b0b9d9d0ffcb65072c98dcecf024a403008e6c54422ffa712854953",
+      "block": 39386,
+      "status": 1,
+      "gasUsed": 127717,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 configure perTxCap=50 epochCap=120 epochDuration=3600",
+      "tx": "0x2e3adead6b9480b782a855835d4628c7d2e7321a2655d67c87fd15b4df5ff180",
+      "block": 39388,
+      "status": 1,
+      "gasUsed": 361678,
+      "calldataBytes": 100,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 register ML-DSA-65 agent key #1",
+      "tx": "0xd457c9903acb6942687928a6feea149b7a5b6cf3e4e4e49919eb41bcb525e906",
+      "block": 39390,
+      "status": 1,
+      "gasUsed": 127292,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 POSa valid payment #1 40 W20USD invoice 101 nonce 0",
+      "tx": "0x7d6cee7a1bd9c29bb4b7957deb9835281722ff0920b78c3e17314477a39d3aac",
+      "block": 39393,
+      "status": 1,
+      "gasUsed": 487533,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGa unallowlisted Merchant B 10 W20USD -> revert",
+      "tx": "0x7ae8639b67160e3c1127236198becd7cf4a6c236fee36995ae02e36cb91ecd72",
+      "block": 39413,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x25bfad8b0000000000000000000000000a8b206e31c024f7ac89a75b4caad75a2c0d358a",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGb over per-tx cap 60 > 50 -> revert",
+      "tx": "0x908170e515d0155547c8c817216766e6f3752d70e7824c626a9ceda7436d0d94",
+      "block": 39415,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0xc154b3a800000000000000000000000000000000000000000000000000000000039387000000000000000000000000000000000000000000000000000000000002faf080",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGc tampered ML-DSA-65 signature -> revert",
+      "tx": "0x39161c41e46e48d844a925447386f7562e5be48db98827874ba8e8bae1623d5f",
+      "block": 39416,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGd replay payment #1 (nonce 0) -> revert",
+      "tx": "0x4e31438294c86dfe05e6a035d9666798a5e15f160b0cec5519cadb982a013e33",
+      "block": 39417,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGe expired deadline -> revert",
+      "tx": "0xec95c49839f4cfa017e8c2c9848b322710099e0d1877a39fd897ca10668961ab",
+      "block": 39419,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x1503f5f8000000000000000000000000000000000000000000000000000000006b27098d000000000000000000000000000000000000000000000000000000006b2709cb",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 POSb valid payment #2 50 W20USD invoice 102 nonce 1",
+      "tx": "0x0cb689516dd8c2aa086cd2e1493069a74eb96f5117f11031ffe063fc6471ee05",
+      "block": 39422,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGf over epoch cap 90+40=130 > 120 -> revert",
+      "tx": "0x5406439aa281217f28223309f89caa1cdee9d85fa0a12cb565976a2eac376f15",
+      "block": 39425,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x0db5c3f80000000000000000000000000000000000000000000000000000000007bfa4800000000000000000000000000000000000000000000000000000000007270e00",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 owner freezes vault",
+      "tx": "0x2cfc49f3542f311d9ccb176abca34a75c778cccf27b31d98c0f47e1de6aa2393",
+      "block": 39426,
+      "status": 1,
+      "gasUsed": 126791,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGg valid key #1 payment 10 W20USD nonce 2 while frozen -> revert",
+      "tx": "0xff902d28cb7b25923951ae2708bde9d7504f9ddff036312fc9aa9abdcd0e4894",
+      "block": 39428,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0xa0822f88",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 owner unfreezes vault",
+      "tx": "0x1efb0b052e29d0232fe1d271efd8d7fed8e433e2474d0a000a0c859345516b90",
+      "block": 39429,
+      "status": 1,
+      "gasUsed": 23088,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 owner rotates agent key to ML-DSA-65 key #2",
+      "tx": "0x825ced9a27d102677fffa6c1a28b2355517e8f3885b0085e9d29130d0bafbd40",
+      "block": 39430,
+      "status": 1,
+      "gasUsed": 29372,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t1",
+      "label": "t1 NEGh old key #1 payment 10 W20USD nonce 2 after rotation -> revert",
+      "tx": "0x89b6654e9617ef3471962154204fef065279b8b88588b400798a9aa51deb18bd",
+      "block": 39432,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0xbc47d964",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t1",
+      "label": "t1 POSc new key #2 payment 20 W20USD invoice 103 nonce 2",
+      "tx": "0x10960a05587b8d42e1c2c737dc260cc43563d20151813715ab6315aa7eb2832a",
+      "block": 39433,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQPaymentChannel",
+      "tx": "0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79",
+      "block": 39436,
+      "status": 1,
+      "gasUsed": 4963650,
+      "calldataBytes": 3267,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t2",
+      "label": "t2 approve channel 200 W20USD",
+      "tx": "0xea5778c6f72563b7a18138e695556e4ead5c48c5a441cf0e1bdb2645b543ae24",
+      "block": 39437,
+      "status": 1,
+      "gasUsed": 127821,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t2",
+      "label": "t2 open channel #1 with 200 W20USD for Merchant A + key #2",
+      "tx": "0xba8f2aa6400c10fc93d3dd7b2b36f42d7b2e5d3b1c79702d05e40a5bbc718baf",
+      "block": 39439,
+      "status": 1,
+      "gasUsed": 814342,
+      "calldataBytes": 132,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t2",
+      "label": "t2 POSa settle voucher #1 cumulative 35 nonce 1",
+      "tx": "0x7888413bb8107948bf1cdebfcf89dcea59144c343dbf262ca234fd0f068ef8fe",
+      "block": 39441,
+      "status": 1,
+      "gasUsed": 382262,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t2",
+      "label": "t2 NEGa stale cumulative 30 <= 35 -> revert",
+      "tx": "0x50fbfb6d4dc7c69258a7cb44e070119276cb9e09ca686074740e91373c9f54eb",
+      "block": 39443,
+      "status": 0,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0xbd6f50620000000000000000000000000000000000000000000000000000000001c9c3800000000000000000000000000000000000000000000000000000000002160ec0",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t2",
+      "label": "t2 NEGb over-deposit cumulative 250 > 200 -> revert",
+      "tx": "0xe4a47381fe27d21efb00f8c76ca4aead19a8f5c8b875c35e8329afbf232fbba8",
+      "block": 39444,
+      "status": 0,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x303eeb1d000000000000000000000000000000000000000000000000000000000ee6b280000000000000000000000000000000000000000000000000000000000bebc200",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t2",
+      "label": "t2 NEGc tampered ML-DSA-65 voucher signature -> revert",
+      "tx": "0xd3a1d43ee2cd8647b2e60191ecbdff1ceaab56f6c1220c8bf6117aeced8a2067",
+      "block": 39446,
+      "status": 0,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "revertError": {
+        "code": 3,
+        "data": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "t2",
+      "label": "t2 POSb settle voucher #2 cumulative 85 nonce 2",
+      "tx": "0xa63fa1abd3f5e9f99c20dfebea527e129aac3db18790625b342b50f7135a5e4f",
+      "block": 39448,
+      "status": 1,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    },
+    {
+      "track": "t2",
+      "label": "t2 POSc owner closes channel #1 (refund 115)",
+      "tx": "0x3787d0e4b46599dc72f72915a54d875887f52fc87907c06ffc2577b27f4a3fca",
+      "block": 39450,
+      "status": 1,
+      "gasUsed": 61659,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "revertError": null
+    }
+  ],
+  "track1": {
+    "token": "0xb30D8745BF3Dc5391020eda56287e5cA4b18F4D7",
+    "vault": "0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f",
+    "states": {
+      "configured": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 40000000,
+        "nonce": 1,
+        "frozen": 0,
+        "agentPubKeyHash": "0x7e4fc81eace4fda157dca06fc490e9a3e75726c7affa8dc94755239bd6969a7b",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      },
+      "afterPayment1": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 40000000,
+        "nonce": 1,
+        "frozen": 0,
+        "agentPubKeyHash": "0x7e4fc81eace4fda157dca06fc490e9a3e75726c7affa8dc94755239bd6969a7b",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      },
+      "afterNegatives1": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 40000000,
+        "nonce": 1,
+        "frozen": 0,
+        "agentPubKeyHash": "0x7e4fc81eace4fda157dca06fc490e9a3e75726c7affa8dc94755239bd6969a7b",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      },
+      "afterPayment2": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 90000000,
+        "nonce": 2,
+        "frozen": 0,
+        "agentPubKeyHash": "0x7e4fc81eace4fda157dca06fc490e9a3e75726c7affa8dc94755239bd6969a7b",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      },
+      "afterRotate": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 90000000,
+        "nonce": 2,
+        "frozen": 0,
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      },
+      "final": {
+        "perTxCap": 50000000,
+        "epochCap": 120000000,
+        "epochDuration": 3600,
+        "epochStart": 1797720463,
+        "epochSpent": 110000000,
+        "nonce": 3,
+        "frozen": 0,
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3"
+      }
+    },
+    "payment1Event": {
+      "amount": 40000000,
+      "epochSpent": 40000000,
+      "digest": "0xaca3c95a556162d8882a201aed6e507552fc34d677827f5d0ceb7a4ab13838ab",
+      "precompileGas": 16358,
+      "invoiceIdTopic": 101
+    },
+    "finalBalances": {
+      "vault": 390000000,
+      "merchantA": 110000000,
+      "merchantB": 0
+    }
+  },
+  "track2": {
+    "channel": "0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d",
+    "states": {
+      "opened": {
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "merchant": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "deposit": 200000000,
+        "settledAmount": 0,
+        "lastVoucherNonce": 0,
+        "expiry": 1797806961,
+        "open": true
+      },
+      "afterSettle1": {
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "merchant": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "deposit": 200000000,
+        "settledAmount": 35000000,
+        "lastVoucherNonce": 1,
+        "expiry": 1797806961,
+        "open": true
+      },
+      "afterSettle2": {
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "merchant": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "deposit": 200000000,
+        "settledAmount": 85000000,
+        "lastVoucherNonce": 2,
+        "expiry": 1797806961,
+        "open": true
+      },
+      "closed": {
+        "owner": "0xca69057ab974c775899f52d66682b386f2bba7a3",
+        "merchant": "0x93364d720116b3bb9528276143c9858e5590fede",
+        "agentPubKeyHash": "0xa43bda697852c65a0868f394727869a70198f518514d150a405fbaf0fb6a03d3",
+        "deposit": 0,
+        "settledAmount": 85000000,
+        "lastVoucherNonce": 2,
+        "expiry": 1797806961,
+        "open": false
+      }
+    },
+    "settle1Event": {
+      "cumulativeAmount": 35000000,
+      "delta": 35000000,
+      "settledAmount": 35000000,
+      "precompileGas": 16361
+    },
+    "settle2Event": {
+      "cumulativeAmount": 85000000,
+      "delta": 50000000,
+      "settledAmount": 85000000,
+      "precompileGas": 16361
+    },
+    "closeEvent": {
+      "paidTotal": 85000000,
+      "refund": 115000000
+    },
+    "ownerRefundReceived": 115000000,
+    "channelContractBalance": 0,
+    "merchantAReceived": 85000000
+  },
+  "track3": {
+    "gap10": {
+      "eoa7851": "0x9b0967Db02F33060506C231d997c9305a9Ae0BD1",
+      "code": "0xef01017db645b966da3b0af1a08dfbd45a6026e3fa173b",
+      "nonceLatestBefore": 3,
+      "noncePendingBefore": 3,
+      "rawTxType": "0x02",
+      "sendRawTransactionResponse": {
+        "error": {
+          "code": -32000,
+          "message": "sender key retired by an 0xef0101 delegation: 0x9b0967Db02F33060506C231d997c9305a9Ae0BD1"
+        }
+      },
+      "rejectedAtIngress": true,
+      "acceptedIntoTxpool": false
+    },
+    "gap02": [
+      {
+        "name": "W20USDC",
+        "address": "0xb30D8745BF3Dc5391020eda56287e5cA4b18F4D7",
+        "tx": "0x01dd5ff806904c63dbdc7531a6b33ebe2e3868ebc065f5c133d076d719d16c22",
+        "block": 39379,
+        "runtimeBytes": 1364,
+        "initCodeBytes": 1390,
+        "gasUsed": 2317029,
+        "estGas": 2151528,
+        "usedMinusEst": 165501
+      },
+      {
+        "name": "PQAgentPaymentVault",
+        "address": "0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f",
+        "tx": "0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05",
+        "block": 39381,
+        "runtimeBytes": 3022,
+        "initCodeBytes": 3253,
+        "gasUsed": 4991161,
+        "estGas": 4846884,
+        "usedMinusEst": 144277
+      },
+      {
+        "name": "PQPaymentChannel",
+        "address": "0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d",
+        "tx": "0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79",
+        "block": 39436,
+        "runtimeBytes": 3075,
+        "initCodeBytes": 3267,
+        "gasUsed": 4963650,
+        "estGas": 4819154,
+        "usedMinusEst": 144496
+      }
+    ],
+    "gap04": [
+      {
+        "name": "PQ_VERIFY",
+        "address": "0x0000000000000000000000000000000000000101",
+        "gasIsPlaceholder": true
+      },
+      {
+        "name": "VERIFY_MLDSA65",
+        "address": "0x0000000000000000000000000000000000000113",
+        "gasIsPlaceholder": true
+      },
+      {
+        "name": "VERIFY_SLHDSA_SHA2_128S",
+        "address": "0x0000000000000000000000000000000000000115",
+        "gasIsPlaceholder": true
+      }
+    ]
+  },
+  "finalBalances": {
+    "deployerW20": 415000000,
+    "vaultW20": 390000000,
+    "channelW20": 0,
+    "merchantAW20": 195000000,
+    "merchantBW20": 0,
+    "totalSupply": 1000000000
+  },
+  "supplementary": {
+    "gap02SenderProbe": [
+      {
+        "name": "W20USDC",
+        "actual": 2317029,
+        "recordedEstFromDeployer": 2151528,
+        "estFrom_deployer": 2151528,
+        "estFrom_bob": 2336585,
+        "bobMinusDeployer": 185057,
+        "bobMinusActual": 19556
+      },
+      {
+        "name": "PQAgentPaymentVault",
+        "actual": 4991161,
+        "recordedEstFromDeployer": 4846884,
+        "estFrom_deployer": 4846884,
+        "estFrom_bob": 5031941,
+        "bobMinusDeployer": 185057,
+        "bobMinusActual": 40780
+      },
+      {
+        "name": "PQPaymentChannel",
+        "actual": 4963650,
+        "recordedEstFromDeployer": 4819154,
+        "estFrom_deployer": 4819154,
+        "estFrom_bob": 5004211,
+        "bobMinusDeployer": 185057,
+        "bobMinusActual": 40561
+      }
+    ],
+    "calldataAnalysis": {
+      "t1 POSa valid payment #1 40 W20USD invoice 101 nonce 0": {
+        "bytes": 5540,
+        "zeroBytes": 269,
+        "nonzeroBytes": 5271,
+        "tokens": 21353,
+        "eip7623Floor": 234530,
+        "standardCalldataGas": 106412,
+        "gasUsed": 487533
+      },
+      "t1 POSb valid payment #2 50 W20USD invoice 102 nonce 1": {
+        "bytes": 5540,
+        "zeroBytes": 272,
+        "nonzeroBytes": 5268,
+        "tokens": 21344,
+        "eip7623Floor": 234440,
+        "standardCalldataGas": 106376,
+        "gasUsed": 369560
+      },
+      "t1 POSc new key #2 payment 20 W20USD invoice 103 nonce 2": {
+        "bytes": 5540,
+        "zeroBytes": 269,
+        "nonzeroBytes": 5271,
+        "tokens": 21353,
+        "eip7623Floor": 234530,
+        "standardCalldataGas": 106412,
+        "gasUsed": 369560
+      },
+      "t1 NEGc tampered ML-DSA-65 signature -> revert": {
+        "bytes": 5540,
+        "zeroBytes": 273,
+        "nonzeroBytes": 5267,
+        "tokens": 21341,
+        "eip7623Floor": 234410,
+        "standardCalldataGas": 106364,
+        "gasUsed": 369560
+      },
+      "t2 POSa settle voucher #1 cumulative 35 nonce 1": {
+        "bytes": 5508,
+        "zeroBytes": 270,
+        "nonzeroBytes": 5238,
+        "tokens": 21222,
+        "eip7623Floor": 233220,
+        "standardCalldataGas": 105888,
+        "gasUsed": 382262
+      },
+      "t2 POSb settle voucher #2 cumulative 85 nonce 2": {
+        "bytes": 5508,
+        "zeroBytes": 268,
+        "nonzeroBytes": 5240,
+        "tokens": 21228,
+        "eip7623Floor": 233280,
+        "standardCalldataGas": 105912,
+        "gasUsed": 367512
+      },
+      "t1 fund vault 500 W20USD": {
+        "bytes": 68,
+        "zeroBytes": 41,
+        "nonzeroBytes": 27,
+        "tokens": 149,
+        "eip7623Floor": 22490,
+        "standardCalldataGas": 21596,
+        "gasUsed": 140613
+      }
+    },
+    "gap10Repeat": {
+      "nonce": 3,
+      "response": {
+        "error": {
+          "code": -32000,
+          "message": "sender key retired by an 0xef0101 delegation: 0x9b0967Db02F33060506C231d997c9305a9Ae0BD1"
+        }
+      },
+      "code": "0xef01017db645b966da3b0af1a08dfbd45a6026e3fa173b",
+      "nonceAfter": 3
+    },
+    "pqStage": {
+      "block": "0x99d1",
+      "chainId": "0x13bb",
+      "stage": "stage4PurePq",
+      "stage1Block": "0x78",
+      "stage2Block": "0x12c",
+      "stage3Block": "0x1e0",
+      "stageIndex": "0x4"
+    }
+  },
+  "gaps": {
+    "GAP-02": "open: eth_estimateGas underestimated all 3 top-level CREATE deployments by 144,277 to 165,501 gas from the deployer; workaround +250,000 gas buffer",
+    "GAP-04": "open: eth_getPqPrecompiles reports gasIsPlaceholder: true for 0x0113 and 0x0115",
+    "GAP-10": "closed for Type 0x02: a fresh Type 0x02 transaction from the EIP-7851 0xef0101-deactivated account is rejected at eth_sendRawTransaction ingress (sender key retired by an 0xef0101 delegation) and the nonce stays 3; Type 0x04 ingress parity not re-verified in this wave"
+  }
+}

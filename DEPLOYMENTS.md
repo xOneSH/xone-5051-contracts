@@ -368,4 +368,17 @@ Manifest: [`deployments/wave19.json`](deployments/wave19.json)
 | `PQProgrammableWallet` | `0x435D0d71b092BdDc31c1281224f46405A2c43b95` | `0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e` | 35762 | Track 1: in-place authority rotation ECDSA -> ML-DSA-65 (0x0113) -> SLH-DSA-SHA2-128s (0x0115) with preserved allowances | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 | `PQ3of5Multisig` | `0x615af6b122E8450c100c96912F8fff2F61C0339F` | `0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057` | 35822 | Track 2: single-transaction 3-of-5 ML-DSA-65 multisig, inline public keys vs 4-byte (uint32) public-key registry | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 
-**Total contract addresses documented: 184** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 187** (plus the accounts referenced by the Hegota probe).
+
+
+## Wave 20: ML-DSA-65 spending-policy vault and unidirectional ML-DSA-65 payment channel
+
+Manifest: [`deployments/wave20.json`](deployments/wave20.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W20USDC` | `0xb30D8745BF3Dc5391020eda56287e5cA4b18F4D7` | `0x01dd5ff806904c63dbdc7531a6b33ebe2e3868ebc065f5c133d076d719d16c22` | 39379 | ERC-20 payment token (6 decimals) used by the policy vault and the payment channel | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
+| `PQAgentPaymentVault` | `0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f` | `0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05` | 39381 | Track 1: ML-DSA-65 spending-policy vault with merchant allowlist, per-payment cap, epoch cap, deadlines, nonce replay protection, owner freeze and key rotation | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
+| `PQPaymentChannel` | `0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d` | `0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79` | 39436 | Track 2: unidirectional ML-DSA-65 payment channel settling cumulative off-chain vouchers on-chain | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
+
+**Total contract addresses documented: 187** (plus the accounts referenced by the Hegota probe).

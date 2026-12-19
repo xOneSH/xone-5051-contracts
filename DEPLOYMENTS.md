@@ -251,6 +251,26 @@ Manifest: [`deployments/wave14.json`](deployments/wave14.json)
 | `Reentering7702Attacker` | `0x92410c0a5c2a27b4039606eba0638f2a6fc02837` | `0xfa0ce705eea51bf568387f4cd212f4298ac58f3c3cbf275445d96f9eb98d4436` | 27178 | EIP-7702 delegate that re-enters on receive() | [`contracts/wave14/Wave14_T234.sol`](contracts/wave14/Wave14_T234.sol) |
 | `ERC8801And8547Account` | `0xe9a5f19e7957758e58925f975baa819b218486b6` | `0xc6b39872bc1b46c3df0aa1d55c7ba820141288d228f687cad85bd71aef9bd591` | 27568 | ERC-8801 crypto-agile PQ account (0x0113 / 0x0115) + ERC-8547 action-log Merkle anchor (pure Yul, 713 B) | [`contracts/wave14/ERC8801And8547.yul`](contracts/wave14/ERC8801And8547.yul) |
 
+## Wave 15: ERC-7683-style PQ intent settlement, ML-DSA-65 Dutch order fills, BN254 / ZK precompile suite, live Rust client
+
+Manifest: [`deployments/wave15.json`](deployments/wave15.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `IntentToken` | `0x9d4836393d879b981bc74deeec50cfc433e0034b` | `0x36e6eadd0948dcc03d3b0bbb4fd352c943dbb3aff9a82c739db2b77238234fab` | 28566 | Test token `W15IT` for intent and Dutch order settlement | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+| `PQIntentSettlement7683` | `0x58bca54e154aa2450eed008f42dd8fc33cb46bea` | `0xa0e60bba47f8839b72f8b6016f1b99cbca6a6f48298f62a4c863dc4459be89e6` | 28691 | ERC-7683-style PQ intent settlement (ML-DSA-65 `openFor` via `0x0113`) | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+| `DutchOrderBookPQ` | `0x2eb58f874559ff21b2a08ffd814331d3a6de5174` | `0x2ef8dfef1aaa0952bdc6c5aaa2fa26e0dfd743486ba4f2aaf8ec1202d306d6b3` | 28692 | Dutch order book with off-chain ML-DSA-65 orders and nonce bitmap | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+| `ZKPrecompileSuite` | `0xfc5612dfdc02c230d068fa3818fa82028cd53b31` | `0x6ac0496a67b9d725db2ad45bb45596da6793cdd377b0cd170c41f8a5ff1cc136` | 28571 | BN254 / ZK precompile suite (`0x05`-`0x09`, `0x0a` probe) | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+
+Superseded first versions (still deployed on chain):
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `PQIntentSettlement7683 (v1, superseded)` | `0xc533be4928ec796810ebedfb5d82255febfe5c17` | `0x9a789115c9f0cbdca0e6e34d45dc9f60b62b0e09b290f6d63ceabd14e28a97cd` | 28568 | Superseded first version (application-level inline-assembly verifier bug; replaced by the v2 deployment above) | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+| `DutchOrderBookPQ (v1, superseded)` | `0x96fdffe6f64f9b0b8ad4853ed788ba37d922c01e` | `0xb8f1500b43e233146ad47c3c216ee60b051f72aa39e6452149ada2c547863007` | 28569 | Superseded first version (application-level inline-assembly verifier bug; replaced by the v2 deployment above) | [`contracts/wave15/Wave15ERC7683DutchBN254.sol`](contracts/wave15/Wave15ERC7683DutchBN254.sol) |
+
+Wave 14 follow-up: the ERC-8547 `anchorDailyRoot(20261219, ...)` write on `ERC8801And8547Account` was broadcast on chain in `0x54d088a816a4ce307b46958fd75e7761e6fb11a40b000e8322f8d984698e1ecf` (block `28469`, `status: 0x1`, `363,416` gas); the duplicate `dayEpoch` write `0x7d35cf8d2826803516999d01a906fe12ee38efb9b4522e3a138e81bf9f2bc5d5` (block `28471`) reverted with `status: 0x0`.
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -284,4 +304,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 154** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 160** (plus the accounts referenced by the Hegota probe).

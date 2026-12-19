@@ -49,6 +49,8 @@ TXS = [
     ('T3:unknown_scheme99_revert', '0x86f7ddf0d4b010e8be5930b979a8ee2a3d256e4b35f1bafdd5139b86913b3bba', 0, 27623),
 ]
 
+T4_ANCHOR_TX = '0x54d088a816a4ce307b46958fd75e7761e6fb11a40b000e8322f8d984698e1ecf'
+T4_DUP_TX = '0x7d35cf8d2826803516999d01a906fe12ee38efb9b4522e3a138e81bf9f2bc5d5'
 T4_DAY_EPOCH = 20261219
 T4_MERKLE_ROOT = '0x1a1eff449d21283dc5446040c9f1f2a6d007a774f46737d26a7034863f7b7fec'
 T4_SLOT = '0x794719be69e2d0c69e37401d21ce486fd90446a9f4b451482f77db46a4b138da'
@@ -178,8 +180,23 @@ def main():
     check("T3 ERC8801 schemeConfig(3) registered (ML-DSA-87 params)", cfg3 == exp_cfg3, hex(cfg3))
 
     # 7. Track 4 live verification: ERC-8547 anchorDailyRoot (valid + tampered + duplicate) & Merkle inclusion
+    # On-chain completion (2026-12-19): anchorDailyRoot broadcast + duplicate-epoch revert
+    rc_anchor = rpc("eth_getTransactionReceipt", [T4_ANCHOR_TX])
+    tx_anchor = rpc("eth_getTransactionByHash", [T4_ANCHOR_TX])
+    ok_anchor = (rc_anchor is not None and int(rc_anchor["status"], 16) == 1
+                 and (tx_anchor.get("to") or "").lower() == uni.lower()
+                 and tx_anchor["input"].lower() == T4_ANCHOR_CALLDATA.lower())
+    check("T4 ERC8547 anchorDailyRoot(20261219) ON-CHAIN tx status 0x1 + exact signed calldata", ok_anchor,
+          f"tx={T4_ANCHOR_TX} blk={int(rc_anchor['blockNumber'], 16) if rc_anchor else None} gasUsed={int(rc_anchor['gasUsed'], 16) if rc_anchor else None}")
+    stored = rpc("eth_getStorageAt", [uni, T4_SLOT, "latest"])
+    check("T4 ERC8547 dailyRoot storage slot == merkleRoot (live state)", stored.lower() == T4_MERKLE_ROOT.lower(), stored)
+    rc_dup = rpc("eth_getTransactionReceipt", [T4_DUP_TX])
+    tx_dup = rpc("eth_getTransactionByHash", [T4_DUP_TX])
+    ok_dup = rc_dup is not None and int(rc_dup["status"], 16) == 0 and tx_dup["input"].lower() == T4_ANCHOR_CALLDATA.lower()
+    check("T4 ERC8547 duplicate dayEpoch=20261219 ON-CHAIN tx REVERTS (status 0x0)", ok_dup,
+          f"tx={T4_DUP_TX} blk={int(rc_dup['blockNumber'], 16) if rc_dup else None} st={int(rc_dup['status'], 16) if rc_dup else None}")
     res_valid = rpc_raw("eth_call", [{"to": uni, "data": T4_ANCHOR_CALLDATA}, "latest"])
-    check("T4 ERC8547 anchorDailyRoot valid ML-DSA-65 via 0x0113 succeeds (eth_call)", res_valid.get("result") == "0x", str(res_valid))
+    check("T4 ERC8547 re-anchor of anchored dayEpoch reverts on eth_call (post-anchor state)", "error" in res_valid, str(res_valid.get("error", {}).get("message", "")))
     bad_cd = bytearray(bytes.fromhex(T4_ANCHOR_CALLDATA[2:]))
     bad_cd[2000] ^= 0xFF
     res_bad = rpc_raw("eth_call", [{"to": uni, "data": "0x" + bad_cd.hex()}, "latest"])
@@ -189,10 +206,10 @@ def main():
     check("T4 ERC8547 duplicate dayEpoch reverts (eth_call stateDiff)", "error" in res_dup, str(res_dup.get("error", {}).get("message", "")))
     def enc_inc(ep, leaf, proof):
         return "0x2769a777" + pad_u256(ep) + leaf[2:] + pad_u256(96) + pad_u256(len(proof)) + "".join(p[2:] for p in proof)
-    inc_ok = call_u256(uni, enc_inc(T4_DAY_EPOCH, T4_LEAF0, T4_PROOF0), override=ov)
-    inc_bad = call_u256(uni, enc_inc(T4_DAY_EPOCH, T4_FORGED_LEAF, T4_PROOF0), override=ov)
-    check("T4 ERC8547 verifyActionInclusion(valid leaf) == True", inc_ok == 1, str(bool(inc_ok)))
-    check("T4 ERC8547 verifyActionInclusion(forged leaf) == False", inc_bad == 0, str(bool(inc_bad)))
+    inc_ok = call_u256(uni, enc_inc(T4_DAY_EPOCH, T4_LEAF0, T4_PROOF0))
+    inc_bad = call_u256(uni, enc_inc(T4_DAY_EPOCH, T4_FORGED_LEAF, T4_PROOF0))
+    check("T4 ERC8547 verifyActionInclusion(valid leaf) == True (live on-chain storage)", inc_ok == 1, str(bool(inc_ok)))
+    check("T4 ERC8547 verifyActionInclusion(forged leaf) == False (live on-chain storage)", inc_bad == 0, str(bool(inc_bad)))
 
     print(f"\nSUMMARY: {passed}/{passed + failed} PASS, {failed} FAIL")
     sys.exit(0 if failed == 0 else 1)

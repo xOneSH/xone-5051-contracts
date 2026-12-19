@@ -98,7 +98,15 @@ def aw(a):
 def rcpt(h):
     return rpc("eth_getTransactionReceipt", [h])
 def logs_of(addr, frm):
-    return rpc("eth_getLogs", [{"address": addr, "fromBlock": hex(frm), "toBlock": "latest"}])
+    # eth_getLogs allows at most 10,000 blocks per query, so scan from frm to the head in chunks.
+    head = int(rpc("eth_blockNumber", []), 16)
+    out = []
+    start = frm
+    while start <= head:
+        end = min(start + 9999, head)
+        out.extend(rpc("eth_getLogs", [{"address": addr, "fromBlock": hex(start), "toBlock": hex(end)}]))
+        start = end + 1
+    return out
 
 FULL = {
     "FullERC20-A": ("0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675", 2803, "0xc6f5c2bc779f2a4e873a17660436da96df60ec8ac769c2701333e91149c6a321"),

@@ -32,3 +32,6 @@ tools/output/
 # OS / editor
 .DS_Store
 *.swp
+
+# Rust build output
+target/

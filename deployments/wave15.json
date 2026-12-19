@@ -1,0 +1,909 @@
+{
+  "wave": "wave15",
+  "title": "ERC-7683-style PQ intent settlement, ML-DSA-65 Dutch order fills, BN254 / ZK precompile suite and live Rust client",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+  "blocks": "28469-28882",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave15.py",
+    "result": "61/61 PASS"
+  },
+  "deployments": [
+    {
+      "name": "IntentToken",
+      "address": "0x9d4836393D879b981BC74DEEeC50CFc433e0034B",
+      "deployTx": "0x36e6eadd0948dcc03d3b0bbb4fd352c943dbb3aff9a82c739db2b77238234fab",
+      "block": 28566,
+      "status": 1,
+      "runtimeBytes": 1510,
+      "gasUsed": 2992365,
+      "estimateGas": 2832224,
+      "estimateMinusUsed": -160141,
+      "source": "contracts/wave15/Wave15ERC7683DutchBN254.sol"
+    },
+    {
+      "name": "PQIntentSettlement7683",
+      "address": "0x58BCA54E154aa2450EEd008F42dD8FC33CB46BEa",
+      "deployTx": "0xa0e60bba47f8839b72f8b6016f1b99cbca6a6f48298f62a4c863dc4459be89e6",
+      "block": 28691,
+      "status": 1,
+      "runtimeBytes": 3456,
+      "gasUsed": 5552371,
+      "estimateGas": 5412548,
+      "estimateMinusUsed": -139823,
+      "source": "contracts/wave15/Wave15ERC7683DutchBN254.sol"
+    },
+    {
+      "name": "DutchOrderBookPQ",
+      "address": "0x2eb58F874559Ff21b2a08fFd814331D3A6DE5174",
+      "deployTx": "0x2ef8dfef1aaa0952bdc6c5aaa2fa26e0dfd743486ba4f2aaf8ec1202d306d6b3",
+      "block": 28692,
+      "status": 1,
+      "runtimeBytes": 2621,
+      "gasUsed": 4261159,
+      "estimateGas": 4111088,
+      "estimateMinusUsed": -150071,
+      "source": "contracts/wave15/Wave15ERC7683DutchBN254.sol"
+    },
+    {
+      "name": "ZKPrecompileSuite",
+      "address": "0xfC5612DfDC02c230d068fa3818FA82028cD53B31",
+      "deployTx": "0x6ac0496a67b9d725db2ad45bb45596da6793cdd377b0cd170c41f8a5ff1cc136",
+      "block": 28571,
+      "status": 1,
+      "runtimeBytes": 1167,
+      "gasUsed": 2012274,
+      "estimateGas": 1844355,
+      "estimateMinusUsed": -167919,
+      "source": "contracts/wave15/Wave15ERC7683DutchBN254.sol"
+    }
+  ],
+  "supersededDeployments": [
+    {
+      "name": "PQIntentSettlement7683 (v1, superseded)",
+      "address": "0xc533Be4928ec796810EbEDfb5D82255FebFe5C17",
+      "deployTx": "0x9a789115c9f0cbdca0e6e34d45dc9f60b62b0e09b290f6d63ceabd14e28a97cd",
+      "block": 28568,
+      "status": 1,
+      "runtimeBytes": 3816,
+      "gasUsed": 6108637,
+      "estimateGas": 5973228,
+      "estimateMinusUsed": -135409
+    },
+    {
+      "name": "DutchOrderBookPQ (v1, superseded)",
+      "address": "0x96fdffE6f64f9B0B8AD4853ed788Ba37D922c01e",
+      "deployTx": "0xb8f1500b43e233146ad47c3c216ee60b051f72aa39e6452149ada2c547863007",
+      "block": 28569,
+      "status": 1,
+      "runtimeBytes": 2810,
+      "gasUsed": 4552983,
+      "estimateGas": 4405228,
+      "estimateMinusUsed": -147755
+    }
+  ],
+  "supersededReason": "v1 inline-assembly verifier returned false for valid ML-DSA-65 signatures: openFor reverted 'execution reverted: bad pq sig' although debug_traceCall showed the 0x0113 STATICCALL returned 1 and memory slot 0 held 1; the assembly-assigned return variable was not propagated. Replaced by a Solidity-level staticcall.",
+  "accounts": {
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "user_swapper": "0x4DbeE2046546489E4c31afFfDfFAe3583C6e7A65",
+    "solver_filler": "0x690ad30caED25d432873443c9078404FcAEE1bda"
+  },
+  "pqKeyHashes": {
+    "wave15_user_ml_hash": "0xa3511c6c44a2573fab3cc59b5debd2526f393549468d13c02b8710959160f2eb"
+  },
+  "runRecord": {
+    "verified_date": "2026-12-19",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chain_id": 5051,
+    "web3_clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+    "start_block": 28564,
+    "accounts": {
+      "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "user_swapper": "0x4DbeE2046546489E4c31afFfDfFAe3583C6e7A65",
+      "solver_filler": "0x690ad30caED25d432873443c9078404FcAEE1bda"
+    },
+    "pq_key_hashes": {
+      "wave15_user_ml_hash": "0xa3511c6c44a2573fab3cc59b5debd2526f393549468d13c02b8710959160f2eb"
+    },
+    "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+    "contracts": {
+      "IntentToken": {
+        "name": "IntentToken",
+        "address": "0x9d4836393D879b981BC74DEEeC50CFc433e0034B",
+        "runtimeBytes": 1510,
+        "tx": "0x36e6eadd0948dcc03d3b0bbb4fd352c943dbb3aff9a82c739db2b77238234fab",
+        "block": 28566,
+        "status": 1,
+        "gasUsed": 2992365,
+        "estGas": 2832224,
+        "estMinusUsed": -160141
+      },
+      "PQIntentSettlement7683": {
+        "label": "deploy PQIntentSettlement7683",
+        "tx": "0xa0e60bba47f8839b72f8b6016f1b99cbca6a6f48298f62a4c863dc4459be89e6",
+        "block": 28691,
+        "status": 1,
+        "gasUsed": 5552371,
+        "estGas": 5412548,
+        "estMinusUsed": -139823,
+        "estError": null,
+        "contractAddress": "0x58bca54e154aa2450eed008f42dd8fc33cb46bea",
+        "logsCount": 0,
+        "name": "PQIntentSettlement7683",
+        "address": "0x58BCA54E154aa2450EEd008F42dD8FC33CB46BEa",
+        "runtimeBytes": 3456
+      },
+      "DutchOrderBookPQ": {
+        "label": "deploy DutchOrderBookPQ",
+        "tx": "0x2ef8dfef1aaa0952bdc6c5aaa2fa26e0dfd743486ba4f2aaf8ec1202d306d6b3",
+        "block": 28692,
+        "status": 1,
+        "gasUsed": 4261159,
+        "estGas": 4111088,
+        "estMinusUsed": -150071,
+        "estError": null,
+        "contractAddress": "0x2eb58f874559ff21b2a08ffd814331d3a6de5174",
+        "logsCount": 0,
+        "name": "DutchOrderBookPQ",
+        "address": "0x2eb58F874559Ff21b2a08fFd814331D3A6DE5174",
+        "runtimeBytes": 2621
+      },
+      "ZKPrecompileSuite": {
+        "name": "ZKPrecompileSuite",
+        "address": "0xfC5612DfDC02c230d068fa3818FA82028cD53B31",
+        "runtimeBytes": 1167,
+        "tx": "0x6ac0496a67b9d725db2ad45bb45596da6793cdd377b0cd170c41f8a5ff1cc136",
+        "block": 28571,
+        "status": 1,
+        "gasUsed": 2012274,
+        "estGas": 1844355,
+        "estMinusUsed": -167919
+      }
+    },
+    "run1_setup": {
+      "run1_deployer_transfer_to_recipient_2000": {
+        "tx": "0xfba79e0ac9e99a3f34690f72a45eb74fefb7464717607bd68561733f2eaffa08",
+        "block": 28572,
+        "status": 1,
+        "gasUsed": 140529,
+        "estGas": 141670
+      },
+      "run1_deployer_approve_settlement": {
+        "tx": "0x920780255b1bfd151023d96da5d304c5a869520ebbb9042f42966d953371a6df",
+        "block": 28573,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260
+      },
+      "run1_deployer_approve_dutch": {
+        "tx": "0x61cba118e827c2ec77fb1b7c15ec5f9f2a943383c3c20072ba36ccb42aa8a5e7",
+        "block": 28574,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260
+      },
+      "run1_note": "Run 1 (shared deployer as user, recipient 0x9336...fede as solver) stopped before solver approvals: recipient held only 0.011854 XDC -> eth_sendRawTransaction error {'code': -32000, 'message': 'insufficient funds for gas * price + value'}. A concurrent session also began transacting from the shared deployer, so run 2 uses dedicated EOAs."
+    },
+    "setup": {
+      "fund_user": {
+        "label": "setup fund dedicated user 5 XDC",
+        "tx": "0xc20083511cf43ab3d81f38cb505fa43344888671d4a888668de58511a36aa355",
+        "block": 28636,
+        "status": 1,
+        "gasUsed": 204600,
+        "estGas": 207391,
+        "estMinusUsed": 2791,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "fund_solver": {
+        "label": "setup fund dedicated solver/filler 5 XDC",
+        "tx": "0xd25642e8db493f9272d98c637a78a78e494ee39f113104a9a80652da406d9095",
+        "block": 28637,
+        "status": 1,
+        "gasUsed": 204600,
+        "estGas": 207391,
+        "estMinusUsed": 2791,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "user_token_funding": {
+        "label": "setup deployer->user 5000 W15IT",
+        "tx": "0x31c5e3a3258790ece2b09b16b77d342e27b0a95e4f2fcfdef1b4e6b31d2b876f",
+        "block": 28638,
+        "status": 1,
+        "gasUsed": 140541,
+        "estGas": 141682,
+        "estMinusUsed": 1141,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "solver_token_funding": {
+        "label": "setup deployer->solver 3000 W15IT",
+        "tx": "0xcd7628fc4d93644000fcaddb1dfa2c17736be91cec1e7a75f4ed552c88e352aa",
+        "block": 28639,
+        "status": 1,
+        "gasUsed": 140529,
+        "estGas": 141670,
+        "estMinusUsed": 1141,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "user_approve_settlement": {
+        "label": "setup user_approve_settlement",
+        "tx": "0xa276b7374ab726a77e435b9bc1eeab1b68904d3c64d01494dd1ce46a31917880",
+        "block": 28640,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "user_approve_dutch": {
+        "label": "setup user_approve_dutch",
+        "tx": "0x98581d885e55a713f7384650e7d77473af8c3c133a0e63973055f252c02421fe",
+        "block": 28641,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "solver_approve_settlement": {
+        "label": "setup solver_approve_settlement",
+        "tx": "0xc6591f28ebc98f3be2324753744cd085949281b87569ab7b64896eef4af2f455",
+        "block": 28642,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "solver_approve_dutch": {
+        "label": "setup solver_approve_dutch",
+        "tx": "0xf856f0573e5a834866da655280ea653dcf207267c4db8b9b83082658f1f30561",
+        "block": 28643,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "register_pq_key_settlement": {
+        "label": "setup user registerPQKey on settlement",
+        "tx": "0x558941860111cd99aa731ab5d18386aab1e8b981fe2a25c1aa1fc3485ba2ffc7",
+        "block": 28644,
+        "status": 1,
+        "gasUsed": 159622,
+        "estGas": 160838,
+        "estMinusUsed": 1216,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "register_pq_key_dutch": {
+        "label": "setup user registerPQKey on dutch book",
+        "tx": "0x96f11fc8ff23b5fcb16ad4ad19ed6f12b2d6b07cfa9c4a4cb7ce1bc089baafe1",
+        "block": 28645,
+        "status": 1,
+        "gasUsed": 159578,
+        "estGas": 160794,
+        "estMinusUsed": 1216,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "stored_pq_key_hash_matches": true
+    },
+    "tracks": {
+      "track1_erc7683_pq_intents": {
+        "order1_tampered_sig_revert": {
+          "label": "t1 order1 openFor tampered ML-DSA-65 REVERT",
+          "tx": "0xa556ac1eb7a109f333f26a897d67ef407f0af0664fb0a764d157aacb24171186",
+          "block": 28705,
+          "status": 0,
+          "gasUsed": 373656
+        },
+        "order1_openFor": {
+          "label": "t1 order1 openFor via 0x0113 (solver relays)",
+          "tx": "0xe6681efd4913717a01d95cc7b00ab3235b00861174c092bbe3e68bb97a6de709",
+          "block": 28707,
+          "status": 1,
+          "gasUsed": 1251079,
+          "estGas": 1262175,
+          "estMinusUsed": 11096
+        },
+        "order1_replay_revert": {
+          "label": "t1 order1 replay openFor REVERT",
+          "tx": "0x4626503a1d34428df93d4f450f75505b7cf03d71b60849510b3e430032d6ae0e",
+          "block": 28708,
+          "status": 0,
+          "gasUsed": 373656
+        },
+        "order1_fill": {
+          "label": "t1 solver fill(1)",
+          "tx": "0x2ca88181ca4582cbb8b72522a448fd0ffcd9e9564d4e47c4e5c50e2d9acf0e00",
+          "block": 28709,
+          "status": 1,
+          "gasUsed": 189552,
+          "estGas": 202410,
+          "estMinusUsed": 12858
+        },
+        "order1": {
+          "orderHash": "0x3d601ffab998190f5f6e853c9de54a5710531e7c8e1adf81d441259164b360e2",
+          "inputAmount": 100000000000000000000,
+          "outputAmount": 95000000000000000000,
+          "destinationChainId": 50,
+          "nonce": 1,
+          "fillDeadline": 1797702631
+        },
+        "order1_transfers": {
+          "openFor": [
+            {
+              "from": "0x4dbee2046546489e4c31afffdffae3583c6e7a65",
+              "to": "0x58bca54e154aa2450eed008f42dd8fc33cb46bea",
+              "amount": 100000000000000000000
+            }
+          ],
+          "fill": [
+            {
+              "from": "0x690ad30caed25d432873443c9078404fcaee1bda",
+              "to": "0x4dbee2046546489e4c31afffdffae3583c6e7a65",
+              "amount": 95000000000000000000
+            },
+            {
+              "from": "0x58bca54e154aa2450eed008f42dd8fc33cb46bea",
+              "to": "0x690ad30caed25d432873443c9078404fcaee1bda",
+              "amount": 100000000000000000000
+            }
+          ]
+        },
+        "order1_balances": {
+          "before": {
+            "user": 5000000000000000000000,
+            "solver": 3000000000000000000000,
+            "escrow": 0
+          },
+          "afterOpen": {
+            "user": 4900000000000000000000,
+            "solver": 3000000000000000000000,
+            "escrow": 100000000000000000000
+          },
+          "afterFill": {
+            "user": 4995000000000000000000,
+            "solver": 3005000000000000000000,
+            "escrow": 0
+          }
+        },
+        "order1_status": 2,
+        "order1_fill_again_revert": {
+          "label": "t1 fill(1) already filled REVERT",
+          "tx": "0xc98842d84c62cb5bc46aef56410b38e11d0f36db6474307a5b48d10d9d5e79e7",
+          "block": 28748,
+          "status": 0,
+          "gasUsed": 17742,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000086e6f74206f70656e000000000000000000000000000000000000000000000000', 'message': 'execution reverted: not open'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "order2_attempt_6s": {
+          "order": {
+            "inputAmount": 40000000000000000000,
+            "outputAmount": 38000000000000000000,
+            "fillDeadline": 1797699089,
+            "nonce": 2,
+            "orderHash": "0x21c51625128d3b766f3855623ad6fddb6cce0f79cb86789bce802ef85ee7c801"
+          },
+          "openFor": {
+            "label": "t1 order2 openFor (6s deadline)",
+            "tx": "0x43a5f78c08fe885e0e91a6077b5096c863c9b7f7e101237744d678bee6ae4a8a",
+            "block": 28732,
+            "status": 1,
+            "gasUsed": 1153243,
+            "blockTimestamp": 1797699087
+          },
+          "refundExpired": {
+            "label": "t1 order2 refundExpired(2) intended as premature refund",
+            "tx": "0x526e44bc3e48014f0306c1ca95c4a39d7b09ca325c278efb74e4390296eb8e4c",
+            "block": 28734,
+            "status": 1,
+            "gasUsed": 57084,
+            "blockTimestamp": 1797699091
+          },
+          "status_after": 3,
+          "observation": "fillDeadline was latest block timestamp + 6s at signing, but by the time openFor was mined the deadline was only 2s ahead (open block ts 1797699087); the next user tx refundExpired(2) mined at ts 1797699091 > deadline and therefore succeeded as a legitimate post-expiry refund (status 0x1). The premature-refund revert could not be demonstrated with a 6s window; repeated with order #3 and a 60s deadline."
+        },
+        "order3": {
+          "orderHash": "0x081a447180b011aa76f33814742693b0d3245ec9100fde074042a798e77a838e",
+          "inputAmount": 40000000000000000000,
+          "outputAmount": 38000000000000000000,
+          "fillDeadline": 1797699181,
+          "nonce": 3,
+          "deadlineWindowSec": 60
+        },
+        "order3_openFor": {
+          "label": "t1 order3 openFor (60s deadline)",
+          "tx": "0x50c67fe5173343cea4f475d4cb8efb7206a8211b5ecd62d4d8aa0b0e99b0a90c",
+          "block": 28750,
+          "status": 1,
+          "gasUsed": 1153243,
+          "estGas": 1163563,
+          "estMinusUsed": 10320,
+          "estError": null,
+          "contractAddress": null,
+          "logsCount": 2
+        },
+        "order3_premature_refund_revert": {
+          "label": "t1 premature refundExpired(3) REVERT",
+          "tx": "0x18f149783fa07d1cda9c24926c5713b12c29bea1dc0b7c7c2840c77248c7a8cf",
+          "block": 28751,
+          "status": 0,
+          "gasUsed": 19837,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000b6e6f742065787069726564000000000000000000000000000000000000000000', 'message': 'execution reverted: not expired'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "order3_late_fill_revert": {
+          "label": "t1 late fill(3) after deadline REVERT",
+          "tx": "0x5f40c29619f723886ca10271d195dc4aa675f956046bd155d77e4268912feaee",
+          "block": 28781,
+          "status": 0,
+          "gasUsed": 19878,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001466696c6c20646561646c696e6520706173736564000000000000000000000000', 'message': 'execution reverted: fill deadline passed'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "order3_refund": {
+          "label": "t1 refundExpired(3) after deadline",
+          "tx": "0x7c16f4825d13343415d097be6d74d77a655c9276c52dc34213835a810933bb7b",
+          "block": 28782,
+          "status": 1,
+          "gasUsed": 57084,
+          "estGas": 69305,
+          "estMinusUsed": 12221,
+          "estError": null,
+          "contractAddress": null,
+          "logsCount": 2
+        },
+        "order3_balances": {
+          "before": {
+            "user": 4995000000000000000000,
+            "solver": 3005000000000000000000,
+            "escrow": 0
+          },
+          "afterOpen": {
+            "user": 4955000000000000000000,
+            "solver": 3005000000000000000000,
+            "escrow": 40000000000000000000
+          },
+          "afterRefund": {
+            "user": 4995000000000000000000,
+            "solver": 3005000000000000000000,
+            "escrow": 0
+          }
+        },
+        "order3_status": 3,
+        "orderCount": 3,
+        "order2_status": 3
+      },
+      "track2_dutch_pq": {
+        "order": {
+          "orderHash": "0x7f4d5d7ed8c552b7ee86858e196c05575de004b1294895db7b1b5dcce8e97016",
+          "inputAmount": 50000000000000000000,
+          "startAmount": 100000000000000000000,
+          "endAmount": 60000000000000000000,
+          "decayStartTime": 1797699223,
+          "decayEndTime": 1797699433,
+          "nonce": 7,
+          "calldata": "0x6f98c8980000000000000000000000004dbee2046546489e4c31afffdffae3583c6e7a650000000000000000000000009d4836393d879b981bc74deeec50cfc433e0034b000000000000000000000000000000000000000000000002b5e3af16b18800000000000000000000000000009d4836393d879b981bc74deeec50cfc433e0034b0000000000000000000000000000000000000000000000056bc75e2d6310000000000000000000000000000000000000000000000000000340aad21b3b700000000000000000000000000000000000000000000000000000000000006b26b697000000000000000000000000000000000000000000000000000000006b26b76900000000000000000000000000000000000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000140000000000000000000000000000000000000000000000000000000000000148d684a2d4b896a330293ba572d18aa27405ec991dad9a6e9d28781dccce21b3517977691e5736f6825cd4209bc9884d1a05e9326989feb4c044df9397aae709170f5d2acf4ea607e6fa7c8a7f055550a672d143fd92548ce88a4352d5f57486e9d6800a7685bb61dd7395577feb5b04c4db95265dfc7e04ff5801449604677b452984b5244c5fc6bfdc7308aa1f2721f21f8e0627ada2e643b45a549b620b04fa631e07247526c5446349373d457f6e163c4ffe0abb5a2ea35925fbbf13cfea1090a4a3e469474186f6aca127863829dcea39624e958a6aad570e560be99f24d841a505976af4ce13e38e0fbda13bf97f4abffcfb280d18457a2723bb5160c69ed12286cb4ff0228af36f501c5495c8b8e5c131d56bdb157ffcccee744f86bf88d57426780c33869b1aa25c1eb57c3feaad813b1276271b2476a6e2507c311e98ee18a759e59e82c8007c6b4c142ad89a73af402ebc37c4377197c3ac8e60e9d854bfa67c0408c5e3f63c302ccee9ab9376960815a22106f05cec11e51cdead9d265cdac66a89dcb2eec585d90942bf68dfe2e4d67fbc2baf95480ca4280d48e3109f4b3ca8cf1a1fd8b84f3d73d88b067a1f43a33d6d3405a008cce9df98625037220aafbdd6f5dc01a3e410863557269af5b10a001a79b574b948113c5987617de83b2caf32d6e64f8b6edb392d02e58d5be2437f60909749bd7cd32bfd1d55468daca7ca8e2d6728e21377ef02e661682b4cc164225e87fd02c6ee7a39fe020d6424cf5f8e717f8c0e88f32f0456cb3fa2f7f42c8f7e6c6ba8724020e962d4e6160fc6349789b0f32ad0a24229977ca4abbf86b2f2f598f523198c3f2e6dc16d99e4d05df34a9ea1ce89d348bd92d432d328bc12917114034ea1e1cded136f2b48564e89549395f83f71e61ce16d44801d024d92f175092698bf54f4a64c6e48f4cb2ab5b522faeeb2b80a79cc23868b5a08645236a82e62a0cf35f93a4474c7127be7fc3c62a94ec65f49a7bbb43196ca045ad5a11ad2bc0841caf1af4e182abaea5887eb886edb101b0f4a7cd85c6ab308bef017832a7e3ace1ec63e8051fbfa6aec76f5ce9ba64dca51ea23e819882ffc5886ab2a7b37272df5877cd4d36f575b3fbbdf853f2a08fd7fd95a230f2e9ee143b89ca7178298a81a368a53d964f9cb3f4bbdefe90f9e6d3e593d2172f16bed1c3d2b1e86f8a33957d27384353fa2888350460d21436c9c8301ab05904f42ea3fff60775979b3b8bc10b4dd51424cd05a98982e4483d40b7b658d4bd922ebcca0fe1f74e697e82f04d7e702f2eef541090cd9cc784e972d3bd0552bf61123d75c5b9a0ffd38bdb75fef9674f3d43541cfc28273690b997b1fec1da3dc018d06b5b19518a06f2f51f2ab8938867e23a5f26e148649ab150647bf4f857c7d6ac61253be8a08ff7c2e3b422acf2d4e00e96b303345e1f5f42cb52fb62f2dc9eebc22b819ae5eebd93ffbd9a41ab4909f3b51b1c4cb10c510edd2f67065e70a352ed491d5b2cd42cc1e0b348e4553202ce905454042a4ba805253cfa8177c342c0e22e1ca41b83c8ff69fb28d3ce9796768107a3d2815ec11ea369ee156924457cfc64120c79e9b89616a709cac7289e945d4e36e542a4a4d4fad4377f3772ac6bfadd3b2387a3cfe5595f15e778e2730842092f4db0d4f379ce3fdc7a17f307c4202dd94686dd80585aa1038954d9ccd11a663910efc7f309eb13dc5abdf92d063c013d1443924a7be7f4010f72df196af9cc5782a09e1a0d1755218590d40008e73cbc4a6d75a4fb7b59e4ade5b46a99427fdb61486b3112ee36a467b82392bf42c8455d159c4bf1a35b50f41117bea0498615a47fa7f30b18f7d4006ac75451f98421866d7deda4701635bcf9321258428eda3608243317b7d660e84f10ac615d3fb839d67443b3240cbd8dcf58f76f9835d1323b64616c8e4050073b89be03b78d821f89d1e57692276a076939a8a4b992a769768afd1b2e31bb904889682c7a6a7d16650f467e0d58b4e470e5c79d7e549cabe52ceee5ff7e9ae9e8a844284ba1ebb33b2a78b40539111c6582e27cdd68acabe724c34e2b78dbbbbe082d65ea851570e9cb92967f2be68b81dd034444a8899b80db19b708b4e7c2a9b865cc180ca564da9fb3602c93bb023979e1cb3f40cb5087eb257784f81c063197f10a1654199f0a0d0184bad520bb69e137d69e3bddb7285887a2b6c92daed3285dadeb099ac11568b7ffa332438d54b9dd5bc40f3e036c5fd0340d754b1f1b5627b8fa72d1646a1187964ca53720400d06a04c75c8190d1238328fe7f2e6e0cbb895324b7803c0ed835ffd107a41a6db838d4c62bfed69036a90c43ff20aad637bde75dc27a8f315099d89d47e062044f39c7f111fff9aade3bfb4d160f58c7621661f931c3c79f0d6de0b1a30e0e4d0ab222372b49057afad1132943eb5667c4436f401bbcac8ebca3ab8d1083a6b7f786d4234f203ffbf1389aa996f82e641ca21096892cabd76d81f91ebc7959a57785d9503685035b01acc8dac74193d988d8091ce91c790062c24b70271a7409e7f3af80d2f5d0ad52d6a9f0f88d5b2a97c9809dec3faa0267de578b0fa29246c45d443a2c8efc711f9259e28e20aca77b11e7b588116b51d5cd828aa59ccc382504cae35f550a2e5d82c2011fb1acd0dd037b6bbc18108a8257a4ae0ce76434efd48388112273e245d22d8fef61dd236af7864da0be7d2b0bbb80fee8a34f69a9d92687a858e3cac48c68a2a587e3b403b092a9a8a6f758c6236058071eafaea6283c2363a39126e54224fd5939ec768b415716426ecce7e393a4bbee558b8bd71cda0cc2f2072f54960ed1f050963c1aa31d9dc636b5f82e0369673dc5c79254398178c1112efb487e6e1d9a3801a34adb15b418571a80e89c918145ce1f18e6c146c13fb19ee8d4b49a2401de4e301e35f78f75cea24e3aaa5d108a7138e70351030f5258b0166b52128e7ba3a1a1dfb7881bebdded0b45e0800be1068e8e5d2ada5ab01c4f8545bfd40e845948913c8b952196dffc14f6a847c08c29f6fc4230bb652ab0d081c195cf4935133719765d6dd79f88219bd981b3dfce5abb9f4fa25bc2e55a7fbb5a3eff2ed583f8777a26bebed7b4ad8137ab1fb425d08c55a0aecbe479ef1c2254f88c3bb3698419dd6caec5b0a406da69424dc5c8cd92120c9f2a4385bc03900ac557eda24260d302f40040134d001fbbd73c966d804457da3608c683b257ba1efed87c335897f95519daabc4767762c6ca1313651aa87109fd15b8b055c35d763743b92a918ba1427b36bdf917af4d7a03edd9adab498e38a5c1cb76605c257fcb5903c2cc9203dd4561fb54ce09926061823a17827d5a1a75f0a94a148bcd5322a6312c05708eee8f147ef24bcb28721a9dd2dd09fee658c29e6daa5c1d40c03f9dea074fd68c51fefb0e716e534e80f852de17e2f5f689ef2dff9719d51743402cf23a6f0c31b0cd0a1362a864756e469ee41efc566d458369f5ab874d2ec805406392d42eb8adaf7ba46ea6a619ae6a6e145d4037296b373091ba971b8b1d2073392a2f6669653a853853f8c87423280e130cca9e178d3397aaa3871c07912ea987c47c9aef6e73b38fda6cebd6b0dc26932ad68d05c10772b30a996e8dc06bee3756aea7992417a9c01763126bf2a10283a7c2cc78fb8c219289fd70a1964c6a51e9e42115fed10b1bc464bc239d22d79293e98d5fddaa736ce1eb7a0884928e16b236b23e90c372db267011e179d389a7d7bd8e710db99be27b3868dea60611751e64653a2fd9ca6d9afa978adb0d0269243b64467d58753ab0017eb3a5016717be3320fde73dda1a8777055cba82716ef6fd3ad0877fb410b3fc545f7e005e4431c43cd300fcd83f8646d9d2ef96605a6fe3ffe480edc575c7bc303cbbee44aca4edb9ba699bb19345413a0b1fb6ae5fa2ffec44c453b38240de9c49075dd4e689027d8eb5b8cc6c552eab76d97463c8aa129b3960f5dd315b70b92b46d3d6ba8adce803a5aa16fd474f0b556267972fdc55a0f26762fd06849707418f0a97df783c89ebf7d3d0c2b620bbbac1ca360e8ca71776e43668c1f448ed4cddccf800904f3525443cd79bfade0ff51d2ae8809d4e2e7bd5d4132a2ea2db3300112e9a8903c45c13b5189fe6d208617da9012f73c2720d99aad7ebb5c9b10fc1affa52bfb794b354a54c1bf32be27d5ff5159a18340a21bd0e91a5bf2e7c85c33a8800b3cc6e33ea6eed0b4c333de3405190e09500ee474c11062096bb924da8f113026efb2767c1360faa63f39131f55995c158ce8e3f728686d65aced81e5705aacb8fd6b63ac59293bd49c717acfa00e2f9918184e690b10ae3c293a264dcf56e648e6a6be020b34c2e8614e5428622a78e70f53b6bf795b03a6b7050795f6ece20f261ad13cc4f9f3dad245696961496487912f12d4d482ecd751f0b127db86b7f6853057bb927322560cef670ab2a4d1e87d8b045516917f1cad248c7ee927f44056f4a06a3778313778750f5765a1d6665e6e0a95b5a35f352bd536ee62acf48a146440b466fd8243e3e49ba4940786406fec8012240b92e3b1facd640cd8e16cba5f9786501ff835dcfec054de2471afeaa8f44f72cf8e589a5449c818fdfae1ab74e11ab983659912b4857eca993befe946f66e84dccd9d34fce6be407ffee754ad1d366229add1b380bc5caaac198efa3b4d96a3d8302a110ae0012ad2cee4bd1c32c710db6de4996ad8975239ad0201cfefdd89f4d88049a7372f109ac4e368ec340372fc89874a2efc586d0cfa5d22a315f5c1aa0c62128d8ce4a33b51c74600040cbe27df911638936e4174147c9fd3df83d30dd2a441d3ec9d4e264aa8aa0c0994aa35d6310c1eb1214b1bbcd20ff3d21d0d1f82acea64107204d1eb472a297bd5afe8f033ee9d745da3ab3180e1829ac671547c6bf1e919b0456e45388cec169c170a7bbdd1f61b9c14ff6d6776beb22f193a1961f22d090c86273d507d92824c67d2c8947f583e4150ca65f39b3276e62808795076e160d6c6191413bd9eb68e4f3c26cd3ef35151f26da615013edde94ffe0bb9ca88837317edd46580d4a3c166fdfe0072e89b5ff9e7bcb08005c73fd89f136c008b3f4a9c74f37383150357f37ff865e61b8af365a9512a98342e30a6d7b346840b661ff60e2e470bd5f843561056019c3a54a15eb40546b459734f953b9230e2d64a61b563f23fd2eefe710c7cc60acf16c64e9f71e16ee2446d24d4af708e84c83f6ea56247a3a3beaa1d7fbea6866b5be7cb9bfa82c88cdcb24b7cd589fdebf5fc8c1a03f5554934f5501d75b7fe6c929fe3059a26ac2e39149c7ce1b23813b54e0d5b7a3d9b10d924eea08baae9ceec448a32a2f16d1625036afdd1fffc0f144c91255e1d04e033765b7e9c6e7c3639813489a86f22f9da9710e2aa1c2ad38e661079b78a90d812a35f91ef77aeb1393a04ede10f3ac02bb1eaf5553a50d0697242056539d0e781724b678ed9e324a8de8550378d60e25ee75fd440196416de46e61ec03a003d89dd12c367f587f8ac7f47a956fac7a4af18cc26151dd2a75312d9fd67680406d67944557a5525a015f8c39587781ebadd5d23ecb0bd727eb64fafeed63cb9be3e44a2b1cde808927bf07746c98a56af445b85c253082502098a52e65809aae2d6dc6353f92bad8fa3d0cd2fb063fe836131f07a2b7baef249b6f6225c4ac7f7dacaaf0250f4df2f7a4851459291b4b00f1a58b9c978d0d9a0ba8f58af71f147d2f971020be240dd091c1dcff9c352d022a85e397fedf9ea2cc882035728e4da403534da651dcc509d14c4ed012c2ad4316d575a6110edf41de054ac8fbdde24dd4f4ac3c84fcd93a32bc825cf7d53de3048d452c3b08c67f8c927ebf1996f2cb5e5895b8e06e3b0f35cf5e032836aeb20602d471fbe70f68798ec8c2b4913ad0ecab09ddac4fbdf64b047fe5ef898ef61ac08f2503accd7462cdf4812b3fb373dc46c6ee98ba081d2132a3ed7f2261617dfdb0371a476e38c8aa58b32bf2fbf85db26abff4d6ff5227365c09e8a907fe5cf14335edf1560078591c5f1977027a6615570abbcf3bc8f5df97c885a1ea7a62ba1de08b758f0dfae18a2872fadc871898fc039d2fdba089c221b0aad912dd552ace6d228dd0489ec65489c38263d9eaf322857e7f951e6fa92015630311d1ffcb529aefd140f3f82150d9fe871351f8844972279df48f6c81c6596bf2cde918ffd4266e7d14d0b90fed9a62bb39141e975e00fa205ba10f5cfef1a9beaf7f31982480754f08319fb4aa19d7252a50df38d5aaeaa1633b087d5ebee1a981d78060bdfb680b4081850b35a1014418ced051c0562411f9f207862bfafa6967585b622ff8c9692a10175f8b14cd8d2cbea1469db13e3b2899f24b8f4b2f65243fb60a8632a6b6f5bd56c6d73853693b3c112f18ddb852c58a2d45941ad4f49677febe9466b24fefc630909bae8fe91b648b6f1d230743ddd057b8b06ab3f0beb9df33656114940d4a12c97ca7fcb8ae34300ded5e26f8b42d71aba3c58a87fe5ec544e0c4a6e529de39e119e0a077f9bf62c5bdd989aace9a45d316bf49df768928633476fcca943ffb6256aff33c4bf84a72d5db26b97dba813701651a39478b4f047b3f3054d6f356163552905e80dc945e47f7bf4d33a3e27bda55c36b3e9fdd1113f5829f46815f9a18cbdbe0c90efbdeef0b141dea8d4dcca1e5d1863561409532da6262be07b414c869e972fd9fc1908cf5bd96a0e370e7a137726a4c578fbcdb5e8f8f8c7198c0cc31377cfca2986829dcb9fd17c002dd498c59c09dc56ad3938dc733831007ac92c55a8742ce01a4fd7855cf668763326d62d9013fb95b3c1bb5954d0f0e2b7b1d162d91434217088ef37bfd7504f052503bd1c287f8d5e7d8892591c3b69e8bb9a3781a5169fb70a84e5145134e528397fe8f057259dc62b37b23baaed2126c2f832fc094d946d9f63869e4cb5293210982d58bd45b686340c4314d9c5531b7293ba081c644f13c4730113a9a828526e4a8dce15d552fa288d5b65355aab907380cd57baefad32a995b1e09d291bee6d8248186519de6116e8ff34e9f8065bc4e9518476f5cf2cb8b23bef722cbd57f988a1c2aaa52dd4ac09f4d2d58b4b740c012bf41354ac7c61ac376968f7607379072c4323a0dbf6646ea5c6df857cbffcc308917bbb7f78160a6e6a2b2987a763be012023143641025f7ddf21882796a15e522acb290c55aaaf6937cfb2cbe412bd5f269921045d0bc98758d83cefaa076cb333845d32942a1b648384899095aacade13141c2ecc253c95a3bd0412434484919ae00167c8107177a9aed8ec00000000000000000000000000000000000a0f141c1f2600000000000000000000000000000000000000"
+        },
+        "pre_start_fill_revert": {
+          "label": "t2 pre-start fillDutchOrder REVERT",
+          "tx": "0xb6e6d5d5fb61ad0567f4a1b1cd024f7fb3b7ee2db42a043e505e6fa444791748",
+          "block": 28786,
+          "status": 0,
+          "gasUsed": 375704,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000097072652d73746172740000000000000000000000000000000000000000000000', 'message': 'execution reverted: pre-start'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "decay_fill": {
+          "label": "t2 fillDutchOrder in decay window via 0x0113",
+          "tx": "0xb910bca00b1753bf45ddf6599135769fa2bfa03958dd329d5933c72db2329088",
+          "block": 28812,
+          "status": 1,
+          "gasUsed": 386586,
+          "estGas": 390821,
+          "estMinusUsed": 4235,
+          "estError": null,
+          "contractAddress": null,
+          "logsCount": 3
+        },
+        "decay_fill_detail": {
+          "fillBlockTimestamp": 1797699247,
+          "eventOutputAmount": 95428571428571428572,
+          "expectedLinearAmount": 95428571428571428572,
+          "swapperDelta": 45428571428571428572,
+          "fillerDelta": -45428571428571428572,
+          "strictlyBetween": true
+        },
+        "nonce_replay_revert": {
+          "label": "t2 nonce replay fillDutchOrder REVERT",
+          "tx": "0x8357d2eca04a8a53c73def55f5b146d81a12de40cc8e6f220e84705596f4b81e",
+          "block": 28814,
+          "status": 0,
+          "gasUsed": 375704,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a6e6f6e6365207573656400000000000000000000000000000000000000000000', 'message': 'execution reverted: nonce used'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "nonce7_used": true,
+        "tampered_order": {
+          "decayStartTime": 1797699223,
+          "decayEndTime": 1797701233,
+          "nonce": 8
+        },
+        "tampered_sig_revert": {
+          "label": "t2 tampered ML-DSA-65 fillDutchOrder REVERT",
+          "tx": "0x7292fea027ffb5649325b25398b218963e30209dd08ecab6b1fe640d954b1d6b",
+          "block": 28826,
+          "status": 0,
+          "gasUsed": 375704,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000a6261642070712073696700000000000000000000000000000000000000000000', 'message': 'execution reverted: bad pq sig'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "expired_order": {
+          "decayStartTime": 1797698875,
+          "decayEndTime": 1797699175,
+          "nonce": 9,
+          "submittedAtChainTs": 1797699275
+        },
+        "expired_fill_revert": {
+          "label": "t2 expired Dutch order REVERT",
+          "tx": "0x571dae4c50cd65525cbe5af000f86e868bc886fbd40f655b1b468d77dd555f1f",
+          "block": 28827,
+          "status": 0,
+          "gasUsed": 375704,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000076578706972656400000000000000000000000000000000000000000000000000', 'message': 'execution reverted: expired'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "fillCount": 1
+      },
+      "track3_zk_precompile_suite": {
+        "modexp_0x05": {
+          "small_input": "0x00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000103050d",
+          "small": {
+            "ok": true,
+            "out": "0x09"
+          },
+          "small_expected": "0x09",
+          "big_input": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002080000000000000000000000000000000000000000000000000000000000030398000000000000000000000000000000000000000000000000000000000000007ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff43",
+          "big": {
+            "ok": true,
+            "out": "0x130956476fb91d3686504b3e9be25e7c8950d5d42d379022b702a8133e61c5fa"
+          },
+          "big_expected": "0x130956476fb91d3686504b3e9be25e7c8950d5d42d379022b702a8133e61c5fa",
+          "big_params": {
+            "base": "57896044618658097711785492504343953926634992332820282019728792003956564832313",
+            "exponent": "57896044618658097711785492504343953926634992332820282019728792003956564819975",
+            "modulus": "115792089237316195423570985008687907853269984665640564039457584007913129639747"
+          }
+        },
+        "ecAdd_0x06": {
+          "input": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+          "result": {
+            "ok": true,
+            "out": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4"
+          },
+          "expected_2G1": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4"
+        },
+        "ecMul_0x07": {
+          "input_2G1": "0x000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002",
+          "result_2G1": {
+            "ok": true,
+            "out": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4"
+          },
+          "expected_2G1": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4",
+          "scalar_s": 123456789,
+          "result_sG1": {
+            "ok": true,
+            "out": "0x142a7688cf05c29f7593351e1b86eb87e3ad5dcb1b0fc3d853e9852040c57019136b5d7e238ae6edc22d1fba5a2dcde8a7b0df53b0c4af7f600e6a0c4610c899"
+          },
+          "expected_sG1": "0x142a7688cf05c29f7593351e1b86eb87e3ad5dcb1b0fc3d853e9852040c57019136b5d7e238ae6edc22d1fba5a2dcde8a7b0df53b0c4af7f600e6a0c4610c899",
+          "equals_ecAdd_result": true,
+          "input_s": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000075bcd15"
+        },
+        "ecPairing_0x08": {
+          "equation": "e(a*G1, b*G2) * e(-(a*b)*G1, G2) == 1 with a=7, b=11",
+          "valid_input": "0x17072b2ed3bb8d759a5325f477629386cb6fc6ecb801bd76983a6b86abffe078168ada6cd130dd52017bb54bfa19377aadfe3bf05d18f41b77809f7f60d4af9e228b515a17f28b89920873207477f8c7fc05582debaf3184febf1cfdedc5ce8812bb1156a9f6b360fcb2614e15d8a3ff07f2c699dc69ca830b20d2df91fe9cd32b15dc62a5c9e36597914ddbbfde48806a8eabe45c8d3cccf9578ad08e058f9202a4fd764f52470e2fcfff325fb9692f55d6b8b077eefeaa04e07152b4d1fa942f978c0ab89ebaa576866706b14787f360c4d6c3869efe5a72f7c3651a72ff001d7f93f3d254f774bde9b5d52dd29acd0a4f3ccefd9865b86eef448154319a95198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa",
+          "valid": {
+            "ok": true,
+            "out": "0x0000000000000000000000000000000000000000000000000000000000000001"
+          },
+          "tampered_input": "0x17072b2ed3bb8d759a5325f477629386cb6fc6ecb801bd76983a6b86abffe078168ada6cd130dd52017bb54bfa19377aadfe3bf05d18f41b77809f7f60d4af9e228b515a17f28b89920873207477f8c7fc05582debaf3184febf1cfdedc5ce8812bb1156a9f6b360fcb2614e15d8a3ff07f2c699dc69ca830b20d2df91fe9cd32b15dc62a5c9e36597914ddbbfde48806a8eabe45c8d3cccf9578ad08e058f9202a4fd764f52470e2fcfff325fb9692f55d6b8b077eefeaa04e07152b4d1fa9423385c23bfd8d0e907a3cc92e25fae00df245d72e416ff317fd3ac06aca8c821287408cad28900eb4a51756351c947062b2ccf7143d5f6258d35b6e10293b378198e9393920d483a7260bfb731fb5d25f1aa493335a9e71297e485b7aef312c21800deef121f1e76426a00665e5c4479674322d4f75edadd46debd5cd992f6ed090689d0585ff075ec9e99ad690c3395bc4b313370b38ef355acdadcd122975b12c85ea5db8c6deb4aab71808dcb408fe3d1e7690c43d37b4ce6cc0166fa7daa",
+          "tampered": {
+            "ok": true,
+            "out": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "direct_precompile_valid": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "direct_precompile_tampered": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "blake2f_0x09": {
+          "vector": "EIP-152 / geth precompile vector 5 (12 rounds, final block)",
+          "input": "0x0000000c48c9bdf267e6096a3ba7ca8485ae67bb2bf894fe72f36e3cf1361d5f3af54fa5d182e6ad7f520e511f6c3e2b8c68059b6bbd41fbabd9831f79217e1319cde05b61626300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000001",
+          "result": {
+            "ok": true,
+            "out": "0xba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+          },
+          "expected": "0xba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+        },
+        "probe_0x0a": {
+          "vector": "EIP-4844 pointEvaluation known-good vector (geth pointEvaluation1)",
+          "input": "0x01e798154708fe7789429634053cbf9f99b619f9f084048927333fce637f549b564c0a11a0f704f4fc3e8acfe0f8245f0ad1347b378fbf96e206da11a5d3630624d25032e67a7e6a4910df5834b8fe70e6bcfeeac0352434196bdf4b2485d5a18f59a8d2",
+          "expected_if_active": "0x000000000000000000000000000000000000000000000000000000000000100073eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+          "via_suite": {
+            "ok": false,
+            "out": "0x"
+          },
+          "direct_eth_call_valid_vector": {
+            "error": {
+              "code": -32000,
+              "message": "precompiled contract failed"
+            }
+          },
+          "direct_eth_call_empty": {
+            "error": {
+              "code": -32000,
+              "message": "precompiled contract failed"
+            }
+          },
+          "direct_eth_call_0x0b_empty": {
+            "error": {
+              "code": -32000,
+              "message": "precompiled contract failed"
+            }
+          },
+          "direct_eth_call_0x0100_empty_nonprecompile": "0x",
+          "code_at_0x0a": "0x"
+        },
+        "verifiedCount_before": 0,
+        "verifyAndRecordProof_valid": {
+          "label": "t3 verifyAndRecordProof(valid BN254 pairing)",
+          "tx": "0x5f89bc929137f7c7c6a810e67d12117ea10b1b0176d05571a5c14872d0dfdcd6",
+          "block": 28840,
+          "status": 1,
+          "gasUsed": 357980,
+          "estGas": 361988,
+          "estMinusUsed": 4008
+        },
+        "verifiedCount_after_valid": 1,
+        "verifyAndRecordProof_tampered_revert": {
+          "label": "t3 verifyAndRecordProof(tampered pairing) REVERT",
+          "tx": "0x15f2d7769756332fba0050d78a0fc8023ec801e17db256b48beb36e7f6a5480f",
+          "block": 28850,
+          "status": 0,
+          "gasUsed": 135634,
+          "estGas": null,
+          "estMinusUsed": null,
+          "estError": "{'code': 3, 'data': '0x08c379a000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000015696e76616c69642070616972696e672070726f6f660000000000000000000000', 'message': 'execution reverted: invalid pairing proof'}",
+          "contractAddress": null,
+          "logsCount": 0
+        },
+        "verifiedCount_after_tampered": 1,
+        "proofVerified_event": {
+          "topic0": "0x153b480344bae969ac0b89735efbb1b52d9806699539a49ce9780bdb6e903b8e",
+          "submitter": "0x4dbee2046546489e4c31afffdffae3583c6e7a65",
+          "proofDigest": "0xeed9279594e7c387f71a9677c0e4a00f1878b3b7a06f0eb963b9c95ef2931497",
+          "verifiedCount": 1
+        },
+        "expected_proofDigest": "0xeed9279594e7c387f71a9677c0e4a00f1878b3b7a06f0eb963b9c95ef2931497"
+      }
+    },
+    "contracts_v1_superseded": {
+      "PQIntentSettlement7683": {
+        "name": "PQIntentSettlement7683",
+        "address": "0xc533Be4928ec796810EbEDfb5D82255FebFe5C17",
+        "runtimeBytes": 3816,
+        "tx": "0x9a789115c9f0cbdca0e6e34d45dc9f60b62b0e09b290f6d63ceabd14e28a97cd",
+        "block": 28568,
+        "status": 1,
+        "gasUsed": 6108637,
+        "estGas": 5973228,
+        "estMinusUsed": -135409
+      },
+      "DutchOrderBookPQ": {
+        "name": "DutchOrderBookPQ",
+        "address": "0x96fdffE6f64f9B0B8AD4853ed788Ba37D922c01e",
+        "runtimeBytes": 2810,
+        "tx": "0xb8f1500b43e233146ad47c3c216ee60b051f72aa39e6452149ada2c547863007",
+        "block": 28569,
+        "status": 1,
+        "gasUsed": 4552983,
+        "estGas": 4405228,
+        "estMinusUsed": -147755
+      },
+      "reason": "v1 inline-assembly verifier returned false for valid ML-DSA-65 signatures: openFor reverted 'execution reverted: bad pq sig' although debug_traceCall showed the 0x0113 STATICCALL returned 1 and memory slot 0 held 1; the assembly-assigned return variable was not propagated. Replaced by a Solidity-level staticcall."
+    },
+    "setup_v2": {
+      "user_approve_settlement": {
+        "label": "v2 user approve settlement",
+        "tx": "0xa0a1bc3bd61f173645bdf1c2b78ae6731c83174e896f4601333a7cc1fb971b25",
+        "block": 28694,
+        "status": 1,
+        "gasUsed": 128157,
+        "estGas": 129248,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "user_approve_dutch": {
+        "label": "v2 user approve dutch",
+        "tx": "0x2d9536783cfee0422737edd8eed17e19562ee5747508c4edf378d0eb1c1df5b6",
+        "block": 28695,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "solver_approve_settlement": {
+        "label": "v2 solver approve settlement",
+        "tx": "0xc081e86efae85f804add1b75d68007e9a58efcffcbb11f45c3e081db2da7fc13",
+        "block": 28696,
+        "status": 1,
+        "gasUsed": 128157,
+        "estGas": 129248,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "solver_approve_dutch": {
+        "label": "v2 filler approve dutch",
+        "tx": "0xab939b30ed23a597dff91365e789f995c4ae22c68b3517c9df1b2d9920bf9e12",
+        "block": 28697,
+        "status": 1,
+        "gasUsed": 128169,
+        "estGas": 129260,
+        "estMinusUsed": 1091,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "register_pq_key_settlement": {
+        "label": "v2 user registerPQKey settlement",
+        "tx": "0x312fc9ddb72f8393d9f67f0b1b872e6eb23a9aa641406cfa5fb9052107d12ed6",
+        "block": 28699,
+        "status": 1,
+        "gasUsed": 159586,
+        "estGas": 160802,
+        "estMinusUsed": 1216,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      "register_pq_key_dutch": {
+        "label": "v2 user registerPQKey dutch",
+        "tx": "0x714e25df4d85fcd5cdfc93b8abfb21ab75530da72da8939b8ba4f610e8284294",
+        "block": 28700,
+        "status": 1,
+        "gasUsed": 159542,
+        "estGas": 160758,
+        "estMinusUsed": 1216,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      }
+    },
+    "v1_failed_attempt": {
+      "order1_tampered_sig_revert": {
+        "tx": "0x57adfac3aac1cbd87cc049477f64ec9aa7a21d01dd0479952416ea335a9da99c",
+        "block": 28647,
+        "status": 0,
+        "gasUsed": 373656,
+        "revert": "execution reverted: bad pq sig"
+      },
+      "order1_valid_openFor": "not broadcast: eth_estimateGas reverted 'execution reverted: bad pq sig' (v1 verifier bug)"
+    },
+    "topups": [
+      {
+        "label": "topup solver/filler 3 XDC from dedicated user",
+        "tx": "0xd8755bf840a337df9d7ca137774031010acacf2c3f6445b695df82e3d02e30c9",
+        "block": 28822,
+        "status": 1,
+        "gasUsed": 21000,
+        "estGas": 21000,
+        "estMinusUsed": 0,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      },
+      {
+        "label": "topup dedicated user 2 XDC from solver/filler",
+        "tx": "0xf22a1cff1fb19d259f8316c71a7f51794318d3adc5e26f0ad407e83c763d435b",
+        "block": 28844,
+        "status": 1,
+        "gasUsed": 21000,
+        "estGas": 21000,
+        "estMinusUsed": 0,
+        "estError": null,
+        "contractAddress": null,
+        "logsCount": 1
+      }
+    ],
+    "end_block_tracks12": 28827
+  },
+  "rustClientRun": {
+    "eth_chainId": "0x13bb",
+    "orderCount": 3,
+    "precompile_0x0113": {
+      "tampered": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "valid": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "rust_write_tx": {
+      "block": 28882,
+      "event": {
+        "name": "ProofVerified(address,bytes32,uint256)",
+        "proofDigest": "0xeed9279594e7c387f71a9677c0e4a00f1878b3b7a06f0eb963b9c95ef2931497",
+        "submitter": "0x4dbee2046546489e4c31afffdffae3583c6e7a65",
+        "topic0": "0x153b480344bae969ac0b89735efbb1b52d9806699539a49ce9780bdb6e903b8e",
+        "verifiedCount": 2
+      },
+      "expectedProofDigest": "0xeed9279594e7c387f71a9677c0e4a00f1878b3b7a06f0eb963b9c95ef2931497",
+      "gasUsed": 152252,
+      "nonce": 14,
+      "status": 1,
+      "tx": "0xbf85d5816d6f8fd4369d8b9f35569a026bd6aec16c6a5094953074aabb57acbf",
+      "verifiedCount_after": 2
+    },
+    "start_block": "0x70d1",
+    "verifiedCount_before": 1,
+    "verified_date": "2026-12-19",
+    "web3_clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1"
+  },
+  "compiledRuntime": {
+    "IntentToken": "60806040526004361015610011575f80fd5b5f3560e01c806306fdde03146103e5578063095ea7b31461036c57806318160ddd1461034f57806323b872dd14610272578063313ce5671461025757806370a082311461021f57806395d89b4114610101578063a9059cbb146100d05763dd62ed3e1461007c575f80fd5b346100cc5760403660031901126100cc576100956104e1565b61009d6104f7565b6001600160a01b039182165f908152600460209081526040808320949093168252928352819020549051908152f35b5f80fd5b346100cc5760403660031901126100cc576100f66100ec6104e1565b602435903361050d565b602060405160018152f35b346100cc575f3660031901126100cc576040515f6001548060011c90600181168015610215575b602083108114610201578285529081156101e5575060011461018f575b50819003601f01601f191681019067ffffffffffffffff82118183101761017b576040829052819061017790826104b7565b0390f35b634e487b7160e01b5f52604160045260245ffd5b60015f9081529091507fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf65b8282106101cf57506020915082010182610145565b60018160209254838588010152019101906101ba565b90506020925060ff191682840152151560051b82010182610145565b634e487b7160e01b5f52602260045260245ffd5b91607f1691610128565b346100cc5760203660031901126100cc576001600160a01b036102406104e1565b165f526003602052602060405f2054604051908152f35b346100cc575f3660031901126100cc57602060405160128152f35b346100cc5760603660031901126100cc5761028b6104e1565b6102936104f7565b6001600160a01b0382165f8181526004602090815260408083203384529091529020549092604435929183811061031e57600181016102d8575b506100f6935061050d565b83810390811161030a576100f6945f52600460205260405f2060018060a01b0333165f5260205260405f2055846102cd565b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b8152602060048201526009602482015268616c6c6f77616e636560b81b6044820152606490fd5b346100cc575f3660031901126100cc576020600254604051908152f35b346100cc5760403660031901126100cc576103856104e1565b335f8181526004602090815260408083206001600160a01b03909516808452948252918290206024359081905591519182527f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92591a3602060405160018152f35b346100cc575f3660031901126100cc576040515f5f548060011c906001811680156104ad575b602083108114610201578285529081156101e557506001146104595750819003601f01601f191681019067ffffffffffffffff82118183101761017b576040829052819061017790826104b7565b5f8080529091507f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b82821061049757506020915082010182610145565b6001816020925483858801015201910190610482565b91607f169161040b565b602060409281835280519182918282860152018484015e5f828201840152601f01601f1916010190565b600435906001600160a01b03821682036100cc57565b602435906001600160a01b03821682036100cc57565b60018060a01b031690815f5260036020528260405f2054106105815760207fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef91835f526003825260405f2085815403905560018060a01b031693845f526003825260405f20818154019055604051908152a3565b60405162461bcd60e51b815260206004820152600760248201526662616c616e636560c81b6044820152606490fdfea2646970667358221220a6d3342d06ff1c956063d2756e6b42166465755ed30208bd573c7e1d6dd89deb64736f6c634300081c0033",
+    "PQIntentSettlement7683": "60806040526004361015610011575f80fd5b5f3560e01c8063035df6bc14610a735780631402b17a146109095780632453ffa8146108ec5780633fda5389146106c357806354ccd9d914610688578063a85c38ef146105e5578063b701f5da146101e2578063bb303fc1146101b3578063bff49450146101655763e046899d14610087575f80fd5b346101335760203660031901126101335760043567ffffffffffffffff8111610133576100b8903690600401610a97565b6107a08103610137576100ca81610c33565b906100d86040519283610af1565b8082526020820192368282011161013357815f92602092863783010152519020335f525f6020528060405f20556040519081527f4fcbcea4b7e75083c36ff8d26fbca18bce9c175c595ecac61f46d546d0111a4660203392a2005b5f80fd5b60405162461bcd60e51b81526020600482015260066024820152653835903632b760d11b6044820152606490fd5b34610133576020366003190112610133576004355f52600160205260ff600760405f20015416600481101561019f57602090604051908152f35b634e487b7160e01b5f52602160045260245ffd5b34610133576020366003190112610133576004355f526002602052602060ff60405f2054166040519015158152f35b3461013357366003190161012081126101335761010013610133576101043567ffffffffffffffff81116101335761021e903690600401610a97565b90610227610b13565b91825f52600260205260ff60405f2054166105b7576001600160a01b0361024c610ac5565b165f525f60205260405f2054918215610586578361026993610c4f565b156105545760c4354281111561051d575f828152600260205260409020805460ff191660011790556003545f1981146105095760010190816003556102ac610ac5565b926102b5610adb565b936064356001600160a01b038116919082810361013357506040516044359661010082019267ffffffffffffffff8411838510176104f55760409384526001600160a01b0390811683525f602080850182815293831685870190815260608601978852608086018c815260843560a0880190815260c088018c8152600160e08a018181528f88529581905299909520975188546001600160a01b0319908116918816919091178955965198880180548816998716999099179098559051600287018054871691861691909117905596516003860180549095169316929092179092559351600480840191909155925160058301555160068201559151600792909201919081101561019f5760ff8019835416911617905561042760208560018060a01b036103e1610adb565b166103ea610ac5565b6040516323b872dd60e01b81526001600160a01b0390911660048201523060248201526044810192909252909283919082905f9082906064820190565b03925af19081156104ea575f916104bb575b501561048d5760209383907fd1d1ac1b50f2a50b80abad40612c00c0732096719f268b3816905956c4487869906040906001600160a01b03610479610ac5565b1695825191825288820152a4604051908152f35b60405162461bcd60e51b8152602060048201526006602482015265657363726f7760d01b6044820152606490fd5b6104dd915060203d6020116104e3575b6104d58183610af1565b810190610c1b565b85610439565b503d6104cb565b6040513d5f823e3d90fd5b634e487b7160e01b5f52604160045260245ffd5b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b815260206004820152600f60248201526e191958591b1a5b99481c185cdcd959608a1b6044820152606490fd5b60405162461bcd60e51b815260206004820152600a6024820152696261642070712073696760b01b6044820152606490fd5b60405162461bcd60e51b81526020600482015260096024820152686e6f207071206b657960b81b6044820152606490fd5b60405162461bcd60e51b81526020600482015260066024820152657265706c617960d01b6044820152606490fd5b34610133576020366003190112610133576004355f52600160205260405f2060018060a01b0381541660018060a01b036001830154169160018060a01b0360028201541660018060a01b0360038301541660048301549060058401549260ff600760068701549601541696604051968752602087015260408601526060850152608084015260a083015260c0820152600482101561019f576101009160e0820152f35b34610133576020366003190112610133576004356001600160a01b03811690819003610133575f525f602052602060405f2054604051908152f35b3461013357602036600319011261013357600435805f52600160205260405f20906007820160ff815416600481101561019f5760016107029114610be4565b600683015442116108b057805460ff191660021790556001820180546001600160a01b03191633908117909155600383015483546005850180546040516323b872dd60e01b815260048101959095526001600160a01b03928316602486015260448501529291602091839116815f816064810103925af19081156104ea575f91610891575b50156108635760028301546004938401805460405163a9059cbb60e01b8152339681019690965260248601529390602090829060449082905f906001600160a01b03165af19081156104ea575f91610844575b50156108165754915460405192835260208301527f852fe0085fb86f8eee8c9fe0a65ed31faa0248aa76bd064453b17f9960521e1160403393a3005b60405162461bcd60e51b8152602060048201526006602482015265736574746c6560d01b6044820152606490fd5b61085d915060203d6020116104e3576104d58183610af1565b846107da565b60405162461bcd60e51b81526020600482015260066024820152651bdd5d1c1d5d60d21b6044820152606490fd5b6108aa915060203d6020116104e3576104d58183610af1565b84610787565b60405162461bcd60e51b8152602060048201526014602482015273199a5b1b08191958591b1a5b99481c185cdcd95960621b6044820152606490fd5b34610133575f366003190112610133576020600354604051908152f35b3461013357602036600319011261013357600435805f52600160205260405f20906007820160ff815416600481101561019f5760016109489114610be4565b6006830154421115610a4057805460ff19166003179055600282015482546004808501805460405163a9059cbb60e01b81526001600160a01b0394851693810193909352602483015294929091602091839116815f816044810103925af19081156104ea575f91610a21575b50156109f35760207f0828b7c07d773122f3d0fb4e975b17eebafc6d564aaac4cb62b972199cdfb7639160018060a01b039054169354604051908152a3005b60405162461bcd60e51b81526020600482015260066024820152651c99599d5b9960d21b6044820152606490fd5b610a3a915060203d6020116104e3576104d58183610af1565b846109b4565b60405162461bcd60e51b815260206004820152600b60248201526a1b9bdd08195e1c1a5c995960aa1b6044820152606490fd5b3461013357610100366003190112610133576020610a8f610b13565b604051908152f35b9181601f840112156101335782359167ffffffffffffffff8311610133576020838186019501011161013357565b6004356001600160a01b03811681036101335790565b6024356001600160a01b03811681036101335790565b90601f8019910116810190811067ffffffffffffffff8211176104f557604052565b6004356001600160a01b0381169081810361013357506024356001600160a01b0381169081810361013357506064356001600160a01b0381169081810361013357506040519160208301936101608552601161018085015270115490cdcd8e0ccb54144b525395115395607a1b6101a0850152466040850152306060850152608084015260a083015260443560c083015260e082015260843561010082015260a43561012082015260c43561014082015260e4356101608201526101a08152610bde6101c082610af1565b51902090565b15610beb57565b60405162461bcd60e51b81526020600482015260086024820152673737ba1037b832b760c11b6044820152606490fd5b90816020910312610133575180151581036101335790565b67ffffffffffffffff81116104f557601f01601f191660200190565b9291909261148d8303610d4257826107a01161013357610c706107a0610c33565b610c7d6040519182610af1565b6107a081526020810190366107a0850111610133576107a08483375f6107c082015251902003610d3b575f92610cd16020808695604051948186928484019889378201908382015203018084520182610af1565b51906101135afa3d15610d34573d610ce881610c33565b90610cf66040519283610af1565b81523d5f602083013e5b81610d28575b81610d0f575090565b9050602081805181010312610133576020015160011490565b80516020149150610d06565b6060610d00565b5050505f90565b505050505f9056fea264697066735822122087b6fe78bb2ae0d3550cac18b612b2bdb1b7a2ff3b78d16ccaaeb9133d76e6b964736f6c634300081c0033",
+    "DutchOrderBookPQ": "60806040526004361015610011575f80fd5b5f3560e01c80630b246832146106a35780630faac6131461067f5780631647795e146106255780634fe02b44146105e157806354ccd9d9146105aa5780636051e4dc1461058d5780636f98c8981461014f5763e046899d14610071575f80fd5b3461011d57602036600319011261011d5760043567ffffffffffffffff811161011d576100a29036906004016106e2565b6107a08103610121576100b4816108f0565b906100c260405192836107ca565b8082526020820192368282011161011d57815f92602092863783010152519020335f525f6020528060405f20556040519081527f4fcbcea4b7e75083c36ff8d26fbca18bce9c175c595ecac61f46d546d0111a4660203392a2005b5f80fd5b60405162461bcd60e51b81526020600482015260066024820152653835903632b760d11b6044820152606490fd5b3461011d573660031901610140811261011d576101201361011d576101243567ffffffffffffffff811161011d5761018b9036906004016106e2565b9060c435421061055c5760e435421161052d5760a435608435106104f6576101b16107b4565b916101e961010435809460018060a01b03165f52600160205260405f208160081c5f52602052600160ff60405f205492161b16151590565b6104c4576001600160a01b036101fd6107b4565b165f525f60205260405f2054918215610493576102229261021c610800565b9061090c565b15610461576001600160a01b036102376107b4565b165f52600160205260405f208160081c5f5260205260405f20600160ff83161b815417905561026542610731565b6024356001600160a01b03811680820361011d576102c46020915f935061028a6107b4565b6040516323b872dd60e01b81526001600160a01b039091166004820152336024820152604480359082015293849283919082906064820190565b03925af190811561040a575f91610442575b5015610415576064356001600160a01b03811680820361011d578260209161033e93506103016107b4565b6040516323b872dd60e01b81523360048201526001600160a01b0390911660248201526044810192909252909283919082905f9082906064820190565b03925af190811561040a575f916103db575b50156103ad576002805460010190556020916001600160a01b036103726107b4565b166040519083825242858301527fb22e04886e39505804de5f245b483d90394957f98559b2859caba0dcffaa332260403393a4604051908152f35b60405162461bcd60e51b81526020600482015260066024820152651bdd5d1c1d5d60d21b6044820152606490fd5b6103fd915060203d602011610403575b6103f581836107ca565b8101906108d8565b83610350565b503d6103eb565b6040513d5f823e3d90fd5b60405162461bcd60e51b81526020600482015260056024820152641a5b9c1d5d60da1b6044820152606490fd5b61045b915060203d602011610403576103f581836107ca565b836102d6565b60405162461bcd60e51b815260206004820152600a6024820152696261642070712073696760b01b6044820152606490fd5b60405162461bcd60e51b81526020600482015260096024820152686e6f207071206b657960b81b6044820152606490fd5b60405162461bcd60e51b815260206004820152600a6024820152691b9bdb98d9481d5cd95960b21b6044820152606490fd5b60405162461bcd60e51b815260206004820152600f60248201526e3232b1b0bc903234b932b1ba34b7b760891b6044820152606490fd5b60405162461bcd60e51b8152602060048201526007602482015266195e1c1a5c995960ca1b6044820152606490fd5b60405162461bcd60e51b81526020600482015260096024820152681c1c994b5cdd185c9d60ba1b6044820152606490fd5b3461011d575f36600319011261011d576020600254604051908152f35b3461011d57602036600319011261011d576001600160a01b036105cb6106cc565b165f525f602052602060405f2054604051908152f35b3461011d57604036600319011261011d576001600160a01b036106026106cc565b165f52600160205260405f206024355f52602052602060405f2054604051908152f35b3461011d57604036600319011261011d5760206106756106436106cc565b6024359060018060a01b03165f52600160205260405f208160081c5f52602052600160ff60405f205492161b16151590565b6040519015158152f35b3461011d5761012036600319011261011d57602061069b610800565b604051908152f35b3461011d573660031901610140811261011d576101201361011d57602061069b61012435610731565b600435906001600160a01b038216820361011d57565b9181601f8401121561011d5782359167ffffffffffffffff831161011d576020838186019501011161011d57565b9190820391821161071d57565b634e487b7160e01b5f52601160045260245ffd5b60c435808211156107ac5760e435808310156107a357608435916107618161075b60a43586610710565b95610710565b9384810294818604149015171561071d5761077b91610710565b801561078f5761078c920490610710565b90565b634e487b7160e01b5f52601260045260245ffd5b50505060a43590565b505060843590565b6004356001600160a01b038116810361011d5790565b90601f8019910116810190811067ffffffffffffffff8211176107ec57604052565b634e487b7160e01b5f52604160045260245ffd5b6004356001600160a01b0381169081810361011d57506024356001600160a01b0381169081810361011d57506064356001600160a01b0381169081810361011d57506040519160208301936101808552600e6101a08501526d222aaa21a416a82896a7a92222a960911b6101c0850152466040850152306060850152608084015260a083015260443560c083015260e082015260843561010082015260a43561012082015260c43561014082015260e435610160820152610104356101808201526101c081526108d26101e0826107ca565b51902090565b9081602091031261011d5751801515810361011d5790565b67ffffffffffffffff81116107ec57601f01601f191660200190565b9291909261148d83036109ff57826107a01161011d5761092d6107a06108f0565b61093a60405191826107ca565b6107a081526020810190366107a085011161011d576107a08483375f6107c0820152519020036109f8575f9261098e60208086956040519481869284840198893782019083820152030180845201826107ca565b51906101135afa3d156109f1573d6109a5816108f0565b906109b360405192836107ca565b81523d5f602083013e5b816109e5575b816109cc575090565b905060208180518101031261011d576020015160011490565b805160201491506109c3565b60606109bd565b5050505f90565b505050505f9056fea26469706673582212200baf5753727f0dea44276daaba668e113a77fe9ca0e87a6b3608f93baa64025f64736f6c634300081c0033",
+    "ZKPrecompileSuite": "60806040526004361015610011575f80fd5b5f3560e01c806313df579f14610304578063260d5787146102df57806341e65fde146102ba5780634fe6a2651461029d5780636bfe4ec2146102815780639cf9cfc81461025c578063adc6d4e5146100e5578063af81db9c146100c05763fe989d481461007c575f80fd5b346100bc575f8061009661008f36610329565b3691610404565b60208151910160075afa6100a8610434565b906100b86040519283928361037a565b0390f35b5f80fd5b346100bc575f806100d361008f36610329565b602081519101600a5afa6100a8610434565b346100bc576100f336610329565b9081151580610251575b1561021e575f806040518484823780858101838152039060085afa610120610434565b9080610213575b156101d8576020818051810103126100bc57602001515f190161019b576101589060015f540192835f553691610404565b6020815191012090816001556040519081527f153b480344bae969ac0b89735efbb1b52d9806699539a49ce9780bdb6e903b8e60203392a3602060405160018152f35b60405162461bcd60e51b815260206004820152601560248201527434b73b30b634b2103830b4b934b73390383937b7b360591b6044820152606490fd5b60405162461bcd60e51b81526020600482015260136024820152721c185a5c9a5b99c818d85b1b0819985a5b1959606a1b6044820152606490fd5b506020815114610127565b60405162461bcd60e51b815260206004820152600b60248201526a3830b4b934b733903632b760a91b6044820152606490fd5b5060c08206156100fd565b346100bc575f8061026f61008f36610329565b60208151910160065afa6100a8610434565b346100bc575f3660031901126100bc5760205f54604051908152f35b346100bc575f3660031901126100bc576020600154604051908152f35b346100bc575f806102cd61008f36610329565b60208151910160085afa6100a8610434565b346100bc575f806102f261008f36610329565b60208151910160055afa6100a8610434565b346100bc575f8061031761008f36610329565b60208151910160095afa6100a8610434565b9060206003198301126100bc5760043567ffffffffffffffff81116100bc57826023820112156100bc5780600401359267ffffffffffffffff84116100bc57602484830101116100bc576024019190565b90606092602091151583526040828401528051918291826040860152018484015e5f828201840152601f01601f1916010190565b6040519190601f01601f1916820167ffffffffffffffff8111838210176103d457604052565b634e487b7160e01b5f52604160045260245ffd5b67ffffffffffffffff81116103d457601f01601f191660200190565b929192610418610413836103e8565b6103ae565b93828552828201116100bc57815f926020928387013784010152565b3d15610454573d90610448610413836103e8565b9182523d5f602084013e565b60609056fea2646970667358221220098e125ffecf6185e18186f490d6883c74ea764d8c50e3ea7b2a26bcace615d464736f6c634300081c0033"
+  },
+  "sources": [
+    "contracts/wave15/Wave15ERC7683DutchBN254.sol",
+    "contracts/wave15/rust-client/"
+  ]
+}

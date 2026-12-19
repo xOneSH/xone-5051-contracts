@@ -294,6 +294,20 @@ Abandoned hybrid-account deployments (still deployed on chain):
 
 Related accounts: migrated EOA `0xe5f6682985429b39811e219f9ec618fbfe8467ff` (EIP-7702 Type `0x04` to `MigratedSpoofAccount`, then EIP-7851 `0xef0101`); ERC-8547 anchor account from Wave 14 `ERC8801And8547Account` `0xe9a5f19e7957758e58925f975baa819b218486b6`.
 
+## Wave 17: keyless native-XDC PQ vault, crypto-agile PQ token launchpad, PQ-vouched ERC-721 + ERC-2981 QNFT collection, day-to-day RPC and indexing suite
+
+Manifest: [`deployments/wave17.json`](deployments/wave17.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `KeylessPQVault` | `0xfe9b33df4186566e3c24de4ac891fa68e62e0f60` | `0x1299d70b6032a7dc0826e4872013802761d7204effe42ef48baa27bd8acf3eb7` | 32315 | Track 1: keyless native-XDC vault released only by 0x0113 ML-DSA-65 or 0x0115 SLH-DSA-SHA2-128s EIP-712 signatures | [`contracts/wave17/Wave17.sol`](contracts/wave17/Wave17.sol) |
+| `PQTokenLaunchpad` | `0xe9329c2b0ef4549a5eb67d3a9997f4ff69bb72ae` | `0x9f852d900d6afcbb1567ada75f511a82571ff21d3ed9439b2d887f4bdb97827e` | 32367 | Track 2: crypto-agile PQ token launchpad and creator fee vault | [`contracts/wave17/Wave17.sol`](contracts/wave17/Wave17.sol) |
+| `LaunchpadERC20 (QALP)` | `0x0b631fc7077dba44db2fed3b4b20352ce90cd499` | `0x5b7f9361fa8df5313a80faaa558070d4502c9a1438e73dc24492241a3188f074` | 32368 | Track 2: factory-deployed LaunchpadERC20 | [`contracts/wave17/Wave17.sol`](contracts/wave17/Wave17.sol) |
+| `LaunchpadERC20 (HSBT)` | `0x6a1c84d3d5516f5eb11651fd8ab0930cf35490ec` | `0x4c77bd1d644a745b41e8f2f0162a10f3c70dd4a6bc4e50b49781cc38344d964f` | 32370 | Track 2: factory-deployed LaunchpadERC20 | [`contracts/wave17/Wave17.sol`](contracts/wave17/Wave17.sol) |
+| `PQQNFTCollection` | `0xdc5b43ba0e220caaf6e76fec0250f8fdc0407161` | `0xe1879e31cf6bd4d981411907b5536287be06536d267bfc7fd01931ed9d5cddf3` | 32378 | Track 3: PQ-vouched ERC-721 + ERC-2981 QNFT collection | [`contracts/wave17/Wave17.sol`](contracts/wave17/Wave17.sol) |
+
+`QALP` and `HSBT` were created by `PQTokenLaunchpad` through internal `CREATE`; their deploy tx is the launch transaction sent to the launchpad.
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -327,4 +341,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 169** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 174** (plus the accounts referenced by the Hegota probe).

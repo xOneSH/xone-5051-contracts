@@ -73,8 +73,45 @@ def pad(n):
     return f"{n:064x}"
 
 
+TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+_transfer_cache = {}
+
+
+def balance_from_logs(token, who, block):
+    """Rebuild an ERC-20 balance at the end of `block` from Transfer logs (receipts and logs stay available after state is pruned)."""
+    key = token.lower()
+    if key not in _transfer_cache:
+        logs = []
+        start = 0
+        latest = int(rpc("eth_blockNumber", []), 16)
+        while start <= latest:
+            end = min(start + 9999, latest)
+            part = rpc("eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(end), "address": token, "topics": [TRANSFER_TOPIC]}])
+            logs.extend(part)
+            start = end + 1
+        _transfer_cache[key] = logs
+    who = who.lower()
+    bn = int(block, 16) if isinstance(block, str) else block
+    bal = 0
+    for l in _transfer_cache[key]:
+        if int(l["blockNumber"], 16) > bn or len(l["topics"]) < 3:
+            continue
+        frm = "0x" + l["topics"][1][-40:]
+        to = "0x" + l["topics"][2][-40:]
+        amt = int(l["data"], 16)
+        if to.lower() == who:
+            bal += amt
+        if frm.lower() == who:
+            bal -= amt
+    return bal
+
+
 def balance_at(token, who, block):
-    return call_u(token, "0x70a08231" + "00" * 12 + who[2:].lower(), block)
+    r = call(token, "0x70a08231" + "00" * 12 + who[2:].lower(), block)
+    if "result" in r and r["result"] != "0x":
+        return int(r["result"], 16)
+    # Historical state for this block is no longer retained by the RPC: rebuild from Transfer logs.
+    return balance_from_logs(token, who, block)
 
 
 def suite_view(zk, fn_sel, payload_hex):

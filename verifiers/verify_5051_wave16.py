@@ -9,6 +9,7 @@ Usage: python3 verify_5051_wave16.py [RPC_URL]
 """
 import json
 import sys
+from pathlib import Path
 import urllib.request
 
 RPC = sys.argv[1] if len(sys.argv) > 1 else "https://rpc.xone.sh/5051"
@@ -189,7 +190,39 @@ def main():
         check("T1b-B trace: ecrecover returned the 0xef0101 migrated address (vouched)", (ecrec or "").lower().endswith(MIGRATED[2:]), str(ecrec))
         check("T1b-B trace: verifier paid 0.002 XDC to recipient", paid == 2 * 10**15, str(paid))
     else:
-        print(f"[INFO] debug_traceTransaction unavailable for spoof tx: {tr.get('error')}")
+        # The trace is no longer available once the spoof block leaves the RPC's retained-state window.
+        # Re-check the same three facts from the spoof transaction, its receipt logs and the verified sources.
+        print(f"[INFO] debug_traceTransaction unavailable for spoof tx: {tr.get('error')}; using receipt, log and source evidence")
+        spoof_tx = rpc("eth_getTransactionByHash", [T1_TXS[5][1]]) or {}
+        spoof_rc = rpc("eth_getTransactionReceipt", [T1_TXS[5][1]]) or {}
+        inp = (spoof_tx.get("input") or "0x").lower()
+        lib = CONTRACTS["TStoreDelegateLib"][0].lower()
+        called_lib = "0x" + inp[10 + 24:10 + 64] if len(inp) >= 10 + 64 else ""
+        called_ver = "0x" + inp[10 + 64 + 24:10 + 128] if len(inp) >= 10 + 128 else ""
+        try:
+            src = (Path(__file__).resolve().parent.parent / "contracts" / "wave16" / "Wave16.sol").read_text()
+        except OSError:
+            src = ""
+        body = src.split("function spoofViaLibrary(", 1)[1].split("function benignLibraryWrite(", 1)[0] if "function spoofViaLibrary(" in src else ""
+        lib_has_tstore = "tstore(" in src.split("contract TStoreDelegateLib", 1)[1].split("contract ", 1)[0] if "contract TStoreDelegateLib" in src else False
+        check("T1b-B receipt evidence: spoofViaLibrary tx to the migrated account succeeded, named TStoreDelegateLib as lib and the verifier, and the source DELEGATECALLs the TSTORE library",
+              int(spoof_rc.get("status", "0x0"), 16) == 1 and (spoof_tx.get("to") or "").lower() == MIGRATED.lower()
+              and inp.startswith("0x12a7c1e4") and called_lib == lib and called_ver == ver.lower()
+              and "lib.delegatecall(" in body and lib_has_tstore,
+              f"to={spoof_tx.get('to')} lib={called_lib} verifier={called_ver} selector={inp[:10]}")
+        released = [l for l in spoof_rc.get("logs", []) if l["address"].lower() == ver.lower() and len(l["topics"]) >= 2]
+        signer = ("0x" + released[0]["topics"][1][-40:]).lower() if released else ""
+        check("T1b-B receipt evidence: verifier Released log names the 0xef0101 migrated address as signer (vouched)",
+              signer == MIGRATED, signer)
+        native = [l for l in spoof_rc.get("logs", [])
+                  if l["address"].lower() == "0x" + "f" * 39 + "e"
+                  and l["topics"][0].lower() == "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+                  and len(l["topics"]) >= 3
+                  and ("0x" + l["topics"][1][-40:]).lower() == ver.lower()
+                  and ("0x" + l["topics"][2][-40:]).lower() == RECIPIENT.lower()]
+        paid_amt = int(native[0]["data"], 16) if native else None
+        check("T1b-B receipt evidence: EIP-7708 native Transfer log shows the verifier paid 0.002 XDC to recipient",
+              paid_amt == 2 * 10**15, str(paid_amt))
     gap10_tx = "0xf0343ff6b4fd60fed67c6ef9db663814c5e0dbd7e972138318567fa5020a0ec9"
     print(f"[INFO] GAP-10 observation: Type 0x04 tx {gap10_tx} from 0xef0101 EOA receipt={rpc('eth_getTransactionReceipt', [gap10_tx])}")
 

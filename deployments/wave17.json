@@ -1,0 +1,273 @@
+{
+  "wave": "wave17",
+  "title": "Keyless native-XDC PQ vault, crypto-agile PQ token launchpad with PQ-gated creator fees, PQ-vouched ERC-721 + ERC-2981 QNFT collection and day-to-day RPC and indexing suite",
+  "verifiedDate": "2026-12-20",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+  "blocks": "32315-32384",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave17.py",
+    "result": "42/42 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave17-pq-keyless-vault-launchpad-qnft-and-rpc-suite-on-5051/",
+    "xdcDev": "https://www.xdc.dev/xone/keyless-post-quantum-vaults-pq-token-launchpads-and-qnfts-on-xone-5051-ml-dsa-65-slh-dsa-128s-49b4"
+  },
+  "deployments": [
+    {
+      "name": "KeylessPQVault",
+      "address": "0xFE9b33Df4186566e3c24De4Ac891fA68E62E0F60",
+      "deployTx": "0x1299d70b6032a7dc0826e4872013802761d7204effe42ef48baa27bd8acf3eb7",
+      "block": 32315,
+      "status": 1,
+      "runtimeBytes": 1716,
+      "gasUsed": 2866158,
+      "estimateGas": 2705015,
+      "usedMinusEstimate": 161143,
+      "source": "contracts/wave17/Wave17.sol",
+      "track": "Track 1: keyless native-XDC vault released only by 0x0113 ML-DSA-65 or 0x0115 SLH-DSA-SHA2-128s EIP-712 signatures"
+    },
+    {
+      "name": "PQTokenLaunchpad",
+      "address": "0xe9329C2B0ef4549A5eB67d3A9997f4fF69bb72ae",
+      "deployTx": "0x9f852d900d6afcbb1567ada75f511a82571ff21d3ed9439b2d887f4bdb97827e",
+      "block": 32367,
+      "status": 1,
+      "runtimeBytes": 5455,
+      "gasUsed": 8645220,
+      "estimateGas": 8529943,
+      "usedMinusEstimate": 115277,
+      "source": "contracts/wave17/Wave17.sol",
+      "track": "Track 2: crypto-agile PQ token launchpad and creator fee vault"
+    },
+    {
+      "name": "LaunchpadERC20 (QALP)",
+      "symbol": "QALP",
+      "address": "0x0B631fc7077Dba44Db2fed3b4B20352ce90cD499",
+      "deployTx": "0x5b7f9361fa8df5313a80faaa558070d4502c9a1438e73dc24492241a3188f074",
+      "block": 32368,
+      "status": 1,
+      "runtimeBytes": 1852,
+      "gasUsed": 3720108,
+      "estimateGas": 3750800,
+      "usedMinusEstimate": -30692,
+      "createdBy": "PQTokenLaunchpad (internal CREATE)",
+      "creatorScheme": "ML-DSA-65 (0x0113) creator",
+      "source": "contracts/wave17/Wave17.sol",
+      "track": "Track 2: factory-deployed LaunchpadERC20"
+    },
+    {
+      "name": "LaunchpadERC20 (HSBT)",
+      "symbol": "HSBT",
+      "address": "0x6A1C84D3D5516F5eb11651FD8aB0930cf35490eC",
+      "deployTx": "0x4c77bd1d644a745b41e8f2f0162a10f3c70dd4a6bc4e50b49781cc38344d964f",
+      "block": 32370,
+      "status": 1,
+      "runtimeBytes": 1852,
+      "gasUsed": 3622200,
+      "estimateGas": 3652115,
+      "usedMinusEstimate": -29915,
+      "createdBy": "PQTokenLaunchpad (internal CREATE)",
+      "creatorScheme": "SLH-DSA-SHA2-128s (0x0115) creator",
+      "source": "contracts/wave17/Wave17.sol",
+      "track": "Track 2: factory-deployed LaunchpadERC20"
+    },
+    {
+      "name": "PQQNFTCollection",
+      "address": "0xDc5B43bA0E220CAaf6E76Fec0250F8Fdc0407161",
+      "deployTx": "0xe1879e31cf6bd4d981411907b5536287be06536d267bfc7fd01931ed9d5cddf3",
+      "block": 32378,
+      "status": 1,
+      "runtimeBytes": 3870,
+      "gasUsed": 6434170,
+      "estimateGas": 6301345,
+      "usedMinusEstimate": 132825,
+      "source": "contracts/wave17/Wave17.sol",
+      "track": "Track 3: PQ-vouched ERC-721 + ERC-2981 QNFT collection"
+    }
+  ],
+  "accounts": {
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "recipient": "0x93364D720116B3bb9528276143C9858E5590fede"
+  },
+  "pqKeyHashes": {
+    "vaultMlDsaKeyHash": "0x3f30a0f9c0fceb0fa9318266bae84d0b99000fa357483be57fca44f1d7a4c3b3",
+    "vaultSlhDsaKeyHash": "0x11d030c1a05bd332fa0121025103dd65cf98b2cee49e6e3be0f1771c3ef84f3b"
+  },
+  "tracks": {
+    "track1_keylessPQVault": {
+      "vault": "0xFE9b33Df4186566e3c24De4Ac891fA68E62E0F60",
+      "mlDsaKeyHash": "0x3f30a0f9c0fceb0fa9318266bae84d0b99000fa357483be57fca44f1d7a4c3b3",
+      "slhDsaKeyHash": "0x11d030c1a05bd332fa0121025103dd65cf98b2cee49e6e3be0f1771c3ef84f3b",
+      "fundTx": "0x95c554641ec78d7a5fa1bd995a72c03afff08fdc562bb63b07049caae368ac4a",
+      "fundBlock": 32317,
+      "tamperedMlRevertTx": "0xced93a8b939d702042b35d2d7bc8efe1009524aac4d72bfcc55a4098516229d0",
+      "tamperedMlRevertBlock": 32318,
+      "mlWithdrawTx": "0x6ee1fbfa3897474bbc0707ac6209925524bcb3df050f06f4b08e60e003d2472e",
+      "mlWithdrawBlock": 32320,
+      "mlWithdrawGasUsed": 367512,
+      "mlWithdrawEstGas": 369426,
+      "mlWithdrawCalldataBytes": 5508,
+      "mlPrecompileGas": 16393,
+      "mlReplayRevertTx": "0x7ba9ed7348651be0a691f35d3a04854a21596504600e5639b1b1487b2562f520",
+      "mlReplayRevertBlock": 32364,
+      "slhWithdrawTx": "0x10abb37e3ebadf20803b34488761001b7913aca521d7798cb028bc84b19bf29b",
+      "slhWithdrawBlock": 32366,
+      "slhWithdrawGasUsed": 535448,
+      "slhWithdrawEstGas": 538328,
+      "slhWithdrawCalldataBytes": 8132,
+      "slhPrecompileGas": 60393,
+      "finalVaultBalanceWei": 15000000000000000,
+      "finalNonce": 2
+    },
+    "track2_pqTokenLaunchpad": {
+      "launchpad": "0xe9329C2B0ef4549A5eB67d3A9997f4fF69bb72ae",
+      "token1": "0x0B631fc7077Dba44Db2fed3b4B20352ce90cD499",
+      "token2": "0x6A1C84D3D5516F5eb11651FD8aB0930cf35490eC",
+      "launch1Tx": "0x5b7f9361fa8df5313a80faaa558070d4502c9a1438e73dc24492241a3188f074",
+      "launch1Block": 32368,
+      "launch1GasUsed": 3720108,
+      "launch1EstGas": 3750800,
+      "launch2Tx": "0x4c77bd1d644a745b41e8f2f0162a10f3c70dd4a6bc4e50b49781cc38344d964f",
+      "launch2Block": 32370,
+      "launch2GasUsed": 3622200,
+      "launch2EstGas": 3652115,
+      "buy1Tx": "0x40d30ef9279b541ef40f77d2d77c16bf7af92e336b4854cf3987d03a4da46480",
+      "buy1Block": 32371,
+      "buy2Tx": "0x9e7064caaad421094d7f78592b4d1a656fc32af6392ff28b8ba0edad0b9b2a8b",
+      "buy2Block": 32372,
+      "badClaimRevertTx": "0x2e99670554a840ddecdd489d0dcc388604bc83fa565938d992110db8b86fcb2f",
+      "badClaimRevertBlock": 32373,
+      "claim1MlTx": "0x710e7f48971ac842593ca06b750170d13c801f32b916350f2944e53f86099b55",
+      "claim1MlBlock": 32375,
+      "claim1MlGasUsed": 367512,
+      "claim1PrecompileGas": 16393,
+      "claim2SlhTx": "0x42247a7220572fa7eaade3ead89460233fcf1d7d6b453754102e90c0b9c00270",
+      "claim2SlhBlock": 32377,
+      "claim2SlhGasUsed": 535448,
+      "claim2PrecompileGas": 60393,
+      "token1BuyerBalance": 95000000000000000000,
+      "token2BuyerBalance": 95000000000000000000
+    },
+    "track3_pqQNFTCollection": {
+      "qnft": "0xDc5B43bA0E220CAaf6E76Fec0250F8Fdc0407161",
+      "badMintRevertTx": "0x008cc2e4dd5d319c87b389fb662ac13113a701fa06a5866e24b97e5621b8f271",
+      "badMintRevertBlock": 32380,
+      "mintTx": "0x76d5e4c8158c0c457c60a9142a641808e210f0901c05056589e1568241891cca",
+      "mintBlock": 32381,
+      "mintGasUsed": 682394,
+      "replayMintRevertTx": "0xba6746c1ba0440fd76e550a15d618358abe8b7a5a54d66956c4393764bb03240",
+      "replayMintRevertBlock": 32382,
+      "royaltyReceiver": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "royaltyAmountOn1XDC": 50000000000000000,
+      "withdrawProceedsTx": "0xd2f1fb9a26b41d1dcd3ed464c3c5b51cf00cd3a3f948776cbef4577ece8cdd55",
+      "withdrawProceedsBlock": 32384,
+      "withdrawProceedsGasUsed": 365464,
+      "ownerOf1": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    },
+    "track4_rpcAndIndexing": {
+      "eth_maxPriorityFeePerGas": "0x77359400",
+      "eth_feeHistory": {
+        "oldestBlock": "0x7e7d",
+        "baseFeePerGas": [
+          "0x9184e72a00",
+          "0x9184e72a00",
+          "0x9184e72a00",
+          "0x9184e72a00",
+          "0x9184e72a00"
+        ],
+        "rewardBlocks": 4
+      },
+      "eth_getBlockReceipts": {
+        "block": 32320,
+        "receipts": 1,
+        "txHashes": [
+          "0x6ee1fbfa3897474bbc0707ac6209925524bcb3df050f06f4b08e60e003d2472e"
+        ]
+      },
+      "eth_createAccessList": {
+        "accessList": [],
+        "gasUsed": "0x4b98"
+      },
+      "eth_getLogs_vault": {
+        "fromBlock": 32317,
+        "toBlock": 32366,
+        "logs": 3
+      },
+      "jsonrpc_batch_3": [
+        {
+          "id": 10,
+          "jsonrpc": "2.0",
+          "result": "0x13bb"
+        },
+        {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": "0x7e80"
+        },
+        {
+          "id": 12,
+          "jsonrpc": "2.0",
+          "result": "0x91fc1cbe00"
+        }
+      ],
+      "eth_getPqPrecompiles": [
+        {
+          "address": "0x0000000000000000000000000000000000000113",
+          "name": "VERIFY_MLDSA65",
+          "gasIsPlaceholder": true
+        },
+        {
+          "address": "0x0000000000000000000000000000000000000115",
+          "name": "VERIFY_SLHDSA_SHA2_128S",
+          "gasIsPlaceholder": true
+        }
+      ]
+    }
+  },
+  "gap02Create": {
+    "topLevel": [
+      {
+        "name": "KeylessPQVault",
+        "estimateGas": 2705015,
+        "gasUsed": 2866158,
+        "usedMinusEstimate": 161143
+      },
+      {
+        "name": "PQTokenLaunchpad",
+        "estimateGas": 8529943,
+        "gasUsed": 8645220,
+        "usedMinusEstimate": 115277
+      },
+      {
+        "name": "PQQNFTCollection",
+        "estimateGas": 6301345,
+        "gasUsed": 6434170,
+        "usedMinusEstimate": 132825
+      }
+    ],
+    "factoryInternalNew": [
+      {
+        "name": "LaunchpadERC20 (QALP)",
+        "estimateGas": 3750800,
+        "gasUsed": 3720108,
+        "usedMinusEstimate": -30692
+      },
+      {
+        "name": "LaunchpadERC20 (HSBT)",
+        "estimateGas": 3652115,
+        "gasUsed": 3622200,
+        "usedMinusEstimate": -29915
+      }
+    ],
+    "note": "GAP-02 still open on v0.2.21-b094d581-19122026: top-level CREATE eth_estimateGas under-estimated all 3 deployments by 115,277 to 161,143 gas. Factory internal new calls estimated about 30k above actual."
+  },
+  "earlierDeploymentsNote": "An earlier run of this batch deployed earlier versions of the three top-level contracts at blocks 32094-32096 (different runtime bytecode, not the sources in contracts/wave17/). They are not part of the Wave 17 receipts.",
+  "sources": [
+    "contracts/wave17/Wave17.sol"
+  ]
+}

@@ -1,0 +1,34 @@
+# Build outputs and dependencies
+node_modules/
+cache/
+out/
+artifacts/
+typechain/
+typechain-types/
+broadcast/
+
+# Compiler binaries
+solc
+solc-*
+
+# Keys and secrets (never commit)
+*.[p]em
+*.key
+.keys/
+keys/
+.full[_-]keys*
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tool output
+tools/output/
+
+# OS / editor
+.DS_Store
+*.swp

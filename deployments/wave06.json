@@ -1,0 +1,331 @@
+{
+  "wave": "wave06",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "deployments": [
+    {
+      "name": "ArbPool",
+      "address": "0x00d37B0eE46E68fEA0E18A832FF6680189B1acab",
+      "deployTx": "0xfea079ea686ff95968eb471c714d540beb851f53a127a8c26e764d328575089b",
+      "block": 21825,
+      "runtimeBytes": 2620,
+      "gasUsed": 4261836,
+      "estimateGas": 4111770,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "FlashArbExecutor",
+      "address": "0x3F9fa8fa86239346ADdEEA7402c07bCE5427758F",
+      "deployTx": "0x54e4f4fbcca2005bc21df3ca02ab7e369e317d65e235e75b06b22ad5588894dd",
+      "block": 21826,
+      "runtimeBytes": 3365,
+      "gasUsed": 5413767,
+      "estimateGas": 5272844,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "VulnerableVault",
+      "address": "0x53F1b0Af57F1Ef1D177e066F1a4Dcbd91B499e14",
+      "deployTx": "0xff723ccdcb8ad91dcc6cf936773623c641bd83748e36433b1e9b1e231e4c7a89",
+      "block": 21832,
+      "runtimeBytes": 645,
+      "gasUsed": 1205346,
+      "estimateGas": 1031022,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "TransientGuardedVault",
+      "address": "0x33E377b8638882400Ad11D91f1BE0910e394cE6a",
+      "deployTx": "0x9592f7a54e95fb4a2300f8e352ae428732217acc015eeb7d68a8e1536577c351",
+      "block": 21833,
+      "runtimeBytes": 1815,
+      "gasUsed": 3014582,
+      "estimateGas": 2854617,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "ReentrancyAttacker",
+      "address": "0x751F6F07804cE21dB2c43d5E1Fd7b6D6f2F59dd6",
+      "deployTx": "0xc7980bab1c343c50df2cd5e5ed0c69eb0243a8184f40e0f5d87281d8ad5634b6",
+      "block": 21834,
+      "runtimeBytes": 1149,
+      "gasUsed": 1983905,
+      "estimateGas": 1815760,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "AggregatorV3Oracle",
+      "address": "0xe5Fb04c84a0b9429021fF924Fd9A3a61CcaFd2C6",
+      "deployTx": "0x7fdf21176aaa805851bb40bd8195d9b556fa815b7aabef7f7f30c62a98d42ca4",
+      "block": 21844,
+      "runtimeBytes": 1507,
+      "gasUsed": 3214853,
+      "estimateGas": 3056478,
+      "source": "contracts/wave06/Wave6.sol"
+    },
+    {
+      "name": "SimpleTWAPOracle",
+      "address": "0x4cFeAfD2B094B079B2448c004FdB3bc0F4f69381",
+      "deployTx": "0x1e8d000d1bd8da3bce6016f090bec02bd1d659609bac587527a376c81de3e169",
+      "block": 21845,
+      "runtimeBytes": 1356,
+      "gasUsed": 2662121,
+      "estimateGas": 2499359,
+      "source": "contracts/wave06/Wave6.sol"
+    }
+  ],
+  "runRecord": {
+    "date": "2026-12-19",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "bob": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+    "deployments": [
+      {
+        "name": "ArbPool",
+        "runtimeBytes": 2620,
+        "address": "0x00d37B0eE46E68fEA0E18A832FF6680189B1acab",
+        "tx": "0xfea079ea686ff95968eb471c714d540beb851f53a127a8c26e764d328575089b",
+        "block": 21825,
+        "estimateGas": 4111770,
+        "gasUsed": 4261836,
+        "delta": 150066
+      },
+      {
+        "name": "FlashArbExecutor",
+        "runtimeBytes": 3365,
+        "address": "0x3F9fa8fa86239346ADdEEA7402c07bCE5427758F",
+        "tx": "0x54e4f4fbcca2005bc21df3ca02ab7e369e317d65e235e75b06b22ad5588894dd",
+        "block": 21826,
+        "estimateGas": 5272844,
+        "gasUsed": 5413767,
+        "delta": 140923
+      },
+      {
+        "name": "VulnerableVault",
+        "runtimeBytes": 645,
+        "address": "0x53F1b0Af57F1Ef1D177e066F1a4Dcbd91B499e14",
+        "tx": "0xff723ccdcb8ad91dcc6cf936773623c641bd83748e36433b1e9b1e231e4c7a89",
+        "block": 21832,
+        "estimateGas": 1031022,
+        "gasUsed": 1205346,
+        "delta": 174324
+      },
+      {
+        "name": "TransientGuardedVault",
+        "runtimeBytes": 1815,
+        "address": "0x33E377b8638882400Ad11D91f1BE0910e394cE6a",
+        "tx": "0x9592f7a54e95fb4a2300f8e352ae428732217acc015eeb7d68a8e1536577c351",
+        "block": 21833,
+        "estimateGas": 2854617,
+        "gasUsed": 3014582,
+        "delta": 159965
+      },
+      {
+        "name": "ReentrancyAttacker",
+        "runtimeBytes": 1149,
+        "address": "0x751F6F07804cE21dB2c43d5E1Fd7b6D6f2F59dd6",
+        "tx": "0xc7980bab1c343c50df2cd5e5ed0c69eb0243a8184f40e0f5d87281d8ad5634b6",
+        "block": 21834,
+        "estimateGas": 1815760,
+        "gasUsed": 1983905,
+        "delta": 168145
+      },
+      {
+        "name": "AggregatorV3Oracle",
+        "runtimeBytes": 1507,
+        "address": "0xe5Fb04c84a0b9429021fF924Fd9A3a61CcaFd2C6",
+        "tx": "0x7fdf21176aaa805851bb40bd8195d9b556fa815b7aabef7f7f30c62a98d42ca4",
+        "block": 21844,
+        "estimateGas": 3056478,
+        "gasUsed": 3214853,
+        "delta": 158375
+      },
+      {
+        "name": "SimpleTWAPOracle",
+        "runtimeBytes": 1356,
+        "address": "0x4cFeAfD2B094B079B2448c004FdB3bc0F4f69381",
+        "tx": "0x1e8d000d1bd8da3bce6016f090bec02bd1d659609bac587527a376c81de3e169",
+        "block": 21845,
+        "estimateGas": 2499359,
+        "gasUsed": 2662121,
+        "delta": 162762
+      }
+    ],
+    "interactions": {
+      "flash_arb": {
+        "approveXFA": {
+          "tx": "0xb394c8c7e9ffc7f634b5420526e9b63d5ddc50fadfc3a753958dd937b120a91f",
+          "block": 21827,
+          "gasUsed": 127857,
+          "status": "0x1"
+        },
+        "approveXFB": {
+          "tx": "0xad0482d2888bf485d94686237fa91b18829894de4983af9de435c1a05efff503",
+          "block": 21828,
+          "gasUsed": 127857,
+          "status": "0x1"
+        },
+        "seedArbPool": {
+          "tx": "0x4fc47e8997c174839dd8ba3586f326e0e0516ca4e0b0af2890fcb52250284f66",
+          "block": 21829,
+          "gasUsed": 496220,
+          "status": "0x1"
+        },
+        "executeArbitrage": {
+          "tx": "0xd16064eae236a0be7a3c5f88b9d704a7837a2521659d2c6b24a588a820dbb690",
+          "block": 21831,
+          "gasUsed": 541898,
+          "status": "0x1",
+          "logsCount": 13
+        },
+        "flashLenderXFABefore": "50009000000000000000000",
+        "flashLenderXFAAfter": "50009900000000000000000",
+        "flashLenderFeeGrowth": "900000000000000000",
+        "executorXFABefore": "0",
+        "executorXFAAfter": "795811737081199705672",
+        "event": {
+          "borrowedXFA": "1000000000000000000000",
+          "swappedXFB": "3833846765431234048004",
+          "returnedXFA": "1796711737081199705672",
+          "lenderFee": "900000000000000000",
+          "netProfit": "795811737081199705672"
+        }
+      },
+      "eip1153_reentrancy": {
+        "vulnDeposit": {
+          "tx": "0xb4d4fa2280059eedf9add68d50caab38df08290d6f7e3f34eb0cfaf169349667",
+          "block": 21835,
+          "gasUsed": 132867,
+          "status": "0x1"
+        },
+        "vulnAttackDrain": {
+          "tx": "0xf3563e788ce1f449d3d1edf5c2f993b5fcc833bfff0a9c5edac63276b0068205",
+          "block": 21836,
+          "gasUsed": 406935,
+          "status": "0x1",
+          "logsCount": 10
+        },
+        "vulnSweep": {
+          "tx": "0xe110d42ab5429a2420666a05e0b93b498c1147fae4b91ebb3be471f9f4bfa3ac",
+          "block": 21838,
+          "gasUsed": 24424,
+          "status": "0x1"
+        },
+        "vulnVaultBefore": "2000000000000000000",
+        "vulnVaultAfter": "0",
+        "attackerDrained": "3000000000000000000",
+        "reentryCount": 2,
+        "guardedDeposit": {
+          "tx": "0xe647bbf942f58ed63910dc217d97847c8999e81f3902094fe228a0600897e249",
+          "block": 21839,
+          "gasUsed": 132924,
+          "status": "0x1"
+        },
+        "guardedAttackRevert": {
+          "tx": "0x43e4228c30849ed5a2911b91846b7f5786babc02c76e4b0d5cd70f52cc28d810",
+          "block": 21840,
+          "gasUsed": 86723,
+          "status": "0x0"
+        },
+        "guardedVaultBefore": "2000000000000000000",
+        "guardedVaultAfterAttack": "2000000000000000000",
+        "guardedNormalWithdraw": {
+          "tx": "0x42a00fb717c0c297a6745b95f9a42236e6534c907d7fb574603fb4091f3382dc",
+          "block": 21841,
+          "gasUsed": 30848,
+          "status": "0x1"
+        },
+        "guardedVaultAfterWithdraw": "0",
+        "transientSlotAfterAttack": 0,
+        "transientSlotAfterWithdraw": 0,
+        "mcopyTx": {
+          "tx": "0xfa1d7ed5de134bbe327cd64c9672efa6151570d6082675574f1b7cece5a892f9",
+          "block": 21843,
+          "gasUsed": 128910,
+          "status": "0x1",
+          "logsCount": 1
+        },
+        "mcopyMessage": "xOne-5051-Cancun-MCOPY-EIP5656"
+      },
+      "oracles": {
+        "updateRound2": {
+          "tx": "0x5a8d8995321960c88ad5c768b7b060af01dbc4d29876873336947b1d53d8547e",
+          "block": 21848,
+          "gasUsed": 470275,
+          "status": "0x1"
+        },
+        "twapObs1": {
+          "tx": "0xa28971cb561f802ac3b72c2041f21b27684c49d1e20135e4c115c41c94016942",
+          "block": 21849,
+          "gasUsed": 381542,
+          "status": "0x1"
+        },
+        "updateRound3": {
+          "tx": "0x0df4dbffc7b6ece42782c0e60378bd02b266eb1bd8c9414a36e1f36153ffe73f",
+          "block": 21852,
+          "gasUsed": 470275,
+          "status": "0x1"
+        },
+        "twapObs2": {
+          "tx": "0x39e4f265ea09fdc8968024618c92581584564a755237eaf3eea420da5a2d4525",
+          "block": 21853,
+          "gasUsed": 381542,
+          "status": "0x1"
+        },
+        "decimals": 8,
+        "description": "XDC / USD",
+        "version": 1,
+        "rounds": [
+          {
+            "roundId": 1,
+            "answer": 8000000,
+            "startedAt": 1797685311,
+            "updatedAt": 1797685311,
+            "answeredInRound": 1
+          },
+          {
+            "roundId": 2,
+            "answer": 8250000,
+            "startedAt": 1797685319,
+            "updatedAt": 1797685319,
+            "answeredInRound": 2
+          },
+          {
+            "roundId": 3,
+            "answer": 8500000,
+            "startedAt": 1797685327,
+            "updatedAt": 1797685327,
+            "answeredInRound": 3
+          }
+        ],
+        "observations": [
+          {
+            "index": 0,
+            "timestamp": 1797685313,
+            "price": 8000000,
+            "priceCumulative": 0
+          },
+          {
+            "index": 1,
+            "timestamp": 1797685321,
+            "price": 8250000,
+            "priceCumulative": 64000000
+          },
+          {
+            "index": 2,
+            "timestamp": 1797685329,
+            "price": 8500000,
+            "priceCumulative": 130000000
+          }
+        ],
+        "twapConsult0to2": {
+          "twapPrice": 8125000,
+          "elapsed": 16
+        }
+      }
+    }
+  }
+}

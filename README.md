@@ -1,0 +1,96 @@
+# xOne 5051 Contracts
+
+Live smart contract deployments, post-quantum verification suites, and reproducible receipts on the **xOne 5051 devnet** (chain ID `5051`).
+
+Every contract listed here was deployed and exercised end to end on the live public RPC on December 19, 2026. The repository ships the Solidity sources, sanitized deployment and receipt manifests, and standalone **read-only** verifiers that re-check the recorded results against the live chain. The verifiers never send transactions and need no keys.
+
+## Network parameters
+
+| Parameter | Value |
+| --- | --- |
+| RPC (HTTP JSON-RPC, `POST application/json`) | `https://rpc.xone.sh/5051` |
+| Chain ID | `5051` (`0x13bb`) |
+| PQ migration stage | `stage4PurePq` (`eth_getPqMigrationStage`) |
+| ML-DSA-65 verify precompile | `0x0113` (public key 1,952 B, signature 3,309 B) |
+| SLH-DSA-SHA2-128s verify precompile | `0x0115` (public key 32 B, signature 7,856 B) |
+| leanSPHINCS (EIP-8141 frame verifier) | explicit verifier at `0x81a3` (live in Type `0x06` frame transactions) |
+| EIP-8141 frame transactions | Type `0x06` |
+| EIP-7702 set-code transactions | Type `0x04` |
+| Compiler used for deployments | `solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun` |
+
+## Quickstart: verify everything against the live chain
+
+Requirements: Python 3.8+ and network access. Standard library only, no packages to install.
+
+```bash
+git clone https://github.com/xOneSH/xone-5051-contracts.git
+cd xone-5051-contracts
+python3 verifiers/verify_all.py
+```
+
+`verify_all.py` runs every verifier in order against `https://rpc.xone.sh/5051`, prints each verifier's output, and ends with a per-verifier and total pass/fail table. It exits non-zero if any check fails. Pass a different RPC URL as the first argument if needed:
+
+```bash
+python3 verifiers/verify_all.py https://rpc.xone.sh/5051
+python3 verifiers/verify_5051_wave9.py          # run a single wave
+python3 tools/indexer_5051.py                   # Wave 9 event indexer and receipt reconciliation
+```
+
+Result on December 19, 2026 (IST): **809/809 checks passed across 10 verifiers**.
+
+## Waves and articles
+
+| Wave | Scope | Contracts | Verifier | Result | Blocks | Articles | Sources | Manifest |
+| --- | --- | ---: | --- | --- | --- | --- | --- | --- |
+| Wave 1 | PQ precompiles vs Solidity, calldata gas | 6 lean | [`verify_5051_wave2.py`](verifiers/verify_5051_wave2.py) (shared with Wave 2) | 59/59 (shared) | 17729-17789 | [xone.sh](https://xone.sh/blog/pq-precompiles-vs-solidity-and-calldata-gas-5051/) / [xdc.dev](https://www.xdc.dev/xone/ml-dsa-65-slh-dsa-and-leansphincs-gas-on-live-evm-benchmarking-xone-5051-precompiles-ohe) | [`contracts/wave01/`](contracts/wave01/) | [`deployments/wave02.json`](deployments/wave02.json) |
+| Wave 2 | ERC-20, AMM, ERC-721, multisig, governor, PQ smart account | 10 full-size | [`verify_5051_wave2.py`](verifiers/verify_5051_wave2.py) | 59/59 | 18480-18591 | [xone.sh](https://xone.sh/blog/deploying-trending-contracts-on-5051-pq/) / [xdc.dev](https://www.xdc.dev/xone/deploying-full-size-trending-smart-contracts-on-xone-5051-erc-20-amm-erc-721-multisig-governor-pq-smart-account-1d3a) | [`contracts/wave02/`](contracts/wave02/) | [`deployments/wave02.json`](deployments/wave02.json) |
+| Wave 3 | CREATE2, timelock, WXDC, ERC-1155, Multicall3, UUPS, ERC-4626, ERC-1271 PQ | 14 | [`verify_5051_wave3.py`](verifiers/verify_5051_wave3.py) | 125/125 | 20334-20426 | [xone.sh](https://xone.sh/blog/wave3-defi-proxies-and-erc1271-pq-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/wave-3-on-xone-5051-create2-timelocks-wxdc-erc-1155-multicall3-uups-proxies-erc-4626-erc-1271-pq-1pe5) | [`contracts/wave03/`](contracts/wave03/) | [`deployments/wave03.json`](deployments/wave03.json) |
+| Wave 4 | Lending, liquidation, staking rewards, cliff vesting, RPC tooling | 3 | [`verify_5051_wave4.py`](verifiers/verify_5051_wave4.py) | 137/137 | 20703-20789 | [xone.sh](https://xone.sh/blog/wave4-defi-lending-staking-and-rpc-tooling-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/wave-4-on-xone-5051-lending-liquidation-staking-rewards-cliff-vesting-rpc-developer-tooling-audit-5gkd) | [`contracts/wave04/`](contracts/wave04/) | [`deployments/wave04.json`](deployments/wave04.json) |
+| Hegota probe | EIP-7851 and EIP-8151 vs xOne 5051 (post-7702 ECDSA / `ecrecover` exposure) | 0 new (reuses Waves 2-3) | [`verify_5051_hegota_7851_8151.py`](verifiers/verify_5051_hegota_7851_8151.py) | 20/20 | 21311-21315 | [xone.sh](https://xone.sh/blog/hegota-eip-7851-8151-vs-xone-5051/) / [xdc.dev](https://www.xdc.dev/xone/ethereum-hegota-eip-7851-eip-8151-vs-xone-5051-live-proof-of-post-eip-7702-ecdsa-ecrecover-exposure-53h4) | reuses [`wave02`](contracts/wave02/) and [`wave03`](contracts/wave03/) | [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json) |
+| Wave 5 | PQ Safe module, gasless PQ relayer, flash loans, Merkle distributor, Dutch auction | 8 | [`verify_5051_wave5.py`](verifiers/verify_5051_wave5.py) | 86/86 | 21344-21400 | [xone.sh](https://xone.sh/blog/wave5-pq-safe-module-gasless-relayer-and-defi-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/zero-migration-post-quantum-safe-modules-gasless-pq-relayers-and-defi-on-xone-5051-5agj) | [`contracts/wave05/`](contracts/wave05/) | [`deployments/wave05.json`](deployments/wave05.json) |
+| Wave 6 | EIP-8141 Type `0x06` tracing, EIP-1153 transient storage, flash-loan arbitrage | 7 | [`verify_5051_wave6.py`](verifiers/verify_5051_wave6.py) | 59/59 | 21825-21853 | [xone.sh](https://xone.sh/blog/wave6-eip8141-tracing-eip1153-and-flash-arb-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/eip-8141-type-0x06-tracing-eip-1153-transient-storage-and-flash-loan-arbitrage-on-xone-5051-14cb) | [`contracts/wave06/`](contracts/wave06/) | [`deployments/wave06.json`](deployments/wave06.json) |
+| Wave 7 | PQ permit / Permit2, EIP-2535 diamond, ERC-6551 TBA, streaming, Foundry | 21 | [`verify_5051_wave7.py`](verifiers/verify_5051_wave7.py) | 82/82 | 22242-22380 | [xone.sh](https://xone.sh/blog/wave7-pq-permit-diamond-tba-streaming-and-foundry-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/pq-permit-permit2-eip-2535-diamond-erc-6551-tba-streaming-and-foundry-on-xone-5051-5cdj) | [`contracts/wave07/`](contracts/wave07/) | [`deployments/wave07.json`](deployments/wave07.json) |
+| Wave 8 | PQ guardian bridge, EIP-7702 session keys, ERC-4337 PQ paymaster, CLOB / perp, Hardhat | 13 | [`verify_5051_wave8.py`](verifiers/verify_5051_wave8.py) | 69/69 | 22783-22930 | [xone.sh](https://xone.sh/blog/wave8-pq-bridge-7702-sessions-paymaster-clob-and-hardhat-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/pq-guardian-bridge-eip-7702-session-keys-4337-pq-paymaster-clobperp-hardhat-on-xone-5051-e4i) | [`contracts/wave08/`](contracts/wave08/) | [`deployments/wave08.json`](deployments/wave08.json) |
+| Wave 9 | Liquid staking, CDP vault, prediction market, dual-scheme PQ recovery, ERC-7579, indexer | 11 | [`verify_5051_wave9.py`](verifiers/verify_5051_wave9.py) | 81/81 | 23364-23496 | [xone.sh](https://xone.sh/blog/wave9-lst-cdp-prediction-pq-recovery-and-erc7579-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/liquid-staking-cdp-liquidation-prediction-markets-dual-scheme-pq-recovery-erc-7579-on-xone-5051-5h7m) | [`contracts/wave09/`](contracts/wave09/) | [`deployments/wave09.json`](deployments/wave09.json) |
+| Wave 10 | ENS `.xdc` registry, ERC-3643 RWA, Curve StableSwap, gasless ML-DSA-65 DAO, ERC-2981 royalties, batch disperse | 11 | [`verify_5051_wave10.py`](verifiers/verify_5051_wave10.py) | 91/91 | 23915-23997 | [xone.sh](https://xone.sh/blog/wave10-ens-rwa-stableswap-pq-dao-and-royalties-on-5051/) / [xdc.dev](https://www.xdc.dev/xone/ens-xdc-registry-erc-3643-rwa-curve-stableswap-gasless-ml-dsa-65-dao-erc-2981-royalties-on-xone-5051-177k) | [`contracts/wave10/`](contracts/wave10/) | [`deployments/wave10.json`](deployments/wave10.json) |
+
+Contract counts include factory-created contracts (CREATE2 children, EIP-1167 clones, ERC-6551 token bound accounts) and the Foundry / Hardhat workflow deployments. The full address and receipt registry is in [`DEPLOYMENTS.md`](DEPLOYMENTS.md).
+
+## Repository structure
+
+```
+.
+├── README.md                  this file
+├── DEPLOYMENTS.md             full address and deploy-receipt registry, all waves
+├── LICENSE                    MIT
+├── contracts/
+│   ├── wave01/LeanSuite.sol   lean ERC-20, WXDC, ERC-721, ERC-1155, Multicall3, PQ verifier
+│   ├── wave02/FullSuite.sol   full-size trending contracts
+│   ├── wave03/ ... wave10/    one Solidity suite per wave
+│   ├── wave07/foundry/        Foundry project (foundry.toml, src, test)
+│   └── wave08/hardhat/        Hardhat contract and example config
+├── deployments/               sanitized JSON manifests per wave (deployments + run records)
+├── verifiers/                 standalone read-only verifiers + verify_all.py
+├── tools/indexer_5051.py      chunked eth_getLogs indexer and receipt reconciler (Wave 9)
+└── docs/
+    ├── KNOWN_GAPS.md          known RPC / protocol gaps and their status
+    └── waves.md               per-wave reference
+```
+
+## Known RPC and gas notes
+
+These behaviours are live on `5051` and matter when you deploy or index. Details and evidence are in [`docs/KNOWN_GAPS.md`](docs/KNOWN_GAPS.md).
+
+1. **`eth_estimateGas` underestimates contract creation (CREATE).** Across the waves, estimates for deployments were short of actual `gasUsed` by roughly 100,000 to 180,000 gas, and the estimate depends on the `from` address. Example: identical `FullERC20` init code estimated `5,085,810` from the deployer and `5,270,867` from another account, with actual `5,228,206`. A deployment sent with the raw estimate can run out of gas, as recorded in reverted tx `0x38be1df3e91c115d73bcfa8154def5fb611c1d3c9ca50a76c2f6e44982cb96c4` (block `17679`). Until the fix is rolled out on `5051`, add a fixed buffer of at least `250,000` gas to CREATE gas limits.
+2. **`eth_getLogs` allows at most 10,000 blocks per query.** Wider ranges return `-32602: exceed maximum block range 10000`. `tools/indexer_5051.py` shows chunked queries.
+3. **EIP-7623 calldata floor gas.** Transactions with large calldata, such as ML-DSA-65 signatures (3,309 B), pay at least the calldata floor. For example, an ML-DSA-65 execution on the Wave 9 recovery wallet used `375,704` gas, set by that floor.
+4. **Historical state is pruned.** The public RPC serves state only for a recent window of blocks, and the window moves forward. Older receipts, logs and blocks stay available. Some verifier checks that originally read historical state at Wave 3 blocks now replay the same facts from receipts and logs, and compare the final state at `latest`. This is noted in comments in `verifiers/verify_5051_wave3.py` and `verifiers/verify_5051_wave4.py`. The Wave 4 trace checks now run on the retained Wave 6 arbitrage transaction, and they also confirm that tracing the older Wave 4 transaction returns the documented pruned-state error.
+5. **Later waves can change earlier state.** The Wave 6 flash-loan arbitrage (tx `0xd16064eae236a0be7a3c5f88b9d704a7837a2521659d2c6b24a588a820dbb690`, block `21831`) swapped on the Wave 2 `FullAMMPair` and paid a fee to the Wave 5 `FlashLender`. The Wave 2 and Wave 5 verifiers therefore check the current live values and say so in comments. The shared multisig recipient account was also spent from later, so the Wave 2 verifier proves the 2 XDC payout from the execute receipt's native transfer log instead of the recipient's current balance.
+
+## Scope note
+
+This repository covers Waves 1 to 10 and the Hegota probe. The contracts are demonstration deployments on a devnet. They are not audited.
+
+## License
+
+MIT License. Copyright (c) 2026 xOne. See [`LICENSE`](LICENSE).

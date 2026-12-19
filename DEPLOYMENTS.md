@@ -1,0 +1,209 @@
+# Deployments on xOne 5051
+
+Public registry of smart contracts deployed and exercised on the xOne 5051 devnet (`https://rpc.xone.sh/5051`, chain ID `5051`) on December 19, 2026.
+
+Every address below was re-checked against the live RPC while this registry was built: each address has runtime bytecode, and every recorded deploy transaction receipt has `status: 0x1` at the listed block. Addresses are shown in full. Contracts created by a factory (CREATE2 children, EIP-1167 clones, ERC-6551 accounts) list the factory call as their deploy transaction.
+
+Machine-readable manifests with the full run records (interactions, receipts, gas figures) are in [`deployments/`](deployments/).
+
+## Waves 1-2: Lean contracts, PQ precompile verifier and full-size trending contracts
+
+Manifest: [`deployments/wave02.json`](deployments/wave02.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `LeanERC20` | `0x3a9e3dd122bb553f12d2e4a702d3e79ff800e128` | `0xdd70c70dd615f99c7963deb6406417d31a7c09c39501c6dbb9c2daaf9f545d80` | 17729 | ERC-20 (lean) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `LeanWXDC` | `0x99cc9432eaedd13a9077f0e784e06ed16d501957` | not recorded | 17734 | Wrapped native WXDC (lean) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `LeanERC721` | `0x6c8d0c64af3ee7297dfedfce02926d212aee9590` | `0x78f311f6861f9837a6fe408828fe6c46a54405c4739d0590dfa1560848b63743` | 17740 | ERC-721 (lean) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `LeanERC1155` | `0xdef19f5bebd8cd31b0c92027b5f23e15dabc52d0` | not recorded | 17743 | ERC-1155 (lean) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `LeanMulticall3` | `0x6ef699b338aac54e8ee2b5fd4732eb0afdcd7dd1` | not recorded | 17746 | Multicall3 (lean) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `LeanPQVerifier` | `0x65fdb557519fac9ae6989e8b798856c984a47a9c` | `0xdc336833d257210827867b01f6fb8a458eb0c5c96d85b09d3d080a31b137cd97` | 17749 | PQ precompile verifier (0x0113 / 0x0115) | [`contracts/wave01/LeanSuite.sol`](contracts/wave01/LeanSuite.sol) |
+| `FullERC20-A` | `0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675` | `0xc6f5c2bc779f2a4e873a17660436da96df60ec8ac769c2701333e91149c6a321` | 18480 | ERC-20 (XFA) | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `FullERC20-B` | `0x654cda34b7db616eb1ffc10290a9a78790d87f58` | `0x58d0a02423c7d9df475adcc55e48ab28241aceaaa00400cb075848e18e803932` | 18481 | ERC-20 (XFB) | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `FullAMMPair` | `0xce69a7b82203d4d8120bad1390b133f193a0b238` | `0x2d5caa0e3715e70e193fdea02eb31edd4627cfa55cef2478a38785468b2ddca4` | 18488 | Constant-product AMM pair | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `FullERC721` | `0x61ecdce2eb34a37f1a07806f078fde32cf251ed3` | `0x967c1a24961ae2bfd817431dbbbe43383b18bb514ddf2a20caa9ae6caa460930` | 18499 | ERC-721 | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `ERC721Holder` | `0xf97fd9e6c9df782d6e1b35c136ca7fafb40f017e` | `0x2c721f3dc6ad6b375293c4b9cbdbddceabfad59b84d9c04ff8aed0c98ffc97bb` | 18501 | ERC-721 receiver | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `MultisigWallet` | `0xcbd972062f2ce57b6637fd16264a70a909c645da` | `0x3e49f95a536bc5549510494432c59843e5683da099a150d6e1eefd1360c82fee` | 18508 | 2-of-3 multisig | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `GovernorTarget` | `0x0d9d2cd241113514fbf96287289de796daeb9451` | `0x0c7c88f54fffdbaf5a886c73046af5b415aff5369e70244a68537d9415e0d117` | 18565 | Governance target | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `SimpleGovernor` | `0xcb8dacd46ebfa35d9a5e5fdaab00db4315ce0c7e` | `0x07405a55b00f3970bd839ee26b9aadae0740c0913672bd93139c91b67d7165c5` | 18516 | Governor | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `PQSmartAccount` | `0x0737f0968cd342b21f3cefc9cd3bc5a64eeda18f` | `0x7ca7b3e8c817127cfddbddc32469c1c0744c71360e37e1678a634fed85ce00c5` | 18542 | PQ smart account (ML-DSA-65) | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+| `SimplePermit2` | `0x58d0abb718a1ca0238d9a5c0f3a85d4f7e2945f2` | `0xa5d667528d2a81ff1de8fa22f7e03ad809d4100fcb8782686dd65b0f4c658e9a` | 18551 | Permit2-style EIP-712 approvals | [`contracts/wave02/FullSuite.sol`](contracts/wave02/FullSuite.sol) |
+
+## Wave 3: CREATE2, timelock, WXDC, ERC-1155, Multicall3, UUPS, ERC-4626, ERC-1271 PQ
+
+Manifest: [`deployments/wave03.json`](deployments/wave03.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `DeterministicFactory` | `0xebfb7d402d841e24023643f3fcaa76da1c3c8f78` | `0xef0d2579b17337f3a0957d1cd76fc093f3e464d6c498324bffd459b68c11ddd3` | 20335 | CREATE2 factory | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `SimpleTimelock` | `0xd269df9b46076d19f61cff7ee9278cf28b4cb12f` | `0xa5782e7516df35bab358bdbff98a8d70080bd835a4957789a038d50b7adf5ff7` | 20339 | Timelock | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `TimelockTarget` | `0x0ba86eb93e0b64e9842819bfc6730ab9cbd6d995` | `0xf699e7e7232634c20b59302f8564ea4f9803ab1c05142a881aea261f07609319` | 20340 | Timelock target | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `FullWXDC` | `0x16b3a48d2c5ff627cad3c6a59060dd3bf505b001` | `0xdbee765a7214c08a8f11e305dd2929b66f5374bddaeb65831a05bc7efd0fb914` | 20355 | Wrapped native WXDC | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `FullERC1155` | `0x8ad0949ae9f3b18f23db45390ac68285d9c7ded6` | `0x12c6b85ade7dbb93939377a4d99a036fa6e38de7cfe873d7ac2a2470b82831b8` | 20363 | ERC-1155 | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `ERC1155Holder` | `0xae3099c156618272ea2f6b099149b277e11422e3` | `0x8c508924de6d3b342da56e4fdad94711dc5dc860f11fbc963ec4bb195f439f09` | 20365 | ERC-1155 receiver | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `FullMulticall3` | `0x9f3f76d2ab07e6cb1c6ec7157d414481439ea095` | `0xa0d7de1fe7528aa7e3bfeee976b63bec64ac859dccf13aad3110029addbeb6e2` | 20384 | Multicall3 | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `BoxV1` | `0x6208c02afedd90d7f11ee0e5e1712d87e0dfddd6` | `0x98ec138757d188a3d6bbeaa725f5feeffe8e17daca07e3170f2c280c1ea0ba59` | 20392 | UUPS implementation V1 | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `ERC1967Proxy -> BoxV1` | `0x68f873584cf5ee83f9d83c742b1390a00399c0fc` | `0x6c994c1d15751c3f21270624b960a6556320e16c4ba579da378f37d6ad994a75` | 20394 | ERC-1967 / UUPS proxy | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `BoxV2` | `0xaf77ed8e998e6f350907c7665622562bfe551679` | `0xd8d32267fa52b5db76d811bff40239f1481872060ff005a2f43936f8f3a0a675` | 20397 | UUPS implementation V2 | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `FullERC4626` | `0xcefd47ac47824948a7ac260954408fef4f04d5e6` | `0x1952bedb0f1358e33a5a34dcde7aa54e120070b51a9e375c5907c3c02d5355c5` | 20403 | ERC-4626 vault | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `PQERC1271Account` | `0x7f82b03e9a851e59f4a1de2046485501f4f3d28b` | `0x49398c0cf6a12d1c8a6a57573f1901e91969feea499a87d7e32a10a4aff84235` | 20416 | ERC-1271 PQ account | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `DAppPermitConsumer` | `0xaedf95de9d470e2adbd9cf68bad9ed66d97d268c` | `0x13fcfd4d5ee4fc8ec8bf235f6bef49e2c23433f729d70cb6634ad9e2ef34e02c` | 20417 | ERC-1271 consumer dApp | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+| `DeterministicVault (CREATE2 child)` | `0x34020f3acc415b3230135c4f2d0077fbf9c82a8c` | `0xc46d8ac4050feec5939184c9889a8b36170b7b6f3c35caec84f880652819c0d1` | 20336 | CREATE2 child | [`contracts/wave03/Wave3.sol`](contracts/wave03/Wave3.sol) |
+
+## Wave 4: Lending / liquidation, staking rewards, cliff vesting
+
+Manifest: [`deployments/wave04.json`](deployments/wave04.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `SimpleLendingPool` | `0x2d17e7d4cab711684636d0bf46dd724f385d995b` | `0xa848ab89fa225cc5cf9572ac3b4f658acf129657463b9fdde2c3b338aaebb952` | 20705 | Lending / liquidation | [`contracts/wave04/Wave4.sol`](contracts/wave04/Wave4.sol) |
+| `StakingRewards` | `0x656ff2d00731095cd05fe3547d638403a2df0701` | `0x6834e64b53a93697f24bb7636f9de76efba775717abec23995d39aca48633bda` | 20746 | Staking rewards | [`contracts/wave04/Wave4.sol`](contracts/wave04/Wave4.sol) |
+| `LinearCliffVesting` | `0x378b1f994e774970d552a7ade09e90212e143455` | `0x6cf89dc70f0b90f82d6a9f6beb1f8baa1440e86da81ada614a38bb6706c1a005` | 20766 | Cliff + linear vesting | [`contracts/wave04/Wave4.sol`](contracts/wave04/Wave4.sol) |
+
+## Wave 5: PQ Safe module, gasless PQ relayer, flash loans, Merkle distributor, Dutch auction
+
+Manifest: [`deployments/wave05.json`](deployments/wave05.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `ModularSafe` | `0x36aBd66617408ED223daE529A647914FE1B76B5F` | `0xb9b2f1690b517880cfbb28028fa77b44e3ef0fc8318926ba5cdf1e22f6f25d9c` | 21344 | Modular Safe-style multisig | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `PQSafeModule` | `0x7F5Ab6eB624474ceFC962DfEcd0Bf3DDcc59998f` | `0x18975fdfaaa113d75c1f291f7de3533c55b8d820d8bcce0ab1f5bd6235db7005` | 21356 | PQ Safe module | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `PQMetaTxRelayer` | `0xa83c3358d428C59CeEacf6815a829775454958ca` | `0x93c95189d5fb6ce8d1126f3e54337d6c3c4a744ee2fdbea06794ed85b8a09570` | 21368 | Gasless PQ meta-tx relayer | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `RelayedCounter` | `0x69c16c59DB4E5A20EeC86e027670d1C626534D2C` | `0x87886079bee990c2ba908d7905e9016af13b59cf9904f62bab272ac349af7d03` | 21369 | Relayer target | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `FlashLender` | `0xcfD22b67ac61C9764C7b8b8342B51525Bf80E784` | `0x5752dcafaaa078ab2047c06b666fdc686ed52b806af011b349a186143997d883` | 21375 | ERC-3156 flash lender | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `FlashBorrower` | `0x889308947AB5a0717F7A7529D2dE46624514d19B` | `0x23d468a66dc9cc0b50d789d8c0cd3eb8abc8c3183ba2038ed2a91d7850979b1d` | 21376 | ERC-3156 flash borrower | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `MerkleDistributor` | `0x10517f0326039BB520B3827f3911640108100FDF` | `0x312762461a5c65b30930060f8b3dd462c41747097addc03d4d3ed1c7312bba38` | 21384 | Merkle distributor | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+| `NFTDutchAuction` | `0x5FE5D7eF33E17B4cBc676220617A7f83e8c2eD72` | `0xcff507e0efda192600e47aca80e7502e97750d7b3de49ab4b85d98344cccda22` | 21389 | NFT Dutch auction | [`contracts/wave05/Wave5.sol`](contracts/wave05/Wave5.sol) |
+
+## Wave 6: Flash-loan arbitrage, EIP-1153 transient storage, oracles
+
+Manifest: [`deployments/wave06.json`](deployments/wave06.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `ArbPool` | `0x00d37B0eE46E68fEA0E18A832FF6680189B1acab` | `0xfea079ea686ff95968eb471c714d540beb851f53a127a8c26e764d328575089b` | 21825 | AMM pool (arbitrage leg) | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `FlashArbExecutor` | `0x3F9fa8fa86239346ADdEEA7402c07bCE5427758F` | `0x54e4f4fbcca2005bc21df3ca02ab7e369e317d65e235e75b06b22ad5588894dd` | 21826 | Flash-loan arbitrage executor | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `VulnerableVault` | `0x53F1b0Af57F1Ef1D177e066F1a4Dcbd91B499e14` | `0xff723ccdcb8ad91dcc6cf936773623c641bd83748e36433b1e9b1e231e4c7a89` | 21832 | Reentrancy-vulnerable vault | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `TransientGuardedVault` | `0x33E377b8638882400Ad11D91f1BE0910e394cE6a` | `0x9592f7a54e95fb4a2300f8e352ae428732217acc015eeb7d68a8e1536577c351` | 21833 | EIP-1153 transient-storage guard | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `ReentrancyAttacker` | `0x751F6F07804cE21dB2c43d5E1Fd7b6D6f2F59dd6` | `0xc7980bab1c343c50df2cd5e5ed0c69eb0243a8184f40e0f5d87281d8ad5634b6` | 21834 | Reentrancy attacker (test) | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `AggregatorV3Oracle` | `0xe5Fb04c84a0b9429021fF924Fd9A3a61CcaFd2C6` | `0x7fdf21176aaa805851bb40bd8195d9b556fa815b7aabef7f7f30c62a98d42ca4` | 21844 | Chainlink-style oracle | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+| `SimpleTWAPOracle` | `0x4cFeAfD2B094B079B2448c004FdB3bc0F4f69381` | `0x1e8d000d1bd8da3bce6016f090bec02bd1d659609bac587527a376c81de3e169` | 21845 | TWAP oracle | [`contracts/wave06/Wave6.sol`](contracts/wave06/Wave6.sol) |
+
+## Wave 7: PQ permit / Permit2, EIP-2535 diamond, EIP-1167 clones, ERC-6551, streaming, Foundry
+
+Manifest: [`deployments/wave07.json`](deployments/wave07.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `PQPermitERC20` | `0x180B2C803483e0BF832d17C17a10347ec559D41D` | `0x6ad3b4f63102138d117fe5e60fbaa2feed78f6bbfe88ce69d3342cc80b77f2f4` | 22242 | PQ permit ERC-20 | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `PQPermit2` | `0xC45880b5E309eB5D1F8F959Cc157920d0102e206` | `0x098de21a2a5fe105995e03a752a7b183238b774c6a60b4981acebd56ca576baa` | 22244 | PQ Permit2 | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `DiamondCutFacet` | `0x2f68b23160E0F9CD66bcFabeF1C359a9B2E7FCA1` | `0xfd2e1582b520a3ef2929f176e74aed83cb537dd8ce62e0a694559330669c4fd4` | 22258 | EIP-2535 facet | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `DiamondLoupeFacet` | `0xc56bD61BF375F4F068d8ec505c7DB21e892e7321` | `0x371a96dba90b19510fb2fb58cf0902309443133716ad54f80076a90a0f89640b` | 22259 | EIP-2535 facet | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `CounterFacetV1` | `0x1022619ec8dCB23C2F31E91a9C40173cd74bBa29` | `0xa4569af748de2e2dfc354680cf97b67dffe58c9c96062508069a7b6f563da020` | 22261 | EIP-2535 facet | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `CounterFacetV2` | `0x231dB34244C1B92b8CA8FE2F722a3b89Bdf76851` | `0xc8cf3b9f180692d2853d967ac5252c95b34bda815404179b165a2c77f1c09fc2` | 22262 | EIP-2535 facet | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `MathFacet` | `0xF4C99d94484EC1dfbF88F99B2e045dbf2F037926` | `0x94832e174920fb2a6233c540f62920a6a95ea4d0301316247a60bd23541341e0` | 22264 | EIP-2535 facet | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `Diamond` | `0xAbccd878778cF877da77BB1c6e505Cc4223E9c84` | `0xc0cbb6ddd9846e39a84ac4ea3c8930fe02cccfbac5b9da954d7ec6d78b6c430f` | 22265 | EIP-2535 diamond | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `VaultCloneImpl` | `0x281F8c8E10b871234782e0F633396E82d3AE4F38` | `0xcffe9e7656326d3709b3e6e576210381d241e8b706a2b15087fec80bdc1fe2ef` | 22272 | EIP-1167 implementation | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `ClonesFactory` | `0xc7188eD1b9C887E564F38b35243b08476B0580Cd` | `0x80127a678c591ac75f40d98dc1412374fd2f52747f31a1c8a9f1a43f22bc5e9b` | 22274 | EIP-1167 clone factory | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `Wave7NFT` | `0x06bF22cAD7f76219dF3b645c5c3cD1FC324bF3A0` | `0xe56be56718ab3da3870f7aa58c3f90933e134e8a4eb47c537b17f28b3f50f62d` | 22284 | ERC-721 | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `ERC6551Registry` | `0xD8318Fcd4406288011c550405EC22bcb14Fb3ee0` | `0xa1c3644b542cc27422639022860e0edb252d6602e5b4f5b2f47faed0480b471c` | 22285 | ERC-6551 registry | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `ERC6551Account` | `0x401be180eFacd2b735664D0Eb0A8D9a7B2A33fa3` | `0xf99a03153e2ba5e3fc601c30d30cb89580fd9dbf767b535a36d3751075159f45` | 22286 | ERC-6551 account implementation | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `SoulboundBadge` | `0x09AbAA405c3C344c082D154Ca7Eb28347ABD29dB` | `0x68db76f29d195c8fbe3eba0f910f817a15f892b087a6618c495ea5c00ec5d864` | 22287 | ERC-5192 soulbound | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `LinearStream` | `0xB44ff166D72A70C23a20b5687A903469d53e2f35` | `0x75925bd2ca9a61eb9166b773683d9f8d3b116da78039444366cc2950a2722641` | 22298 | Token streaming | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `TwoPartyEscrow` | `0x74C98b94cB68b78FfACD4646a9a43bEE792F92B0` | `0x013910c63ce2fdd3bc4bbbb5310669d4c83a8fd39525c40f5055bd72a1ebacfb` | 22299 | Escrow | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `CommitRevealAuction` | `0xb1256e710488cd44133381F59Fff5Dc7B952680B` | `0x3c304a732dc92d1b3575a1271d280975bf8252225b395b7aa540f4ac8fe6a123` | 22310 | Commit-reveal auction | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `EIP-1167 clone #1` | `0x950824258B0e22fB663aCdAE86a85568252147f4` | `0xe6eab906902dfa0e07e729c6160c13d041b39d966ca06058b456decc1ac28425` | 22275 | EIP-1167 clone | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `EIP-1167 clone #2 (CREATE2)` | `0x21962Db17D136697f40ACC7e82E876551c7e6064` | `0xb6b9726356cb775c1dc4411d69ce686d4f9becf729e0a6e52a2ebbbd291475af` | 22277 | EIP-1167 CREATE2 clone | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `ERC-6551 token bound account` | `0x4FA3E3b2d401CB5bE4aB5004Ca557318756BdB4D` | `0xdcbdcf7b27fc3e03b30a0cd020553fc928f99c8bec047862ed51b1622fd2fd6e` | 22289 | ERC-6551 TBA | [`contracts/wave07/Wave7.sol`](contracts/wave07/Wave7.sol) |
+| `FoundryCounter (forge create)` | `0x6e682D5c58eA5B2B0cb7088fd2282dE2E71a48bB` | `0xb0b4947b49da819125c370f8076789a142313dfc66d4bd2c1eb4b8829b9e0b01` | 22359 | Foundry workflow | [`contracts/wave07/foundry/src/FoundryCounter.sol`](contracts/wave07/foundry/src/FoundryCounter.sol) |
+
+## Wave 8: PQ guardian bridge, EIP-7702 session keys, ERC-4337 PQ paymaster, CLOB / perp, Hardhat
+
+Manifest: [`deployments/wave08.json`](deployments/wave08.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `BridgeSourceToken` | `0x0F91418e97AD07F5dCd3cd1352d479b79C0CC7fD` | `0xbb3eaff72f4c9c8d71465dc1666c2a192b8ecbdbe4d9ea11460656b608455a64` | 22783 | Bridge source token | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `WrappedBridgeToken` | `0x84a4255AF6Af1DAC5EB54b26C37978680E5D1638` | `0x12a04e9dd6c96887d3875f25976fe8960cda4825d633609dd4b7be75fbe83d61` | 22785 | Bridge wrapped token | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PQGuardianBridge` | `0xA40Ba231E5F5B4685944126875682C7C30036546` | `0x11d0bd3dca1780790a3a3713360327f9d972bf1ff99937645b09e87001f172ad` | 22786 | PQ guardian bridge (2-of-3 ML-DSA-65) | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `SessionTargetVault` | `0x8930f9603c23b3aedaE9AC081aAD037F6A7B8320` | `0x2fe64e48accdc79f6fe3cd1666705f9068f1f687d6715b0e7ad4dccbb10fae06` | 22797 | Session-key target | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PQSession7702Executor` | `0x2581F6c85d9064C65c8096bd15d28b802f98D8B7` | `0xf5e0600423513b4c74d095fe75edb0400a406b99354e976246e854114b2cf40a` | 22798 | EIP-7702 PQ session keys | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PQEntryPoint` | `0x4B9D98928a97716EF5b46920dB52E7522A06987E` | `0x581eadb99a0b005c9a36358740d786b7216527451b4f8c1abf148ebe3d0a61ff` | 22861 | ERC-4337-style entry point | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PQVerifyingPaymaster` | `0xaac42EaD742FdE2E10af367C94962B179209b52c` | `0x7b62f4184aca9ef2fe3ee01a3d76f6779edfd0a0b18f7e6994038225e7f48ffd` | 22862 | ERC-4337 PQ paymaster | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PQ4337Account` | `0xc015905794AAAb4f66616A1978B43Bb80cCB779F` | `0xc281cbc1ae6a0ed6814efae248ffc053a25e5f63ce1e05de7dd5b27d97530d6c` | 22863 | ERC-4337 PQ account | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `XBASE` | `0xf1cb759Fb645DE308488079792041EDa0c0AbaA8` | `0x4588f9ba7665eba1617a92ea1beeeb2542c59722f69a2707ff7fc72b2a4088cd` | 22869 | ERC-20 base | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `XQUOTE` | `0x5A0ac01113Bdf102728b0493Cd41d73112bd7793` | `0x5fbcb864443ab288d2e664fa444bdfc473c71cccb6e92010d854f0e3d5c7a64e` | 22870 | ERC-20 quote | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `SimpleCLOB` | `0x5E38ce48018B34533e82246155613CA7dBAa6C80` | `0xe083adf9ca691d0a323f0455d567e20d0669d092f0acee36de091e402b2da5e8` | 22871 | CLOB | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `PerpClearinghouse` | `0x2e0bc9483fc4c008ef36738a74E36f94553075b3` | `0x46d3dc169f3b2c577355a28aee65fdc9bc39725bbc907bf215553f9ce27031d5` | 22882 | Perp clearinghouse | [`contracts/wave08/Wave8.sol`](contracts/wave08/Wave8.sol) |
+| `Wave8HardhatBox (Hardhat deploy)` | `0xfb1C721b61F9e0e88CA2F3774273D3E5690af0a5` | `0xf18f6e3ba2133319df3b0a93d948ad464b3d775e9fd2798a9f1914ef88e70eb7` | 22926 | Hardhat workflow | [`contracts/wave08/hardhat/contracts/Wave8HardhatBox.sol`](contracts/wave08/hardhat/contracts/Wave8HardhatBox.sol) |
+
+## Wave 9: Liquid staking, CDP vault, prediction market, dual-scheme PQ recovery, ERC-7579
+
+Manifest: [`deployments/wave09.json`](deployments/wave09.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `LiquidStakingXDC` | `0xdCEfAE7a607B3364FaDD385ac81764D8cdb2A735` | `0x2a125a70cbeaf79c29219ea5feaea1a5a0f9e6bff7f3c270ee7d37b79f6acc68` | 23364 | Liquid staking (stXDC) | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `PUSDStablecoin` | `0xe941276D347610e3062782ccC5b41187Cf7C5E25` | `0x86318fcba64b8d45be5e738cac829c090723b128df3afef2165305aba7119636` | 23379 | CDP stablecoin | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `CDPVault` | `0x88e73912B22e1a70410cf38d77DDED65AA831Fbe` | `0x3afe907e5ee5e18edefd761344586b22fa4d079892ec14ffb7c01528080b8cc5` | 23380 | CDP vault + stability pool | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `MockPUSDC` | `0x84914b8A5f51C5DAf68E2Fa42bC6D35ee156430E` | `0x561ad83fac3b292349b92363fbc66f70b57fef8a884ae67ffa596c493d5ad78d` | 23396 | ERC-20 (prediction market collateral) | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `BinaryPredictionMarket` | `0x9155fB543Da2C3CE3CB6ED0a97d193C3668C1cD9` | `0x9d0eabb33ed2d4308671abb954552af1eb151dc009c2a45bcb6a61c2801a8040` | 23397 | Binary prediction market | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `Wave9TargetCounter_T4` | `0x2f205A0c2DdF5cC4362761B71A9330E667b76452` | `0xe2084358378b02ece9a38e230ba1f87705a9c817161b04336271e1a6feaf5da8` | 23414 | Recovery wallet target | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `DualPQRecoveryWallet` | `0xaB4b599200C258A10cbf683E199fed9c569b1C13` | `0xb3d94682d297cac055cc7cb80ac3a63b87f79473386f661307b4eeea3f900092` | 23415 | Dual-scheme PQ social recovery (0x0113 + 0x0115) | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `Wave9TargetCounter_T5` | `0x8ccc8aa449a532d5c2b74c0e017f58a29048acb9` | `0xdf6eb9385a484504331e5051444b1aeb5de5809ab730f6a4fba53993033a9d77` | 23485 | ERC-7579 target | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `PQMLDSAValidatorModule` | `0x2258d9a3123cb6e8196c9d9ae813d39cd1d0cbbf` | `0xeb2ac27c7d39bba00e03d016d829b881362b3f210692cfe62ad0689a86656ad8` | 23486 | ERC-7579 validator module | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `BatchExecutorModule` | `0x26a2186f59cee3d9374108fecdc2c18ffdb04faa` | `0x88525d9cf7492996b12d828ffae064db6de8ccd381105064e066c7890c6e4c20` | 23487 | ERC-7579 executor module | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+| `ERC7579Account` | `0x8c3bd77363c05a8260705d2f1a642b284f6c7821` | `0xa94b3861732f1822af6069fc787c24262f8f9db2cc12f977251e5cf13fc8c453` | 23488 | ERC-7579 modular account | [`contracts/wave09/Wave9.sol`](contracts/wave09/Wave9.sol) |
+
+## Wave 10: ENS .xdc registry, ERC-3643 RWA, StableSwap, gasless PQ DAO, ERC-2981 royalties, disperse
+
+Manifest: [`deployments/wave10.json`](deployments/wave10.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `XDCNameRegistry` | `0x635d36db3ee09ff58faf21be6195f57a76e21b9b` | `0xd12e0a09fef6493432138265811ca793ee98263a8548b64076d025d2e8a9d79b` | 23917 | ENS-style .xdc name registry | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `RWAIdentityRegistry` | `0xfa214472244041a168f3b2a94ba429959e71c0e3` | `0xad43824d4891b831d0f8b33e2f2ac3a1e5cca57e11e5fd69af7bec8d108586ad` | 23938 | ERC-3643 identity registry | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `ERC3643RWAToken` | `0x642fc194fde480d9b79c7a840d02c2487bf5aa15` | `0xe0e67494e5bc04eedde3cea6f05d1018cf39e481eb134db2f35ce078c20e2e94` | 23939 | ERC-3643 permissioned RWA token | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `StableTokenA_sUSDC` | `0x814ef91a1d9e5dc638aeba5ec9945d2523308a8f` | `0x3124bdec640081d3f40dc0f54e1cff47e71109669d7c2e0a6ad61e746a3e0f0a` | 23951 | Stable token | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `StableTokenB_sUSDT` | `0x020b29ad53eadf606f177aecd8f3321664ab44ff` | `0x147085101cdfd032e5cf8344a4490dfa45e007c0d9e9eca32f6d24ce8ba1bbee` | 23952 | Stable token | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `StableSwap2Pool` | `0x48537303eaef8559bfccc3d1e4700270e661c929` | `0x33b434ae82dd68e40dab22852648287d5113fedad49c39e975615e4f8e23f5cb` | 23953 | Curve-style StableSwap | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `PQTimelockTarget` | `0xcb09d33978fc947937dbec10d86625d1ee475d8e` | `0xce110b684748e9977ed84c928fd2a62e64bf502863f3e99ece0a315f0dc5bc29` | 23963 | DAO timelock target | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `PQRelayedGovernor` | `0x9de0bde189604f3f304bcbd96d0c2de1cb1a078b` | `0x227cf6e3d17af1ce4b3147d38b0f6b03fd8d821073daf9a33d07a7d145f3feca` | 23964 | Gasless ML-DSA-65 DAO governor | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `ERC2981RoyaltyNFT` | `0x9882eaafa98a7cbc22eba5d7ba445ae883779521` | `0x91e7b8abb1ee603418286d0f1997f216370e0f4f3d14dc89984edf91dafe650c` | 23980 | ERC-2981 royalty NFT | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `RoyaltyMarketplace` | `0xdcec3209f28bec83063b764a4ce09c019fd69c89` | `0x8381a23564de4eda76586bcf9475c9eaf140128ee93d09b66c33d145970a7042` | 23981 | Royalty marketplace | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+| `BatchDisperse` | `0xde08191777a79e0f15706190a2ab34e46ce5dd2d` | `0xc409dfebfe9781b3ff84aa6c90aca86235216ca03a1eebd2e449901ba9a9d3c1` | 23982 | Batch disperse | [`contracts/wave10/Wave10.sol`](contracts/wave10/Wave10.sol) |
+
+## Hegota EIP-7851 / EIP-8151 probe
+
+This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
+
+| Role | Address |
+| --- | --- |
+| FullERC20-A (XFA) token | `0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675` |
+| SimplePermit2 | `0x58d0abb718a1ca0238d9a5c0f3a85d4f7e2945f2` |
+| PQERC1271Account (EIP-7702 delegation target) | `0x7f82b03e9a851e59f4a1de2046485501f4f3d28b` |
+| DAppPermitConsumer | `0xaedf95de9d470e2adbd9cf68bad9ed66d97d268c` |
+| Probe EOA (delegated via EIP-7702) | `0x1a68f80be40bbd5ac68a5a0c4dca91f06024e362` |
+| Probe spender EOA | `0x0d581b608d9d75a2994036818a9c8209dca3190c` |
+| Probe recipient EOA | `0x93364d720116b3bb9528276143c9858e5590fede` |
+| Reference EIP-8141 PQ frame account | `0x1f662db9bf3aa5ce7a2f8164e228f1627eac358a` |
+| Reference EIP-7702 delegated EOA | `0xdae285582ee9408af12f597fc581eccc1f6ee268` |
+
+| Probe transaction | Tx hash |
+| --- | --- |
+| `REF_7702_TX` | `0xa7590422c0634337c4ffb38085436631f0f67c4b0d8334bd2e81284a8cad2c91` |
+| `REF_8141_TX` | `0xbdee622a1ac430501fbd5a8a62433e6d71d58f0277fbd29a753a882d5afac65f` |
+| `TX_B1_FUND_XDC` | `0x2ecd1ad582df4615cb0ca7f25788e573c5437fc6d316cdf6534786e0a1fa571b` |
+| `TX_B2_FUND_XFA` | `0x756cfa0a206bab433e62088be2712e3ae127e0c07e136cf24be0501b696283a3` |
+| `TX_B3_APPROVE` | `0xb8593d3e173d8805867cf5557da4d161092783bf7c21db71540d05989dd878f6` |
+| `TX_B4_7702` | `0xce5f8fab1cf264576d513d143f4637c2a68f671127a3ddfc526710ac2e5c6aa4` |
+| `TX_B5_CLASSICAL` | `0x1c0762fe32990d04257c0dde27bed0bdafff92004dde290b169343792eda4376` |
+| `TX_B6_PERMIT2` | `0x45b35ad459c17727ac910f9cb630748f131cb2967b7f8f65f65dd3de832728fd` |
+| `TX_C_ML_TAMPERED` | `0x645dd06492bd5bcf054f07673655c4e3db0d04b17f2d7407c29199612048de09` |
+| `TX_C_ML_VALID` | `0xcd11a62ee6aef0fe970a184a867e57322366a1e8371a99d81771b316147a2704` |
+| `TX_C_SLH_TAMPERED` | `0x18ad354bcec87f6d11db46a033cc2678d23a0761cc3f46b3eb0bb9eb725c2ff8` |
+| `TX_C_SLH_VALID` | `0x782856b7e9fb5e5d72327501c2bcf892b64cb43b2fd9d5f70ccb13e6f860a54d` |
+| `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
+| `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
+
+**Total contract addresses documented: 104** (plus the accounts referenced by the Hegota probe).

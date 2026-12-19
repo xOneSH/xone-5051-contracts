@@ -1,0 +1,35 @@
+{
+  "wave": "hegota-7851-8151",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "note": "Security probe reusing contracts deployed in Waves 2 and 3; no new contracts were deployed in this probe.",
+  "referencedContracts": {
+    "XFA": "0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675",
+    "PERMIT2": "0x58d0abb718a1ca0238d9a5c0f3a85d4f7e2945f2",
+    "PQ1271": "0x7f82b03e9a851e59f4a1de2046485501f4f3d28b",
+    "DAPP": "0xaedf95de9d470e2adbd9cf68bad9ed66d97d268c",
+    "ALICE": "0x1a68f80be40bbd5ac68a5a0c4dca91f06024e362",
+    "SPENDER": "0x0d581b608d9d75a2994036818a9c8209dca3190c",
+    "RECIPIENT": "0x93364d720116b3bb9528276143c9858e5590fede",
+    "REF_PQ_FRAME_ACCT": "0x1f662db9bf3aa5ce7a2f8164e228f1627eac358a",
+    "REF_DELEGATED_EOA": "0xdae285582ee9408af12f597fc581eccc1f6ee268"
+  },
+  "referencedTransactions": {
+    "REF_7702_TX": "0xa7590422c0634337c4ffb38085436631f0f67c4b0d8334bd2e81284a8cad2c91",
+    "REF_8141_TX": "0xbdee622a1ac430501fbd5a8a62433e6d71d58f0277fbd29a753a882d5afac65f",
+    "TX_B1_FUND_XDC": "0x2ecd1ad582df4615cb0ca7f25788e573c5437fc6d316cdf6534786e0a1fa571b",
+    "TX_B2_FUND_XFA": "0x756cfa0a206bab433e62088be2712e3ae127e0c07e136cf24be0501b696283a3",
+    "TX_B3_APPROVE": "0xb8593d3e173d8805867cf5557da4d161092783bf7c21db71540d05989dd878f6",
+    "TX_B4_7702": "0xce5f8fab1cf264576d513d143f4637c2a68f671127a3ddfc526710ac2e5c6aa4",
+    "TX_B5_CLASSICAL": "0x1c0762fe32990d04257c0dde27bed0bdafff92004dde290b169343792eda4376",
+    "TX_B6_PERMIT2": "0x45b35ad459c17727ac910f9cb630748f131cb2967b7f8f65f65dd3de832728fd",
+    "TX_C_ML_TAMPERED": "0x645dd06492bd5bcf054f07673655c4e3db0d04b17f2d7407c29199612048de09",
+    "TX_C_ML_VALID": "0xcd11a62ee6aef0fe970a184a867e57322366a1e8371a99d81771b316147a2704",
+    "TX_C_SLH_TAMPERED": "0x18ad354bcec87f6d11db46a033cc2678d23a0761cc3f46b3eb0bb9eb725c2ff8",
+    "TX_C_SLH_VALID": "0x782856b7e9fb5e5d72327501c2bcf892b64cb43b2fd9d5f70ccb13e6f860a54d",
+    "TRANSFER_TOPIC": "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+    "PERMIT_TOPIC": "0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa"
+  }
+}

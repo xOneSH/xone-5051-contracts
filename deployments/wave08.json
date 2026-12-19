@@ -1,0 +1,892 @@
+{
+  "wave": "wave08",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "deployments": [
+    {
+      "name": "BridgeSourceToken",
+      "address": "0x0F91418e97AD07F5dCd3cd1352d479b79C0CC7fD",
+      "deployTx": "0xbb3eaff72f4c9c8d71465dc1666c2a192b8ecbdbe4d9ea11460656b608455a64",
+      "block": 22783,
+      "runtimeBytes": 1747,
+      "gasUsed": 3480155,
+      "estimateGas": 3323885,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "WrappedBridgeToken",
+      "address": "0x84a4255AF6Af1DAC5EB54b26C37978680E5D1638",
+      "deployTx": "0x12a04e9dd6c96887d3875f25976fe8960cda4825d633609dd4b7be75fbe83d61",
+      "block": 22785,
+      "runtimeBytes": 1522,
+      "gasUsed": 2671655,
+      "estimateGas": 2508969,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PQGuardianBridge",
+      "address": "0xA40Ba231E5F5B4685944126875682C7C30036546",
+      "deployTx": "0x11d0bd3dca1780790a3a3713360327f9d972bf1ff99937645b09e87001f172ad",
+      "block": 22786,
+      "runtimeBytes": 2828,
+      "gasUsed": 25182567,
+      "estimateGas": 25198539,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "SessionTargetVault",
+      "address": "0x8930f9603c23b3aedaE9AC081aAD037F6A7B8320",
+      "deployTx": "0x2fe64e48accdc79f6fe3cd1666705f9068f1f687d6715b0e7ad4dccbb10fae06",
+      "block": 22797,
+      "runtimeBytes": 1343,
+      "gasUsed": 2284609,
+      "estimateGas": 2118851,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PQSession7702Executor",
+      "address": "0x2581F6c85d9064C65c8096bd15d28b802f98D8B7",
+      "deployTx": "0xf5e0600423513b4c74d095fe75edb0400a406b99354e976246e854114b2cf40a",
+      "block": 22798,
+      "runtimeBytes": 3090,
+      "gasUsed": 4985884,
+      "estimateGas": 4841565,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PQEntryPoint",
+      "address": "0x4B9D98928a97716EF5b46920dB52E7522A06987E",
+      "deployTx": "0x581eadb99a0b005c9a36358740d786b7216527451b4f8c1abf148ebe3d0a61ff",
+      "block": 22861,
+      "runtimeBytes": 2129,
+      "gasUsed": 3499928,
+      "estimateGas": 3343815,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PQVerifyingPaymaster",
+      "address": "0xaac42EaD742FdE2E10af367C94962B179209b52c",
+      "deployTx": "0x7b62f4184aca9ef2fe3ee01a3d76f6779edfd0a0b18f7e6994038225e7f48ffd",
+      "block": 22862,
+      "runtimeBytes": 1022,
+      "gasUsed": 8657150,
+      "estimateGas": 8541968,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PQ4337Account",
+      "address": "0xc015905794AAAb4f66616A1978B43Bb80cCB779F",
+      "deployTx": "0xc281cbc1ae6a0ed6814efae248ffc053a25e5f63ce1e05de7dd5b27d97530d6c",
+      "block": 22863,
+      "runtimeBytes": 1236,
+      "gasUsed": 8987739,
+      "estimateGas": 8875180,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "XBASE",
+      "address": "0xf1cb759Fb645DE308488079792041EDa0c0AbaA8",
+      "deployTx": "0x4588f9ba7665eba1617a92ea1beeeb2542c59722f69a2707ff7fc72b2a4088cd",
+      "block": 22869,
+      "runtimeBytes": 1747,
+      "gasUsed": 3480071,
+      "estimateGas": 3323801,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "XQUOTE",
+      "address": "0x5A0ac01113Bdf102728b0493Cd41d73112bd7793",
+      "deployTx": "0x5fbcb864443ab288d2e664fa444bdfc473c71cccb6e92010d854f0e3d5c7a64e",
+      "block": 22870,
+      "runtimeBytes": 1747,
+      "gasUsed": 3480095,
+      "estimateGas": 3323825,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "SimpleCLOB",
+      "address": "0x5E38ce48018B34533e82246155613CA7dBAa6C80",
+      "deployTx": "0xe083adf9ca691d0a323f0455d567e20d0669d092f0acee36de091e402b2da5e8",
+      "block": 22871,
+      "runtimeBytes": 4078,
+      "gasUsed": 6625222,
+      "estimateGas": 6493913,
+      "source": "contracts/wave08/Wave8.sol"
+    },
+    {
+      "name": "PerpClearinghouse",
+      "address": "0x2e0bc9483fc4c008ef36738a74E36f94553075b3",
+      "deployTx": "0x46d3dc169f3b2c577355a28aee65fdc9bc39725bbc907bf215553f9ce27031d5",
+      "block": 22882,
+      "runtimeBytes": 2679,
+      "gasUsed": 4792890,
+      "estimateGas": 4647039,
+      "source": "contracts/wave08/Wave8.sol"
+    }
+  ],
+  "runRecord": {
+    "date": "2026-12-19",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+    "startBlock": 22783,
+    "deployments": {
+      "BridgeSourceToken": {
+        "label": "deploy:Wave8ERC20:BridgeSourceToken",
+        "tx": "0xbb3eaff72f4c9c8d71465dc1666c2a192b8ecbdbe4d9ea11460656b608455a64",
+        "type": "0x2",
+        "block": 22783,
+        "status": 1,
+        "estGas": 3323885,
+        "gasUsed": 3480155,
+        "delta": -156270,
+        "contractAddress": "0x0F91418e97AD07F5dCd3cd1352d479b79C0CC7fD",
+        "logs": 1,
+        "runtimeBytes": 1747
+      },
+      "WrappedBridgeToken": {
+        "label": "deploy:WrappedBridgeToken",
+        "tx": "0x12a04e9dd6c96887d3875f25976fe8960cda4825d633609dd4b7be75fbe83d61",
+        "type": "0x2",
+        "block": 22785,
+        "status": 1,
+        "estGas": 2508969,
+        "gasUsed": 2671655,
+        "delta": -162686,
+        "contractAddress": "0x84a4255AF6Af1DAC5EB54b26C37978680E5D1638",
+        "logs": 0,
+        "runtimeBytes": 1522
+      },
+      "PQGuardianBridge": {
+        "label": "deploy:PQGuardianBridge",
+        "tx": "0x11d0bd3dca1780790a3a3713360327f9d972bf1ff99937645b09e87001f172ad",
+        "type": "0x2",
+        "block": 22786,
+        "status": 1,
+        "estGas": 25198539,
+        "gasUsed": 25182567,
+        "delta": 15972,
+        "contractAddress": "0xA40Ba231E5F5B4685944126875682C7C30036546",
+        "logs": 0,
+        "runtimeBytes": 2828
+      },
+      "SessionTargetVault": {
+        "label": "deploy:SessionTargetVault",
+        "tx": "0x2fe64e48accdc79f6fe3cd1666705f9068f1f687d6715b0e7ad4dccbb10fae06",
+        "type": "0x2",
+        "block": 22797,
+        "status": 1,
+        "estGas": 2118851,
+        "gasUsed": 2284609,
+        "delta": -165758,
+        "contractAddress": "0x8930f9603c23b3aedaE9AC081aAD037F6A7B8320",
+        "logs": 0,
+        "runtimeBytes": 1343
+      },
+      "PQSession7702Executor": {
+        "label": "deploy:PQSession7702Executor",
+        "tx": "0xf5e0600423513b4c74d095fe75edb0400a406b99354e976246e854114b2cf40a",
+        "type": "0x2",
+        "block": 22798,
+        "status": 1,
+        "estGas": 4841565,
+        "gasUsed": 4985884,
+        "delta": -144319,
+        "contractAddress": "0x2581F6c85d9064C65c8096bd15d28b802f98D8B7",
+        "logs": 0,
+        "runtimeBytes": 3090
+      },
+      "PQEntryPoint": {
+        "label": "deploy:PQEntryPoint",
+        "tx": "0x581eadb99a0b005c9a36358740d786b7216527451b4f8c1abf148ebe3d0a61ff",
+        "type": "0x2",
+        "block": 22861,
+        "status": 1,
+        "estGas": 3343815,
+        "estError": null,
+        "gasLimit": 3593815,
+        "gasUsed": 3499928,
+        "delta": -156113,
+        "contractAddress": "0x4B9D98928a97716EF5b46920dB52E7522A06987E",
+        "logs": 0,
+        "runtimeBytes": 2129
+      },
+      "PQVerifyingPaymaster": {
+        "label": "deploy:PQVerifyingPaymaster",
+        "tx": "0x7b62f4184aca9ef2fe3ee01a3d76f6779edfd0a0b18f7e6994038225e7f48ffd",
+        "type": "0x2",
+        "block": 22862,
+        "status": 1,
+        "estGas": 8541968,
+        "estError": null,
+        "gasLimit": 8791968,
+        "gasUsed": 8657150,
+        "delta": -115182,
+        "contractAddress": "0xaac42EaD742FdE2E10af367C94962B179209b52c",
+        "logs": 0,
+        "runtimeBytes": 1022
+      },
+      "PQ4337Account": {
+        "label": "deploy:PQ4337Account",
+        "tx": "0xc281cbc1ae6a0ed6814efae248ffc053a25e5f63ce1e05de7dd5b27d97530d6c",
+        "type": "0x2",
+        "block": 22863,
+        "status": 1,
+        "estGas": 8875180,
+        "estError": null,
+        "gasLimit": 9125180,
+        "gasUsed": 8987739,
+        "delta": -112559,
+        "contractAddress": "0xc015905794AAAb4f66616A1978B43Bb80cCB779F",
+        "logs": 0,
+        "runtimeBytes": 1236
+      },
+      "XBASE": {
+        "label": "deploy:Wave8ERC20:XBASE",
+        "tx": "0x4588f9ba7665eba1617a92ea1beeeb2542c59722f69a2707ff7fc72b2a4088cd",
+        "type": "0x2",
+        "block": 22869,
+        "status": 1,
+        "estGas": 3323801,
+        "estError": null,
+        "gasLimit": 3573801,
+        "gasUsed": 3480071,
+        "delta": -156270,
+        "contractAddress": "0xf1cb759Fb645DE308488079792041EDa0c0AbaA8",
+        "logs": 1,
+        "runtimeBytes": 1747
+      },
+      "XQUOTE": {
+        "label": "deploy:Wave8ERC20:XQUOTE",
+        "tx": "0x5fbcb864443ab288d2e664fa444bdfc473c71cccb6e92010d854f0e3d5c7a64e",
+        "type": "0x2",
+        "block": 22870,
+        "status": 1,
+        "estGas": 3323825,
+        "estError": null,
+        "gasLimit": 3573825,
+        "gasUsed": 3480095,
+        "delta": -156270,
+        "contractAddress": "0x5A0ac01113Bdf102728b0493Cd41d73112bd7793",
+        "logs": 1,
+        "runtimeBytes": 1747
+      },
+      "SimpleCLOB": {
+        "label": "deploy:SimpleCLOB",
+        "tx": "0xe083adf9ca691d0a323f0455d567e20d0669d092f0acee36de091e402b2da5e8",
+        "type": "0x2",
+        "block": 22871,
+        "status": 1,
+        "estGas": 6493913,
+        "estError": null,
+        "gasLimit": 6743913,
+        "gasUsed": 6625222,
+        "delta": -131309,
+        "contractAddress": "0x5E38ce48018B34533e82246155613CA7dBAa6C80",
+        "logs": 0,
+        "runtimeBytes": 4078
+      },
+      "PerpClearinghouse": {
+        "label": "deploy:PerpClearinghouse",
+        "tx": "0x46d3dc169f3b2c577355a28aee65fdc9bc39725bbc907bf215553f9ce27031d5",
+        "type": "0x2",
+        "block": 22882,
+        "status": 1,
+        "estGas": 4647039,
+        "estError": null,
+        "gasLimit": 4897039,
+        "gasUsed": 4792890,
+        "delta": -145851,
+        "contractAddress": "0x2e0bc9483fc4c008ef36738a74E36f94553075b3",
+        "logs": 0,
+        "runtimeBytes": 2679
+      }
+    },
+    "tracks": {
+      "track1_bridge": {
+        "sourceToken": "0x0F91418e97AD07F5dCd3cd1352d479b79C0CC7fD",
+        "wrappedToken": "0x84a4255AF6Af1DAC5EB54b26C37978680E5D1638",
+        "bridge": "0xA40Ba231E5F5B4685944126875682C7C30036546",
+        "guardianPubkeyHashes": [
+          "0xb25853740dcf82ef6413ebcf4b0af4aac6bb932d0fa81e41fc2668b51afb7cf7",
+          "0xb780a71194b86b002cbe8805249db64144273d533a0463bde2f432818d9c5251",
+          "0x201a74c664a31bfdf0c9aa9d921c9d7fe11f53a285034759885f868819d5769f"
+        ],
+        "txs": {
+          "setBridge": {
+            "label": "bridge:setBridge",
+            "tx": "0x4f7150b1d73bd63e2ad7bc6f89790fc91f6f4072fab0cda5e3f0bbcbae383d7c",
+            "type": "0x2",
+            "block": 22787,
+            "status": 1,
+            "estGas": 130335,
+            "gasUsed": 129239,
+            "delta": 1096,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "approveSource": {
+            "label": "bridge:approveSource",
+            "tx": "0x0ca68bb7a162a10f7ecbdf2ee67d19784c2a42d86458b221b9f73934a0ebf617",
+            "type": "0x2",
+            "block": 22788,
+            "status": 1,
+            "estGas": 128959,
+            "gasUsed": 127869,
+            "delta": 1090,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "lock": {
+            "label": "bridge:lock500",
+            "tx": "0x60d765b7030ae48b6e88b233bc6ce9c1746b66a7a28f83819b1912272dcad719",
+            "type": "0x2",
+            "block": 22789,
+            "status": 1,
+            "estGas": 271721,
+            "gasUsed": 258048,
+            "delta": 13673,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "revertDuplicateGuardian": {
+            "label": "bridge:revertDuplicateGuardian",
+            "tx": "0xc6731b1c6553549f5863189402276e90a743af00e22fee409d4ce5884773a38f",
+            "type": "0x2",
+            "block": 22790,
+            "status": 0,
+            "estGas": null,
+            "gasUsed": 469912,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "revertTamperedSig": {
+            "label": "bridge:revertTamperedSig",
+            "tx": "0x4394b4d6c5cbfa1c549ca9d253672191195366277a4920bbeeb4642c42682ad5",
+            "type": "0x2",
+            "block": 22791,
+            "status": 0,
+            "estGas": null,
+            "gasUsed": 469912,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "mintWithQuorum": {
+            "label": "bridge:mintWithQuorum2of3",
+            "tx": "0x755a9af9eff2ec4a4bf277861479a153eb9355682b084caec786ea85b3ed640c",
+            "type": "0x2",
+            "block": 22792,
+            "status": 1,
+            "estGas": 782284,
+            "gasUsed": 774966,
+            "delta": 7318,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "revertReplay": {
+            "label": "bridge:revertReplay",
+            "tx": "0x288f38a0d1a69f490f91d3f064e2724ea9c3e8cf68dfcafcb7c4f62e762880fb",
+            "type": "0x2",
+            "block": 22794,
+            "status": 0,
+            "estGas": null,
+            "gasUsed": 469912,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "burn": {
+            "label": "bridge:burn200",
+            "tx": "0x65775337760969155515516ac842a6db6757f51e9d22d9aeaf863301dc2b6b33",
+            "type": "0x2",
+            "block": 22795,
+            "status": 1,
+            "estGas": 163686,
+            "gasUsed": 161239,
+            "delta": 2447,
+            "contractAddress": null,
+            "logs": 2
+          }
+        },
+        "finalState": {
+          "bridgeLockedXBS": "500000000000000000000",
+          "bobWrappedWXBS": "300000000000000000000",
+          "lockNonce": 1,
+          "burnNonce": 1
+        }
+      },
+      "track2_eip7702": {
+        "executorImpl": "0x2581F6c85d9064C65c8096bd15d28b802f98D8B7",
+        "targetVault": "0x8930f9603c23b3aedaE9AC081aAD037F6A7B8320",
+        "delegatedEOA": "0xEDaA7256d061b461dF2952836919fC7C805310aD",
+        "delegatedEOACode": "0xef01002581f6c85d9064c65c8096bd15d28b802f98d8b7",
+        "sessionId": "0x2dbaf577583747ec8bf8c4a15f67884a6c628e04ee8567a75dda3b655881a7aa",
+        "txs": {
+          "fundEOA": {
+            "label": "7702:fundFreshEOA",
+            "tx": "0x7396b7c003abf26f721f2e3e097214423d12d68b835907b200061884295d78c3",
+            "type": "0x2",
+            "block": 22854,
+            "status": 1,
+            "estGas": 207391,
+            "estError": null,
+            "gasLimit": 299238,
+            "gasUsed": 204600,
+            "delta": 2791,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "type04DelegateAndRegister": {
+            "label": "7702:type04DelegateAndRegisterSession",
+            "tx": "0x981fa8c65d7294a53ef2e14bca66e02a3105ab22e531152b507d30ca85690f6c",
+            "type": "0x4",
+            "block": 22855,
+            "status": 1,
+            "gasUsed": 7259733,
+            "logs": 1
+          },
+          "executeBatchWithSession": {
+            "label": "7702:executeBatchWithSession",
+            "tx": "0x49d70c607f937ba9bbf7379650a4abb72e9db4697dbc1b563ab94abbe1aa1c9e",
+            "type": "0x2",
+            "block": 22856,
+            "status": 1,
+            "estGas": 921661,
+            "estError": null,
+            "gasLimit": 1192076,
+            "gasUsed": 913246,
+            "delta": 8415,
+            "contractAddress": null,
+            "logs": 3
+          },
+          "revertReplay": {
+            "label": "7702:revertReplay",
+            "tx": "0xb8857d43fc3ec695b4bc81af798ad75917154b47df5f85ed5699549ed9d49a47",
+            "type": "0x2",
+            "block": 22857,
+            "status": 0,
+            "estGas": null,
+            "estError": {
+              "code": 3,
+              "data": "0x9bd0c545",
+              "message": "execution reverted"
+            },
+            "gasLimit": 650000,
+            "gasUsed": 277400,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "revertExceedSpendLimit": {
+            "label": "7702:revertExceedSpendLimit",
+            "tx": "0xf80161be0ab037bea0b71f9bec38a12e42e6999f30f2d87c2fb8c69d679267c9",
+            "type": "0x2",
+            "block": 22858,
+            "status": 0,
+            "estGas": null,
+            "estError": {
+              "code": 3,
+              "data": "0x9bd0c545",
+              "message": "execution reverted"
+            },
+            "gasLimit": 650000,
+            "gasUsed": 258968,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "revertDisallowedTarget": {
+            "label": "7702:revertDisallowedTarget",
+            "tx": "0x0e6a413a230773b9b5e9ea33023374ca876598b181c390aefa7a18948262b67e",
+            "type": "0x2",
+            "block": 22859,
+            "status": 0,
+            "estGas": null,
+            "estError": {
+              "code": 3,
+              "data": "0x48cbf26d",
+              "message": "execution reverted"
+            },
+            "gasLimit": 650000,
+            "gasUsed": 256920,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          }
+        },
+        "finalState": {
+          "pqNonce": 1,
+          "spent": "60000000000000000000",
+          "spendLimit": "100000000000000000000",
+          "recipientCredits": "60000000000000000000",
+          "vaultCallCountFromEOA": 2
+        }
+      },
+      "track3_erc4337": {
+        "entryPoint": "0x4B9D98928a97716EF5b46920dB52E7522A06987E",
+        "paymaster": "0xaac42EaD742FdE2E10af367C94962B179209b52c",
+        "account": "0xc015905794AAAb4f66616A1978B43Bb80cCB779F",
+        "beneficiary": "0x93364D720116B3bb9528276143C9858E5590fede",
+        "txs": {
+          "depositPaymaster": {
+            "label": "4337:depositPaymaster2XDC",
+            "tx": "0x5fe47d514fede936718479609a9e62b6ed6895f9af2564fd0de3bff21b49915e",
+            "type": "0x2",
+            "block": 22864,
+            "status": 1,
+            "estGas": 134895,
+            "estError": null,
+            "gasLimit": 208618,
+            "gasUsed": 133781,
+            "delta": 1114,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "revertInvalidPaymasterSig": {
+            "label": "4337:revertInvalidPaymasterSig",
+            "tx": "0xf8ab5224e26ecf6b81b453ebb3fc34903c4c3ff29c2c1f9338c92f256e3ba994",
+            "type": "0x2",
+            "block": 22866,
+            "status": 0,
+            "estGas": null,
+            "estError": {
+              "code": 3,
+              "data": "0x66582456",
+              "message": "execution reverted"
+            },
+            "gasLimit": 950000,
+            "gasUsed": 492440,
+            "delta": null,
+            "contractAddress": null,
+            "logs": 0
+          },
+          "handleOpsSponsored": {
+            "label": "4337:handleOpsSponsored",
+            "tx": "0x22eecc8df16683b65b8bbfb9ee0c5334886de434e45bf5abe87eaba6bc5adfda",
+            "type": "0x2",
+            "block": 22867,
+            "status": 1,
+            "estGas": 715174,
+            "estError": null,
+            "gasLimit": 933967,
+            "gasUsed": 727385,
+            "delta": -12211,
+            "contractAddress": null,
+            "logs": 4
+          }
+        },
+        "finalState": {
+          "accountXDCBefore": "0",
+          "accountXDCAfter": "0",
+          "paymasterDepositBefore": "2000000000000000000",
+          "paymasterDepositAfter": "1618124396000000000",
+          "sponsorDeducted": "381875604000000000",
+          "beneficiaryCredited": "381875604000000000",
+          "accountNonce": 1,
+          "vaultCallCountFrom4337": 1
+        }
+      },
+      "track4a_clob": {
+        "xbase": "0xf1cb759Fb645DE308488079792041EDa0c0AbaA8",
+        "xquote": "0x5A0ac01113Bdf102728b0493Cd41d73112bd7793",
+        "clob": "0x5E38ce48018B34533e82246155613CA7dBAa6C80",
+        "txs": {
+          "fundOwner2XBASE": {
+            "label": "clob:fundOwner2XBASE",
+            "tx": "0xae7cb77b16a4f0678abb32cba435cdcaed4eed2bb3ab10986469dfbb250d8db1",
+            "type": "0x2",
+            "block": 22872,
+            "status": 1,
+            "estGas": 141667,
+            "estError": null,
+            "gasLimit": 217083,
+            "gasUsed": 140526,
+            "delta": 1141,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "fundBobXQUOTE": {
+            "label": "clob:fundBobXQUOTE",
+            "tx": "0xca0541a2f5d2c5b49866ecc6c943481b33d43c3d999220637f1e8400a1edd22a",
+            "type": "0x2",
+            "block": 22873,
+            "status": 1,
+            "estGas": 141667,
+            "estError": null,
+            "gasLimit": 217083,
+            "gasUsed": 140526,
+            "delta": 1141,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "approveDeployer": {
+            "label": "clob:approveDeployer",
+            "tx": "0xe51d7a33be589e1c28d5a494be68b845f8346220910d8a2d77ef33a5c9492ec9",
+            "type": "0x2",
+            "block": 22874,
+            "status": 1,
+            "estGas": 128959,
+            "estError": null,
+            "gasLimit": 201198,
+            "gasUsed": 127869,
+            "delta": 1090,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "approveOwner2": {
+            "label": "clob:approveOwner2",
+            "tx": "0x5d911f1f7b04bd32ac22ca4fef17bd04a96cd59eab465af1a3808d9cc41dc46c",
+            "type": "0x2",
+            "block": 22875,
+            "status": 1,
+            "estGas": 128959,
+            "estError": null,
+            "gasLimit": 201198,
+            "gasUsed": 127869,
+            "delta": 1090,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "approveBob": {
+            "label": "clob:approveBob",
+            "tx": "0x6e5c18626d59b2faa8f4d603418fe53e871051a36b5feaeba0758bfec0832402",
+            "type": "0x2",
+            "block": 22876,
+            "status": 1,
+            "estGas": 128959,
+            "estError": null,
+            "gasLimit": 201198,
+            "gasUsed": 127869,
+            "delta": 1090,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "placeAsk1": {
+            "label": "clob:placeAsk1",
+            "tx": "0xe713fcf7d01f14fa5f505448b7a47a2918c076f5ad405920f80f15fb66a0f1c7",
+            "type": "0x2",
+            "block": 22877,
+            "status": 1,
+            "estGas": 1058756,
+            "estError": null,
+            "gasLimit": 1363445,
+            "gasUsed": 1043408,
+            "delta": 15348,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "placeAsk2": {
+            "label": "clob:placeAsk2",
+            "tx": "0xa07e1dbb0b5b55a12e777d58849c933a3cc72e0ff12ab7d336365f3e2f57c9ed",
+            "type": "0x2",
+            "block": 22878,
+            "status": 1,
+            "estGas": 865356,
+            "estError": null,
+            "gasLimit": 1121695,
+            "gasUsed": 835952,
+            "delta": 29404,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "matchBid3": {
+            "label": "clob:matchBid3",
+            "tx": "0x688863814847b07082ccd7e3bf26bc56e293c8fcbce67b564c330b4f592ce4a3",
+            "type": "0x2",
+            "block": 22879,
+            "status": 1,
+            "estGas": 856266,
+            "estError": null,
+            "gasLimit": 1110332,
+            "gasUsed": 819440,
+            "delta": 36826,
+            "contractAddress": null,
+            "logs": 9
+          },
+          "cancelAsk2": {
+            "label": "clob:cancelAsk2",
+            "tx": "0xcba196d22974a2121144f5e10c2001c09baf611a4533c1c2bdf7d5c9fee7c110",
+            "type": "0x2",
+            "block": 22880,
+            "status": 1,
+            "estGas": 172477,
+            "estError": null,
+            "gasLimit": 255596,
+            "gasUsed": 137879,
+            "delta": 34598,
+            "contractAddress": null,
+            "logs": 2
+          }
+        },
+        "finalState": {
+          "bobXBASE": "150000000000000000000",
+          "bobXQUOTEAfterCLOB": "690000000000000000000",
+          "owner2XBASE": "50000000000000000000",
+          "owner2XQUOTEAfterCLOB": "110000000000000000000",
+          "clobResidualXBASE": "0",
+          "clobResidualXQUOTE": "0"
+        }
+      },
+      "track4b_perp": {
+        "perp": "0x2e0bc9483fc4c008ef36738a74E36f94553075b3",
+        "txs": {
+          "approveBob": {
+            "label": "perp:approveBob",
+            "tx": "0x7342217ee40afc3be207ae20a10773c28a283c03510b01fb5152ce4176822547",
+            "type": "0x2",
+            "block": 22883,
+            "status": 1,
+            "estGas": 128959,
+            "estError": null,
+            "gasLimit": 201198,
+            "gasUsed": 127869,
+            "delta": 1090,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "depositCollateral": {
+            "label": "perp:deposit100",
+            "tx": "0x2d13a1e6acebdc5893cbb8e958ad375a2e9950d939c8cfd3842b7e9575cf1f69",
+            "type": "0x2",
+            "block": 22884,
+            "status": 1,
+            "estGas": 270671,
+            "estError": null,
+            "gasLimit": 378338,
+            "gasUsed": 257010,
+            "delta": 13661,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "openPosition": {
+            "label": "perp:open5xLong",
+            "tx": "0x8b7d26ffe423b783b0475869ccefe3b88112c5492636fcc4b532ba20009ece53",
+            "type": "0x2",
+            "block": 22885,
+            "status": 1,
+            "estGas": 483693,
+            "estError": null,
+            "gasLimit": 644616,
+            "gasUsed": 478726,
+            "delta": 4967,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "accrueFunding": {
+            "label": "perp:accrueFunding",
+            "tx": "0xcf23d9e6d5d3f597ebf80f63394b8e7edd2ebf5e5788ec70ae82aed74bcb2ebf",
+            "type": "0x2",
+            "block": 22889,
+            "status": 1,
+            "estGas": 44239,
+            "estError": null,
+            "gasLimit": 95298,
+            "gasUsed": 43861,
+            "delta": 378,
+            "contractAddress": null,
+            "logs": 1
+          },
+          "setMarkPrice82": {
+            "label": "perp:setMarkPrice82",
+            "tx": "0xb5eb9773cf0e11133839402ffbfa330e6cf11ced26dd1358237a7357501be2da",
+            "type": "0x2",
+            "block": 22890,
+            "status": 1,
+            "estGas": 33788,
+            "estError": null,
+            "gasLimit": 82235,
+            "gasUsed": 59643,
+            "delta": -25855,
+            "contractAddress": null,
+            "logs": 2
+          },
+          "liquidateBob": {
+            "label": "perp:liquidateBob",
+            "tx": "0x0f0be6d5948c0b4a7613e7c1a1ce6e8fb6d920005f5868ca5448fb0c809e0407",
+            "type": "0x2",
+            "block": 22891,
+            "status": 1,
+            "estGas": 111191,
+            "estError": null,
+            "gasLimit": 178988,
+            "gasUsed": 106067,
+            "delta": 5124,
+            "contractAddress": null,
+            "logs": 3
+          }
+        },
+        "finalState": {
+          "cumulativeFundingPerUnit": "140000000000000000",
+          "equityBeforeLiquidation": "9500000000000000000",
+          "liquidatorRewardXQUOTE": "9400000000000000000",
+          "bobPositionSizeAfter": "0",
+          "bobRemainingCollateral": "0"
+        }
+      }
+    },
+    "endBlock": 22891
+  },
+  "hardhatDeployments": [
+    {
+      "name": "Wave8HardhatBox (Hardhat deploy)",
+      "address": "0xfb1C721b61F9e0e88CA2F3774273D3E5690af0a5",
+      "deployTx": "0xf18f6e3ba2133319df3b0a93d948ad464b3d775e9fd2798a9f1914ef88e70eb7",
+      "block": 22926,
+      "runtimeBytes": 1117,
+      "source": "contracts/wave08/hardhat/contracts/Wave8HardhatBox.sol"
+    }
+  ],
+  "hardhatRunRecord": {
+    "deploy": {
+      "address": "0xfb1C721b61F9e0e88CA2F3774273D3E5690af0a5",
+      "deployTx": "0xf18f6e3ba2133319df3b0a93d948ad464b3d775e9fd2798a9f1914ef88e70eb7",
+      "deployBlock": 22926,
+      "estGas": 2115117,
+      "gasLimit": 2415117,
+      "gasUsed": 2280916,
+      "delta": -165799,
+      "runtimeBytes": 1117,
+      "defaultDeployAttempt": {
+        "tx": "0xb6149cc38e2120ce558c28cb5d6665c68a29a044959bbcb139287f6cb3376815",
+        "gasUsed": 2115250,
+        "error": "transaction execution reverted"
+      }
+    },
+    "mochaTestTx": {
+      "tx": "0x0f9c3c7e66672f503e753647b6c6702ace8285433fffb2dbeea22539f068e0ed",
+      "block": 22928,
+      "gasUsed": 156173,
+      "status": 1,
+      "eventSeq": 1,
+      "eventNewValue": 1337,
+      "eventTag": "mocha-chai-live"
+    },
+    "ethersV6": {
+      "tx": "0x49f48707c2c1bf67189698c330127eec78c86b2c96050b7bf667b4d7aa1c0e0a",
+      "block": 22929,
+      "gasUsed": 68241,
+      "status": 1,
+      "writer": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "seq": 2,
+      "newValue": 2026,
+      "tag": "ethers-v6-live"
+    },
+    "viemV2": {
+      "tx": "0x7acff07cafff7674c76ac1d3414aeb0d30878543cf3028e3459a7b8b655a381d",
+      "block": 22930,
+      "gasUsed": 68217,
+      "status": "success",
+      "totalDecodedLogsFromDeploy": 4,
+      "lastLog": {
+        "writer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+        "seq": 3,
+        "newValue": 5051,
+        "tag": "viem-v2-live"
+      }
+    }
+  }
+}

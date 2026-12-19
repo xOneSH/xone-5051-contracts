@@ -308,6 +308,21 @@ Manifest: [`deployments/wave17.json`](deployments/wave17.json)
 
 `QALP` and `HSBT` were created by `PQTokenLaunchpad` through internal `CREATE`; their deploy tx is the launch transaction sent to the launchpad.
 
+
+## Wave 18: top x402 HTTP 402 payment use cases
+
+Manifest: [`deployments/wave18.json`](deployments/wave18.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | ---: | --- | --- |
+| `X402USD` | `0xc762d36521966296fcdf3091c546c433db9b71cb` | `0x2f36896e49016ba757a066e4373e689cd3d6bb08566c9fe34fd29a0cfc0b4051` | 34142 | Settlement asset: ERC-20 with EIP-712 and EIP-3009 transferWithAuthorization | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402Facilitator` | `0xd3975ae27b24ef494f78228cedeeef649b8c5582` | `0xe4ed8071f3b252a7212fa86298f1bcd7e74642a0543d620579dcc422ea8542b4` | 34143 | Pattern 1: pay-per-request API settlement | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402PQFacilitator` | `0x9a9a955d5edc7a32085b05a260a8348b43618da1` | `0xdd10043aa4b7d7a3fecbc3da6e5540887da475e81e75adb88a496220762d6b63` | 34144 | Pattern 2: post-quantum x402 authorization (0x0113 ML-DSA-65, 0x0115 SLH-DSA-SHA2-128s) | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402MeteredTab` | `0x2e28b1af915e2230158610848fd09e300be1a312` | `0x7ee380000ee3625909cbaf53f14525eb998ffe648d344c88e7b9f47ab4975d04` | 34145 | Pattern 3: prepaid metered credit tab | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402RevenueSplit` | `0xe980a2fdc0eefc0fca780768383aca2e20674303` | `0xa229fa9125d172726fa3257195c806bc81ab10b52efdc89eff98108f0f031a5e` | 34146 | Pattern 4: atomic 70/25/5 revenue split | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402PaywallPass` | `0x484bd859067a890e8b7b56c6fb26f416eb3828bd` | `0x1aba4d7405d5f2cc99dad37ac569547280283b2f392d8656232aac2aaae8f401` | 34147 | Pattern 5: permanent unlock and time-boxed access pass | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+| `X402Escrow` | `0x278cf0067987e5d4550f4bcf0ae1f051613a1c8e` | `0x448e70c1a49f13b967056c8ad9b3e12009afbccfb897813bbff6aa4385d007fd` | 34148 | Pattern 6: SLA-backed conditional escrow with refund | [`contracts/wave18/Wave18X402.sol`](contracts/wave18/Wave18X402.sol) |
+
 ## Hegota EIP-7851 / EIP-8151 probe
 
 This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to test post-EIP-7702 ECDSA / `ecrecover` exposure. Manifest: [`deployments/hegota-7851-8151.json`](deployments/hegota-7851-8151.json)
@@ -341,4 +356,4 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 174** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 181** (plus the accounts referenced by the Hegota probe).

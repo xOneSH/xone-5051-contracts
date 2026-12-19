@@ -1,0 +1,469 @@
+{
+ "wave": "wave18",
+ "title": "Top x402 HTTP 402 payment use cases: EIP-3009 pay-per-request, post-quantum ML-DSA-65 / SLH-DSA-128s authorization, metered tab, atomic revenue split, paywall pass, SLA escrow, and a real HTTP 402 -> 200 roundtrip",
+ "verifiedDate": "2026-12-20",
+ "network": {
+  "rpc": "https://rpc.xone.sh/5051",
+  "chainId": 5051
+ },
+ "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+ "blocks": "34142-34329",
+ "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+ "verifier": {
+  "script": "verifiers/verify_5051_wave18.py",
+  "result": "79/79 PASS"
+ },
+ "articles": {
+  "xoneSh": "https://xone.sh/blog/wave18-top-x402-use-cases-on-xone-5051/"
+ },
+ "accounts": {
+  "payer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+  "relayerAndEscrowProvider": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+  "creatorAndUnlockBuyer": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+  "facilitatorFee": "0xe63C1528ff6ACF9fF08c9AA79c99C33f24883bd1",
+  "apiProviderAndMerchant": "0x93364D720116B3bb9528276143C9858E5590fede"
+ },
+ "pqPayerKeyHashes": {
+  "mlDsa65": "0x0x749188229eed05314e68a2bcbdcf1e0257b2731c8d94834394e1d5b0e6e683a3",
+  "slhDsaSha2128s": "0x0x60b69a09620b4492e222b056ded6404d0b529b8caa0810399edba71fa4bf2eef"
+ },
+ "deployments": [
+  {
+   "name": "X402USD",
+   "address": "0xc762d36521966296fcdf3091c546c433db9b71cb",
+   "deployTx": "0x2f36896e49016ba757a066e4373e689cd3d6bb08566c9fe34fd29a0cfc0b4051",
+   "block": 34142,
+   "status": 1,
+   "runtimeBytes": 2565,
+   "gasUsed": 4403498,
+   "estimateGas": 4254557,
+   "usedMinusEstimate": 148941,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Settlement asset: ERC-20 with EIP-712 and EIP-3009 transferWithAuthorization"
+  },
+  {
+   "name": "X402Facilitator",
+   "address": "0xd3975ae27b24ef494f78228cedeeef649b8c5582",
+   "deployTx": "0xe4ed8071f3b252a7212fa86298f1bcd7e74642a0543d620579dcc422ea8542b4",
+   "block": 34143,
+   "status": 1,
+   "runtimeBytes": 530,
+   "gasUsed": 1029132,
+   "estimateGas": 853410,
+   "usedMinusEstimate": 175722,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 1: pay-per-request API settlement"
+  },
+  {
+   "name": "X402PQFacilitator",
+   "address": "0x9a9a955d5edc7a32085b05a260a8348b43618da1",
+   "deployTx": "0xdd10043aa4b7d7a3fecbc3da6e5540887da475e81e75adb88a496220762d6b63",
+   "block": 34144,
+   "status": 1,
+   "runtimeBytes": 2084,
+   "gasUsed": 3434177,
+   "estimateGas": 3277542,
+   "usedMinusEstimate": 156635,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 2: post-quantum x402 authorization (0x0113 ML-DSA-65, 0x0115 SLH-DSA-SHA2-128s)"
+  },
+  {
+   "name": "X402MeteredTab",
+   "address": "0x2e28b1af915e2230158610848fd09e300be1a312",
+   "deployTx": "0x7ee380000ee3625909cbaf53f14525eb998ffe648d344c88e7b9f47ab4975d04",
+   "block": 34145,
+   "status": 1,
+   "runtimeBytes": 2127,
+   "gasUsed": 3501172,
+   "estimateGas": 3345069,
+   "usedMinusEstimate": 156103,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 3: prepaid metered credit tab"
+  },
+  {
+   "name": "X402RevenueSplit",
+   "address": "0xe980a2fdc0eefc0fca780768383aca2e20674303",
+   "deployTx": "0xa229fa9125d172726fa3257195c806bc81ab10b52efdc89eff98108f0f031a5e",
+   "block": 34146,
+   "status": 1,
+   "runtimeBytes": 1435,
+   "gasUsed": 2429695,
+   "estimateGas": 2265088,
+   "usedMinusEstimate": 164607,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 4: atomic 70/25/5 revenue split"
+  },
+  {
+   "name": "X402PaywallPass",
+   "address": "0x484bd859067a890e8b7b56c6fb26f416eb3828bd",
+   "deployTx": "0x1aba4d7405d5f2cc99dad37ac569547280283b2f392d8656232aac2aaae8f401",
+   "block": 34147,
+   "status": 1,
+   "runtimeBytes": 1523,
+   "gasUsed": 2564059,
+   "estimateGas": 2400519,
+   "usedMinusEstimate": 163540,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 5: permanent unlock and time-boxed access pass"
+  },
+  {
+   "name": "X402Escrow",
+   "address": "0x278cf0067987e5d4550f4bcf0ae1f051613a1c8e",
+   "deployTx": "0x448e70c1a49f13b967056c8ad9b3e12009afbccfb897813bbff6aa4385d007fd",
+   "block": 34148,
+   "status": 1,
+   "runtimeBytes": 1723,
+   "gasUsed": 2873362,
+   "estimateGas": 2712277,
+   "usedMinusEstimate": 161085,
+   "source": "contracts/wave18/Wave18X402.sol",
+   "track": "Pattern 6: SLA-backed conditional escrow with refund"
+  }
+ ],
+ "workflows": {
+  "pattern1PayPerRequest": {
+   "tamperedSignature": {
+    "tx": "0xbdc770cdb4bec8a6bc6f75411f11cd24f4b231a6c7d98aad09644e1ed5200867",
+    "block": 34172,
+    "status": 0,
+    "gasUsed": 35736,
+    "estimateGas": null
+   },
+   "validSettle": {
+    "tx": "0x720d783b2b423e43ea3c2b01d7ad283154936fa95e99cf9e3670505b0a0acb2e",
+    "block": 34173,
+    "status": 1,
+    "gasUsed": 269563,
+    "estimateGas": 272870
+   },
+   "replayedNonce": {
+    "tx": "0x0a12cbc3132bcc8a0332bb5fdaf56e47239eb56f7c23d746a65f83998d89be58",
+    "block": 34174,
+    "status": 0,
+    "gasUsed": 35736,
+    "estimateGas": null
+   },
+   "expiredValidBefore": {
+    "tx": "0xc79a13898c0e056588b1ae7a70d6287a5bb9d585c221a9e46cc1c139b34fcd66",
+    "block": 34175,
+    "status": 0,
+    "gasUsed": 35736,
+    "estimateGas": null
+   },
+   "resourceId": "0xa2f72663c6a0c7c576c7fe25326b9dd0cec0d0494adfc50c5746b2d3b9914813",
+   "authorizationNonce": "0xa78745ba515591877c5ef9acaee55395dee10278c2ddebe8a03b5bdc54de12b4",
+   "providerBalanceDelta": 10000
+  },
+  "pattern2PostQuantum": {
+   "approve": {
+    "tx": "0x7123642d0839ec3de168c1a34f46a12dd89acb8237b9b5876c08bc3f995de374",
+    "block": 34182,
+    "status": 1,
+    "gasUsed": 127855,
+    "estimateGas": 128945
+   },
+   "depositMlDsa65": {
+    "tx": "0x0a27205dc79fb17712767e55387b733a5e9fccab526ae86412da8a52f94bdde7",
+    "block": 34183,
+    "status": 1,
+    "gasUsed": 268957,
+    "estimateGas": 272259
+   },
+   "depositSlhDsa": {
+    "tx": "0xd8899437be245f4d081c920c95bb93de5c8cdb76f41e720e3d854f74f713ac93",
+    "block": 34184,
+    "status": 1,
+    "gasUsed": 171037,
+    "estimateGas": 173562
+   },
+   "tamperedMlDsa65": {
+    "tx": "0xe7967689e191f6edb14c108260183c45aecb17d7d3a587aa86de5479cf68a09d",
+    "block": 34185,
+    "status": 0,
+    "gasUsed": 373656,
+    "estimateGas": null
+   },
+   "validMlDsa65": {
+    "tx": "0xa8c8610c21f0a9b4680e948aa6556e3ebcbafe9aa0d86b78179af9b9b1de9245",
+    "block": 34186,
+    "status": 1,
+    "gasUsed": 373656,
+    "estimateGas": 374010
+   },
+   "replayMlDsa65": {
+    "tx": "0xbc2b5d2e4536447e53c66ffc6115ae873e6e59641924a8333a2da9b8996cf7e3",
+    "block": 34187,
+    "status": 0,
+    "gasUsed": 373656,
+    "estimateGas": null
+   },
+   "validSlhDsa128s": {
+    "tx": "0x16f8a9a293cb466bcabefe6d91cd99e9bd205cd523a7f599c2401e11bd44e0a6",
+    "block": 34189,
+    "status": 1,
+    "gasUsed": 541592,
+    "estimateGas": 546815
+   },
+   "precompileGasMeasured": {
+    "0x0113": 16355,
+    "0x0115": 60355
+   }
+  },
+  "pattern3MeteredTab": {
+   "approve": {
+    "tx": "0xc67384d6517dec4855ac8332b112621d967541efad30f264cf8cf5ebd94a1a7f",
+    "block": 34199,
+    "status": 1,
+    "gasUsed": 127843,
+    "estimateGas": 128933
+   },
+   "deposit": {
+    "tx": "0x9211466cc90050d9623e73267719f4c63d29d4607937087f9b423383841f5cbf",
+    "block": 34200,
+    "status": 1,
+    "gasUsed": 268193,
+    "estimateGas": 271489
+   },
+   "debit1": {
+    "tx": "0x01edf03f8701d282c79a0d032ab2027ebec21ce580394f425bd25cff17619f0f",
+    "block": 34201,
+    "status": 1,
+    "gasUsed": 290934,
+    "estimateGas": 294410
+   },
+   "debit2": {
+    "tx": "0xc0655ea1fcc8bf3fc32439bbb9d0c024075496792e2a67009f5c8e94e0f41b0c",
+    "block": 34202,
+    "status": 1,
+    "gasUsed": 95068,
+    "estimateGas": 96028
+   },
+   "overLimitDebit": {
+    "tx": "0xccd1c22cb78317ef17a5e862075523b8b7029fb097460f94cdcec5b06957486b",
+    "block": 34203,
+    "status": 0,
+    "gasUsed": 29592,
+    "estimateGas": null
+   },
+   "refund": {
+    "tx": "0x82667daabbd3b2e206288a5a4bfa53caef85027b463635304ff9ff53468c0ad3",
+    "block": 34204,
+    "status": 1,
+    "gasUsed": 47670,
+    "estimateGas": 60019
+   },
+   "refundedAmount": 800000
+  },
+  "pattern4RevenueSplit": {
+   "settleAndSplit": {
+    "tx": "0x29df58cd6f30dc6850e44a9d71d9dcb3b511c69b9487430804875eadce897245",
+    "block": 34206,
+    "status": 1,
+    "gasUsed": 404535,
+    "estimateGas": 418721
+   },
+   "credited": {
+    "provider": 700000,
+    "creator": 250000,
+    "facilitator": 50000
+   }
+  },
+  "pattern5PaywallPass": {
+   "buyPass120s": {
+    "tx": "0xdc5e394b5d997aebf3e51756f8ec7d7a9c0e204750f5135c48fb22c491a0abca",
+    "block": 34210,
+    "status": 1,
+    "gasUsed": 149079,
+    "estimateGas": 160224
+   },
+   "passExpiry": 1797710163,
+   "hasAccessWhileActive": true,
+   "hasAccessAfterExpiry": false,
+   "fundUnlockBuyer": {
+    "tx": "0xf5819b3f9cf59af9ce6fe633c74355f1a1ab94495c1276c48bd14bf9414ff74b",
+    "block": 34313,
+    "status": 1,
+    "gasUsed": 42825,
+    "estimateGas": 43201
+   },
+   "unlockResource": {
+    "tx": "0xab42325b9ce02f7e29d7a8d138ca600eb54fffb5aee8f23e1de802bc2b8faece",
+    "block": 34314,
+    "status": 1,
+    "gasUsed": 170960,
+    "estimateGas": 173484
+   },
+   "resourceId": "0x9b01d388c0bb3d186fec9e42228cfa12b4b3b87d2d3001cf748424827a95f6e7",
+   "note": "The first unlock attempt at block 34208 reverted because the buyer held only 0.25 X402USD; after funding, the unlock succeeded at block 34314."
+  },
+  "pattern6SlaEscrow": {
+   "lockA": {
+    "tx": "0x146fc18ceddb37c9f9891a27b694dc767f3bed0644f7c1d4ebd671747900f129",
+    "block": 34274,
+    "status": 1,
+    "gasUsed": 493382,
+    "estimateGas": 498465
+   },
+   "fulfillA": {
+    "tx": "0x1b3d05239a78a1aac94975e716539da318f864a7fefd7e969960e990fa88c08c",
+    "block": 34275,
+    "status": 1,
+    "gasUsed": 260251,
+    "estimateGas": 273951
+   },
+   "lockB": {
+    "tx": "0xb60e0fcad5fbe0df07103c275e0d919edcc1fd67fc845e1d6afc67cad3aba026",
+    "block": 34276,
+    "status": 1,
+    "gasUsed": 493382,
+    "estimateGas": 498465
+   },
+   "earlyRefund": {
+    "tx": "0x62fda29c6d31cc84a4683126d272b47aad57b084965bf13b2258ca63683864d9",
+    "block": 34277,
+    "status": 0,
+    "gasUsed": 20182,
+    "estimateGas": null
+   },
+   "refundB": {
+    "tx": "0x1163cf0726ffc9cd74f725f05dd7f8611bcf39be457de5b5adfe51aa1c47bba0",
+    "block": 34308,
+    "status": 1,
+    "gasUsed": 51473,
+    "estimateGas": 63621
+   },
+   "jobA": "0x9aace3f0d5a423b1c48a9a153daba23f8ea548525514ab295873a1b44d0e9ee9",
+   "jobB": "0x698628a154341f31ed2fa3c3a26375a96f451fe629436577f1573fb175c8a5de",
+   "deliveryHashA": "0x38212b4d0a67f7834ffe781e1df2369accc5b28fbdcd4260e605519196835a91"
+  }
+ },
+ "httpRoundtrip": {
+  "server": "local Python http.server resource server; real http.client client",
+  "note": "The X-PAYMENT header carries a base64 JSON object with the live settlement tx hash; the server checks eth_getTransactionReceipt on https://rpc.xone.sh/5051 and the settlement event before returning 200.",
+  "eip3009": {
+   "request": "GET /v1/market/quote HTTP/1.1",
+   "step1": {
+    "status": 402,
+    "reason": "Payment Required",
+    "latencyMs": 0.9,
+    "accepts": [
+     {
+      "x402Version": 1,
+      "scheme": "exact",
+      "network": "xone-5051",
+      "chainId": 5051,
+      "resource": "/v1/market/quote",
+      "description": "Live market quote (pay per request)",
+      "mimeType": "application/json",
+      "payTo": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "asset": "0xc762d36521966296fcdf3091c546c433db9b71cb",
+      "maxAmountRequired": "10000",
+      "maxTimeoutSeconds": 600,
+      "facilitator": "0xd3975ae27b24ef494f78228cedeeef649b8c5582",
+      "extra": {
+       "name": "x402 USD on xOne 5051",
+       "version": "1",
+       "method": "eip3009-transferWithAuthorization"
+      }
+     }
+    ]
+   },
+   "settlement": {
+    "tx": "0x622bab404ebdf544bf3cf1c2caae0b37e35f604fe2d061145383f3ba754ddcce",
+    "block": 34327,
+    "status": 1,
+    "gasUsed": 171643
+   },
+   "step2": {
+    "status": 200,
+    "reason": "OK",
+    "latencyMs": 207.35,
+    "xPaymentResponse": "eyJzdWNjZXNzIjogdHJ1ZSwgInRyYW5zYWN0aW9uIjogIjB4NjIyYmFiNDA0ZWJkZjU0NGJmM2NmMWMyY2FhZTBiMzdlMzVmNjA0ZmUyZDA2MTE0NTM4M2YzYmE3NTRkZGNjZSIsICJuZXR3b3JrIjogInhvbmUtNTA1MSJ9",
+    "body": {
+     "resource": "/v1/market/quote",
+     "quote": {
+      "pair": "XDC/USD",
+      "source": "x402 demo feed on xOne 5051"
+     },
+     "payment": {
+      "txHash": "0x622bab404ebdf544bf3cf1c2caae0b37e35f604fe2d061145383f3ba754ddcce",
+      "block": 34327,
+      "amount": 10000,
+      "payTo": "0x93364d720116b3bb9528276143c9858e5590fede"
+     }
+    }
+   },
+   "step3ReplaySamePayment": {
+    "status": 402,
+    "error": "payment already redeemed"
+   }
+  },
+  "mlDsa65": {
+   "request": "GET /v1/market/quote?scheme=pq HTTP/1.1",
+   "step1": {
+    "status": 402,
+    "reason": "Payment Required",
+    "latencyMs": 0.59,
+    "accepts": [
+     {
+      "x402Version": 1,
+      "scheme": "exact-pq-mldsa65",
+      "network": "xone-5051",
+      "chainId": 5051,
+      "resource": "/v1/market/quote",
+      "description": "Live market quote (pay per request)",
+      "mimeType": "application/json",
+      "payTo": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "asset": "0xc762d36521966296fcdf3091c546c433db9b71cb",
+      "maxAmountRequired": "10000",
+      "maxTimeoutSeconds": 600,
+      "facilitator": "0x9a9a955d5edc7a32085b05a260a8348b43618da1",
+      "payerKeyHash": "0x749188229eed05314e68a2bcbdcf1e0257b2731c8d94834394e1d5b0e6e683a3",
+      "extra": {
+       "name": "X402PQFacilitator",
+       "version": "1",
+       "method": "pq-mldsa65-0x0113"
+      }
+     }
+    ]
+   },
+   "settlement": {
+    "tx": "0x90f5e08160b3dd7395599f61562ce558d12973a6a341f615ba1984be102fc8c6",
+    "block": 34329,
+    "status": 1,
+    "gasUsed": 373656
+   },
+   "step2": {
+    "status": 200,
+    "reason": "OK",
+    "latencyMs": 214.91,
+    "xPaymentResponse": "eyJzdWNjZXNzIjogdHJ1ZSwgInRyYW5zYWN0aW9uIjogIjB4OTBmNWUwODE2MGIzZGQ3Mzk1NTk5ZjYxNTYyY2U1NThkMTI5NzNhNmEzNDFmNjE1YmExOTg0YmUxMDJmYzhjNiIsICJuZXR3b3JrIjogInhvbmUtNTA1MSJ9",
+    "body": {
+     "resource": "/v1/market/quote",
+     "quote": {
+      "pair": "XDC/USD",
+      "source": "x402 demo feed on xOne 5051"
+     },
+     "payment": {
+      "txHash": "0x90f5e08160b3dd7395599f61562ce558d12973a6a341f615ba1984be102fc8c6",
+      "block": 34329,
+      "amount": 10000,
+      "payTo": "0x93364d720116b3bb9528276143c9858e5590fede"
+     }
+    }
+   },
+   "step3ReplaySamePayment": {
+    "status": 402,
+    "error": "payment already redeemed"
+   }
+  },
+  "unknownTxHash": {
+   "status": 402,
+   "error": "receipt missing or failed"
+  }
+ },
+ "gaps": {
+  "GAP-02": "eth_estimateGas for all 7 top-level deployments was short of gasUsed by 148,941 to 175,722 gas.",
+  "GAP-04": "0x0113 and 0x0115 still report gasIsPlaceholder: true; measured precompile gas 16,355 (ML-DSA-65) and 60,355 (SLH-DSA-SHA2-128s)."
+ }
+}

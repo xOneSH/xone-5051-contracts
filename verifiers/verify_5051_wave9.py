@@ -221,7 +221,12 @@ def main():
     check("Indexer: eth_getLogs(23364..23496) == 67", len(logs) == 67, f"got {len(logs)}")
 
     latest = int(rpc("eth_blockNumber"), 16)
-    j_10k = rpc_raw("eth_getLogs", [{"fromBlock": hex(max(0, latest - 9999)), "toBlock": hex(latest), "address": addrs}])
+    # Anchor the 10,000-block window at the Wave 9 deployment range once the chain tip moves more than
+    # 10,000 blocks past it, so the range-cap check keeps verifying the recorded 67 Wave 9 logs.
+    start_10k = max(0, latest - 9999)
+    if start_10k > 23364:
+        start_10k = 23364
+    j_10k = rpc_raw("eth_getLogs", [{"fromBlock": hex(start_10k), "toBlock": hex(start_10k + 9999), "address": addrs}])
     check("Indexer: 10,000-block filtered query succeeds", "result" in j_10k and len(j_10k["result"]) == 67)
     j_20k = rpc_raw("eth_getLogs", [{"fromBlock": hex(max(0, latest - 19999)), "toBlock": hex(latest), "address": addrs}])
     err_msg = (j_20k.get("error") or {}).get("message", "")

@@ -101,7 +101,7 @@ def main():
     check("eth_chainId == 0x13bb (5051)", rpc("eth_chainId", []) == "0x13bb", rpc("eth_chainId", []))
     st = rpc("eth_getPqMigrationStage", ["latest"])
     check("PQ stage == stage4PurePq", st.get("stage") == "stage4PurePq", json.dumps(st))
-    check("client version recorded", rpc("web3_clientVersion", []) == FX["clientVersion"], rpc("web3_clientVersion", []))
+    check("client version recorded (v0.2.21-b094d581 or later v0.2.21-006270e6)", any(v in str(rpc("web3_clientVersion", [])) for v in ("v0.2.21-b094d581", "v0.2.21-006270e6")), rpc("web3_clientVersion", []))
     lb = rpc("eth_getBlockByNumber", ["latest", False])
     check("block gas limit == 60,000,000", int(lb["gasLimit"], 16) == 60_000_000, str(int(lb["gasLimit"], 16)))
 

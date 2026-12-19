@@ -1,0 +1,739 @@
+{
+ "wave": "wave19",
+ "title": "In-place post-quantum wallet rotation (ECDSA -> ML-DSA-65 -> SLH-DSA-SHA2-128s) with preserved allowances, and a single-transaction 3-of-5 ML-DSA-65 multisig with inline public keys vs a 4-byte public-key registry",
+ "verifiedDate": "2026-12-19",
+ "network": {
+  "rpc": "https://rpc.xone.sh/5051",
+  "chainId": 5051
+ },
+ "clientVersion": "xone/v05-rpc-0/v0.2.21-b094d581-19122026/linux-x86_64/rustc1.100.1",
+ "blocks": "35761-35861",
+ "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+ "verifier": {
+  "script": "verifiers/verify_5051_wave19.py",
+  "result": "77/77 PASS"
+ },
+ "articles": {
+  "xoneSh": "https://xone.sh/blog/wave19-in-place-pq-wallet-rotation-and-3of5-mldsa-multisig-on-5051/"
+ },
+ "accounts": {
+  "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+  "recipient": "0x93364D720116B3bb9528276143C9858E5590fede",
+  "ecdsaSigner": "0x00bdFdf7495a08bED8Edf373bCbACbEF9DE8B0bE"
+ },
+ "walletKeys": {
+  "mlDsaPkLen": 1952,
+  "mlDsaKeyHash": "0xafd5a27fb545f3138ccf22de2ad8f3b5490243dbe12e0b4b81ccc905420bf0a9",
+  "slhDsaPkLen": 32,
+  "slhDsaPk": "0xc011bf0b3593b9be5906ef1fe3c5dc8999ae77e2a965508bea82e890770a0689",
+  "slhDsaKeyHash": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f"
+ },
+ "deployments": [
+  {
+   "name": "Wave19Token",
+   "address": "0x7CF77813139DE40b509fa7718a3794B128A25198",
+   "deployTx": "0x7348e9fa93ec9d8c91f8b12b47078cb78c503e2542b2709b47d54356d71bd32b",
+   "block": 35761,
+   "status": 1,
+   "runtimeBytes": 1350,
+   "gasUsed": 2519874,
+   "estimateGas": 2355983,
+   "usedMinusEstimate": 163891,
+   "source": "contracts/wave19/Wave19.sol",
+   "track": "ERC-20 spending-allowance token (18 decimals) used by the in-place wallet"
+  },
+  {
+   "name": "PQProgrammableWallet",
+   "address": "0x435D0d71b092BdDc31c1281224f46405A2c43b95",
+   "deployTx": "0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e",
+   "block": 35762,
+   "status": 1,
+   "runtimeBytes": 3582,
+   "gasUsed": 6083876,
+   "estimateGas": 5948271,
+   "usedMinusEstimate": 135605,
+   "source": "contracts/wave19/Wave19.sol",
+   "track": "Track 1: in-place authority rotation ECDSA -> ML-DSA-65 (0x0113) -> SLH-DSA-SHA2-128s (0x0115) with preserved allowances"
+  },
+  {
+   "name": "PQ3of5Multisig",
+   "address": "0x615af6b122E8450c100c96912F8fff2F61C0339F",
+   "deployTx": "0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057",
+   "block": 35822,
+   "status": 1,
+   "runtimeBytes": 3585,
+   "gasUsed": 6311126,
+   "estimateGas": 6177324,
+   "usedMinusEstimate": 133802,
+   "source": "contracts/wave19/Wave19.sol",
+   "track": "Track 2: single-transaction 3-of-5 ML-DSA-65 multisig, inline public keys vs 4-byte (uint32) public-key registry"
+  }
+ ],
+ "transactions": [
+  {
+   "track": "deploy",
+   "label": "deploy Wave19Token",
+   "tx": "0x7348e9fa93ec9d8c91f8b12b47078cb78c503e2542b2709b47d54356d71bd32b",
+   "block": 35761,
+   "status": 1,
+   "gasUsed": 2519874,
+   "calldataBytes": 1544,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "deploy",
+   "label": "deploy PQProgrammableWallet",
+   "tx": "0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e",
+   "block": 35762,
+   "status": 1,
+   "gasUsed": 6083876,
+   "calldataBytes": 4112,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 fund wallet 0.06 XDC",
+   "tx": "0x62c8ff739f2322c4a968a7a26b8e8ba4f0c353475d5ac6e1d86287610ed9ca01",
+   "block": 35765,
+   "status": 1,
+   "gasUsed": 21067,
+   "calldataBytes": 0,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 fund wallet 150 W19T",
+   "tx": "0xd42865e73c442e4c8ab9caa9f1f8e276212e85212a7aa97620420486386d1fe1",
+   "block": 35766,
+   "status": 1,
+   "gasUsed": 140592,
+   "calldataBytes": 68,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 ECDSA spend 0.01 XDC",
+   "tx": "0x6d1fba07fa68883387da763351725e3c3b5d0251c86b6853c19e8061029d9f0f",
+   "block": 35769,
+   "status": 1,
+   "gasUsed": 169903,
+   "calldataBytes": 292,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 ECDSA spend 30 W19T",
+   "tx": "0x5d4c40f6d21c99fa97aefae62a9cf035516c7b34043bff24d30a6ea4784b47c1",
+   "block": 35771,
+   "status": 1,
+   "gasUsed": 188928,
+   "calldataBytes": 292,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 rotate in-place ECDSA -> ML-DSA-65 (0x0113)",
+   "tx": "0xe57762ba4aed2c92ddea7c751e9ed490b9d23fef0de98d610df0e173f1f56f73",
+   "block": 35775,
+   "status": 1,
+   "gasUsed": 381164,
+   "calldataBytes": 5668,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 NEG1 old ECDSA signer spends 0.001 XDC -> revert",
+   "tx": "0xc678e57f13246a4e571579494933e5ddd070be3f56f005c626a23c9b395211ac",
+   "block": 35778,
+   "status": 0,
+   "gasUsed": 33688,
+   "calldataBytes": 292,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x1fc07bf6",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t1",
+   "label": "t1 NEG2 ML-DSA-65 spends 71 W19T (> remaining 70) -> revert",
+   "tx": "0xefcc604dd1d8734ef11beecf456b2dabb3b49785142a93b83fee1e237e899a4b",
+   "block": 35780,
+   "status": 0,
+   "gasUsed": 365464,
+   "calldataBytes": 5476,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0xa9248256000000000000000000000000000000000000000000000003d952abd36cbc0000000000000000000000000000000000000000000000000003cb71f51fc5580000",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t1",
+   "label": "t1 ML-DSA-65 spend 0.015 XDC",
+   "tx": "0x944b5c5eeab536908f557015a8f04db149b1cb797aab2540134551979bc7cd34",
+   "block": 35783,
+   "status": 1,
+   "gasUsed": 365464,
+   "calldataBytes": 5476,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 ML-DSA-65 spend 40 W19T",
+   "tx": "0x0e1d364b0bd631e3cb280af80a9ce83f023e97242e46022c1f58f9ebc2447193",
+   "block": 35798,
+   "status": 1,
+   "gasUsed": 365464,
+   "calldataBytes": 5476,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 rotate in-place ML-DSA-65 -> SLH-DSA-SHA2-128s (0x0115)",
+   "tx": "0x0a6af0e80e15f73953a0b41464303c0f014744f6a9a549049254eda4ee31ba41",
+   "block": 35806,
+   "status": 1,
+   "gasUsed": 877464,
+   "calldataBytes": 13476,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 NEG3 old ML-DSA-65 signer spends 0.001 XDC -> revert",
+   "tx": "0xe8b23c70fa91b1335038eeea0bc43736a3bc215b65522562bc90199607d200b8",
+   "block": 35809,
+   "status": 0,
+   "gasUsed": 365464,
+   "calldataBytes": 5476,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x1fc07bf6",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t1",
+   "label": "t1 SLH-DSA-128s spend 0.01 XDC",
+   "tx": "0x3ace5579266c325b815836097df3e9c3060d99278a6e700f0731e5eb81f90ec3",
+   "block": 35811,
+   "status": 1,
+   "gasUsed": 533400,
+   "calldataBytes": 8100,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 SLH-DSA-128s spend 30 W19T (exact exhaustion)",
+   "tx": "0x115a8ed8c2228ed6662a4a8e825022a4acc9fbc3b68703937da57369ebe62901",
+   "block": 35813,
+   "status": 1,
+   "gasUsed": 533400,
+   "calldataBytes": 8100,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t1",
+   "label": "t1 NEG4 SLH-DSA-128s spends 1 wei W19T -> revert",
+   "tx": "0xb384b630b27105c0995dacae8654bb0ca2ca8a3b78e4cb8b8120dd4498b89889",
+   "block": 35816,
+   "status": 0,
+   "gasUsed": 533400,
+   "calldataBytes": 8100,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0xa924825600000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "deploy",
+   "label": "deploy PQ3of5Multisig",
+   "tx": "0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057",
+   "block": 35822,
+   "status": 1,
+   "gasUsed": 6311126,
+   "calldataBytes": 4138,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 fund multisig 0.05 XDC",
+   "tx": "0x9c0b607ae016b0288d01deaf5dbbf4be8fb8a08b49b1da3b402dbbf02a4597ad",
+   "block": 35823,
+   "status": 1,
+   "gasUsed": 21067,
+   "calldataBytes": 0,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGa under-threshold inline [0,1] (2 sigs) -> revert",
+   "tx": "0x1f1c0946599a6ed7a95e9fc675a013c1a0284760f466b7a72262af6317bc4c9e",
+   "block": 35825,
+   "status": 0,
+   "gasUsed": 727960,
+   "calldataBytes": 11140,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x765c51af",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGb duplicate signer inline [0,0,1] -> revert",
+   "tx": "0x6978ed4ecafdd714b39cff9515441e125822faa5d2358b0953859e11b14bc4fb",
+   "block": 35827,
+   "status": 0,
+   "gasUsed": 1076120,
+   "calldataBytes": 16580,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x9b57b0db",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGc tampered 3rd ML-DSA-65 sig inline [0,1,2] -> revert",
+   "tx": "0xbd8a19b2756325c7929960b0881e66f2af3737c68736dd993b74da32824ce1fa",
+   "block": 35829,
+   "status": 0,
+   "gasUsed": 1076120,
+   "calldataBytes": 16580,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0xb92928700000000000000000000000000000000000000000000000000000000000000002",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t2",
+   "label": "t2 POSa executeInline 3-of-5 [0,1,2] 0.01 XDC",
+   "tx": "0xd4d69ebed621a571a70475f728bb443bf1a12ff07d5e61ba70cff69f56617d8b",
+   "block": 35831,
+   "status": 1,
+   "gasUsed": 1076120,
+   "calldataBytes": 16580,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 POSb registerPubkey id=0 (1,952 B ML-DSA-65 pk)",
+   "tx": "0xa9f0b5e7c96874d87d38a0db064872669b0d561b5f18c4a70e9d5ef4e7913c42",
+   "block": 35836,
+   "status": 1,
+   "gasUsed": 6990337,
+   "calldataBytes": 2052,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 POSb registerPubkey id=1 (1,952 B ML-DSA-65 pk)",
+   "tx": "0x47acedc24456b88e50ee62e320881512800f020415e3a656fb78d0183cd71ff3",
+   "block": 35838,
+   "status": 1,
+   "gasUsed": 6990397,
+   "calldataBytes": 2052,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 POSb registerPubkey id=2 (1,952 B ML-DSA-65 pk)",
+   "tx": "0xce96f3d6b8c6c1381847dd2ab7fd675720e4a6308fa0966dd04f5a2dd77a7416",
+   "block": 35840,
+   "status": 1,
+   "gasUsed": 6990409,
+   "calldataBytes": 2052,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGd registerPubkey id=3 with signer 4 key (hash mismatch) -> revert",
+   "tx": "0xad1202913978f903157ea3e0664b467ec406e7238a8be2b7f9dceccf9a93b5af",
+   "block": 35842,
+   "status": 0,
+   "gasUsed": 146328,
+   "calldataBytes": 2052,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x1f98864a",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGe executeIndexed [0,3,4] with unregistered id 3 -> revert",
+   "tx": "0x58c265ba5a26e2375fcc27e0e90c66a6f9c194ab375ede594aeaf6541df70408",
+   "block": 35848,
+   "status": 0,
+   "gasUsed": 684952,
+   "calldataBytes": 10468,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0x9b57b0db",
+    "message": "execution reverted"
+   }
+  },
+  {
+   "track": "t2",
+   "label": "t2 POSc executeIndexed 3-of-5 [0,1,2] 0.01 XDC",
+   "tx": "0xf9eb1015ed7e226ba9b2fb15956a7ab8277a13ffab11b578f0eedb26aac4dbf9",
+   "block": 35851,
+   "status": 1,
+   "gasUsed": 684952,
+   "calldataBytes": 10468,
+   "effectiveGasPrice": 626000000000,
+   "revertError": null
+  },
+  {
+   "track": "t2",
+   "label": "t2 NEGf executeIndexed [0,3,4] (ordered, unregistered ids 3,4) -> revert",
+   "tx": "0xa6fd1fb982335379a9fc2c0d612aacac3f220722e11e8765f957dc3dd5beed61",
+   "block": 35861,
+   "status": 0,
+   "gasUsed": 684952,
+   "calldataBytes": 10468,
+   "effectiveGasPrice": 626000000000,
+   "revertError": {
+    "code": 3,
+    "data": "0xaba47339",
+    "message": "execution reverted"
+   }
+  }
+ ],
+ "track1": {
+  "token": "0x7CF77813139DE40b509fa7718a3794B128A25198",
+  "wallet": "0x435D0d71b092BdDc31c1281224f46405A2c43b95",
+  "states": {
+   "init": {
+    "scheme": 0,
+    "epoch": 0,
+    "nonce": 0,
+    "nativeAllowanceRemaining": 50000000000000000,
+    "tokenAllowanceRemaining": 100000000000000000000,
+    "note": "constructor args; see run1 receipts"
+   },
+   "afterMlSpends": {
+    "scheme": 1,
+    "epoch": 1,
+    "nonce": 5,
+    "currentAuthority": "0xafd5a27fb545f3138ccf22de2ad8f3b5490243dbe12e0b4b81ccc905420bf0a9",
+    "ecdsaSigner": "0x00bdfdf7495a08bed8edf373bcbacbef9de8b0be",
+    "pqKeyHash": "0xafd5a27fb545f3138ccf22de2ad8f3b5490243dbe12e0b4b81ccc905420bf0a9",
+    "nativeAllowanceRemaining": 25000000000000000,
+    "tokenAllowanceRemaining": 30000000000000000000,
+    "xdcBalance": 35000000000000000,
+    "tokenBalance": 80000000000000000000
+   },
+   "afterRotate2": {
+    "scheme": 2,
+    "epoch": 2,
+    "nonce": 6,
+    "currentAuthority": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "ecdsaSigner": "0x00bdfdf7495a08bed8edf373bcbacbef9de8b0be",
+    "pqKeyHash": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "nativeAllowanceRemaining": 25000000000000000,
+    "tokenAllowanceRemaining": 30000000000000000000,
+    "xdcBalance": 35000000000000000,
+    "tokenBalance": 80000000000000000000
+   },
+   "afterSlhSpends": {
+    "scheme": 2,
+    "epoch": 2,
+    "nonce": 8,
+    "currentAuthority": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "ecdsaSigner": "0x00bdfdf7495a08bed8edf373bcbacbef9de8b0be",
+    "pqKeyHash": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "nativeAllowanceRemaining": 15000000000000000,
+    "tokenAllowanceRemaining": 0,
+    "xdcBalance": 25000000000000000,
+    "tokenBalance": 50000000000000000000
+   },
+   "final": {
+    "scheme": 2,
+    "epoch": 2,
+    "nonce": 8,
+    "currentAuthority": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "ecdsaSigner": "0x00bdfdf7495a08bed8edf373bcbacbef9de8b0be",
+    "pqKeyHash": "0xc1d570962c26e6f7efb76140f031334e5cce8c6ccaef4e49f71e47242c43762f",
+    "nativeAllowanceRemaining": 15000000000000000,
+    "tokenAllowanceRemaining": 0,
+    "xdcBalance": 25000000000000000,
+    "tokenBalance": 50000000000000000000
+   }
+  },
+  "mlSpendNativePrecompileGas": 16384,
+  "rotate1Event": {
+   "oldScheme": 0,
+   "newScheme": 1,
+   "nativeAllow": 40000000000000000,
+   "tokenAllow": 70000000000000000000,
+   "oldKeyPrecompileGas": 0,
+   "newKeyPrecompileGas": 16384
+  },
+  "rotate2Event": {
+   "oldScheme": 1,
+   "newScheme": 2,
+   "nativeAllow": 25000000000000000,
+   "tokenAllow": 30000000000000000000,
+   "oldKeyPrecompileGas": 16384,
+   "newKeyPrecompileGas": 60386
+  },
+  "slhSpendNativePrecompileGas": 60384
+ },
+ "track2": {
+  "signerKeyHashes": [
+   "0x667c0e36a2e89adf98196437cb1fb63e7a5861f6224f69201aeb268daa9a4d4b",
+   "0xdc9de81b427fc89ed5db7f8bab55fe1c875d3638fa017aafb28594ed4474cfa4",
+   "0xa12be3cba6f7806b38c1c11199ecefbdb0a978e6da97b8c7a0d0de22555577c3",
+   "0x1fa93983ac6a7e26bf8afb2f78e9a21f0c30aa43e165aaa89bfb305c96ecfa1c",
+   "0xdb1e7fee5501e9b8e9f5cbde82f1b82af60b360d76a7cd507ffd1989b12e36e8"
+  ],
+  "multisig": "0x615af6b122E8450c100c96912F8fff2F61C0339F",
+  "inline": {
+   "calldataBytes": 16580,
+   "gasUsed": 1076120,
+   "effectiveGasPrice": 626000000000,
+   "feeWei": 673651120000000000,
+   "precompileGasTotal": 49160,
+   "eventCalldataLen": 16580
+  },
+  "registrations": [
+   {
+    "id": "0",
+    "tx": "0xa9f0b5e7c96874d87d38a0db064872669b0d561b5f18c4a70e9d5ef4e7913c42",
+    "block": 35836,
+    "gasUsed": 6990337,
+    "estGas": 7046983,
+    "calldataBytes": 2052,
+    "feeWei": 4375950962000000000
+   },
+   {
+    "id": "1",
+    "tx": "0x47acedc24456b88e50ee62e320881512800f020415e3a656fb78d0183cd71ff3",
+    "block": 35838,
+    "gasUsed": 6990397,
+    "estGas": 7047044,
+    "calldataBytes": 2052,
+    "feeWei": 4375988522000000000
+   },
+   {
+    "id": "2",
+    "tx": "0xce96f3d6b8c6c1381847dd2ab7fd675720e4a6308fa0966dd04f5a2dd77a7416",
+    "block": 35840,
+    "gasUsed": 6990409,
+    "estGas": 7047056,
+    "calldataBytes": 2052,
+    "feeWei": 4375996034000000000
+   }
+  ],
+  "indexed": {
+   "calldataBytes": 10468,
+   "gasUsed": 684952,
+   "effectiveGasPrice": 626000000000,
+   "feeWei": 428779952000000000,
+   "precompileGasTotal": 49157,
+   "eventCalldataLen": 10468
+  },
+  "benchmark": {
+   "calldataSavedBytes": 6112,
+   "gasSavedPerExec": 391168,
+   "registrationGasTotal3": 20971143,
+   "breakEvenExecs": 53.611601664757856,
+   "feeSavedPerExecWei": 244871168000000000,
+   "registrationFeeTotal3Wei": 13127935518000000000
+  },
+  "final": {
+   "nonce": 2,
+   "xdcBalance": 30000000000000000,
+   "registeredLengths": [
+    1952,
+    1952,
+    1952,
+    0,
+    0
+   ]
+  }
+ },
+ "supplementary": {
+  "gap02Probe": {
+   "Wave19Token from deployer": 2355983,
+   "Wave19Token from bob": 2541040
+  },
+  "calldataStats": {
+   "t1 ECDSA spend 0.01 XDC": {
+    "bytes": 292,
+    "zero": 195,
+    "nonzero": 97,
+    "tokens": 583,
+    "standardCalldataGas": 2332,
+    "eip7623FloorTotal": 26830,
+    "gasUsed": 169903,
+    "floorBinds": false
+   },
+   "t1 ECDSA spend 30 W19T": {
+    "bytes": 292,
+    "zero": 193,
+    "nonzero": 99,
+    "tokens": 589,
+    "standardCalldataGas": 2356,
+    "eip7623FloorTotal": 26890,
+    "gasUsed": 188928,
+    "floorBinds": false
+   },
+   "t1 rotate in-place ECDSA -> ML-DSA-65 (0x0113)": {
+    "bytes": 5668,
+    "zero": 369,
+    "nonzero": 5299,
+    "tokens": 21565,
+    "standardCalldataGas": 86260,
+    "eip7623FloorTotal": 236650,
+    "gasUsed": 381164,
+    "floorBinds": false
+   },
+   "t1 NEG1 old ECDSA signer spends 0.001 XDC -> revert": {
+    "bytes": 292,
+    "zero": 195,
+    "nonzero": 97,
+    "tokens": 583,
+    "standardCalldataGas": 2332,
+    "eip7623FloorTotal": 26830,
+    "gasUsed": 33688,
+    "floorBinds": false
+   },
+   "t1 NEG2 ML-DSA-65 spends 71 W19T (> remaining 70) -> revert": {
+    "bytes": 5476,
+    "zero": 208,
+    "nonzero": 5268,
+    "tokens": 21280,
+    "standardCalldataGas": 85120,
+    "eip7623FloorTotal": 233800,
+    "gasUsed": 365464,
+    "floorBinds": false
+   },
+   "t1 ML-DSA-65 spend 0.015 XDC": {
+    "bytes": 5476,
+    "zero": 217,
+    "nonzero": 5259,
+    "tokens": 21253,
+    "standardCalldataGas": 85012,
+    "eip7623FloorTotal": 233530,
+    "gasUsed": 365464,
+    "floorBinds": false
+   },
+   "t1 ML-DSA-65 spend 40 W19T": {
+    "bytes": 5476,
+    "zero": 221,
+    "nonzero": 5255,
+    "tokens": 21241,
+    "standardCalldataGas": 84964,
+    "eip7623FloorTotal": 233410,
+    "gasUsed": 365464,
+    "floorBinds": false
+   },
+   "t1 rotate in-place ML-DSA-65 -> SLH-DSA-SHA2-128s (0x0115)": {
+    "bytes": 13476,
+    "zero": 370,
+    "nonzero": 13106,
+    "tokens": 52794,
+    "standardCalldataGas": 211176,
+    "eip7623FloorTotal": 548940,
+    "gasUsed": 877464,
+    "floorBinds": false
+   },
+   "t1 NEG3 old ML-DSA-65 signer spends 0.001 XDC -> revert": {
+    "bytes": 5476,
+    "zero": 211,
+    "nonzero": 5265,
+    "tokens": 21271,
+    "standardCalldataGas": 85084,
+    "eip7623FloorTotal": 233710,
+    "gasUsed": 365464,
+    "floorBinds": false
+   },
+   "t1 SLH-DSA-128s spend 0.01 XDC": {
+    "bytes": 8100,
+    "zero": 213,
+    "nonzero": 7887,
+    "tokens": 31761,
+    "standardCalldataGas": 127044,
+    "eip7623FloorTotal": 338610,
+    "gasUsed": 533400,
+    "floorBinds": false
+   },
+   "t1 SLH-DSA-128s spend 30 W19T (exact exhaustion)": {
+    "bytes": 8100,
+    "zero": 204,
+    "nonzero": 7896,
+    "tokens": 31788,
+    "standardCalldataGas": 127152,
+    "eip7623FloorTotal": 338880,
+    "gasUsed": 533400,
+    "floorBinds": false
+   },
+   "t1 NEG4 SLH-DSA-128s spends 1 wei W19T -> revert": {
+    "bytes": 8100,
+    "zero": 207,
+    "nonzero": 7893,
+    "tokens": 31779,
+    "standardCalldataGas": 127116,
+    "eip7623FloorTotal": 338790,
+    "gasUsed": 533400,
+    "floorBinds": false
+   },
+   "t2 POSa executeInline 3-of-5 [0,1,2] 0.01 XDC": {
+    "bytes": 16580,
+    "zero": 867,
+    "nonzero": 15713,
+    "tokens": 63719,
+    "standardCalldataGas": 254876,
+    "eip7623FloorTotal": 658190,
+    "gasUsed": 1076120,
+    "floorBinds": false
+   },
+   "t2 POSc executeIndexed 3-of-5 [0,1,2] 0.01 XDC": {
+    "bytes": 10468,
+    "zero": 609,
+    "nonzero": 9859,
+    "tokens": 40045,
+    "standardCalldataGas": 160180,
+    "eip7623FloorTotal": 421450,
+    "gasUsed": 684952,
+    "floorBinds": false
+   }
+  }
+ },
+ "gaps": {
+  "GAP-02": "open: eth_estimateGas underestimated all 3 top-level CREATE deployments by 133,802 to 163,891 gas; workaround +250,000 gas buffer",
+  "GAP-04": "open: eth_getPqPrecompiles reports gasIsPlaceholder: true for 0x0113 and 0x0115"
+ }
+}

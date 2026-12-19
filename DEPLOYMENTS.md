@@ -356,4 +356,16 @@ This probe deployed no new contracts. It reused contracts from Waves 2 and 3 to 
 | `TRANSFER_TOPIC` | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | `PERMIT_TOPIC` | `0x0b0bf031efffadb99b38efb3f72c13031b3153200d54c32d86704949cd7c70aa` |
 
-**Total contract addresses documented: 181** (plus the accounts referenced by the Hegota probe).
+
+
+## Wave 19: in-place post-quantum wallet rotation and single-transaction 3-of-5 ML-DSA-65 multisig
+
+Manifest: [`deployments/wave19.json`](deployments/wave19.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `Wave19Token` | `0x7CF77813139DE40b509fa7718a3794B128A25198` | `0x7348e9fa93ec9d8c91f8b12b47078cb78c503e2542b2709b47d54356d71bd32b` | 35761 | ERC-20 spending-allowance token (18 decimals) used by the in-place wallet | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
+| `PQProgrammableWallet` | `0x435D0d71b092BdDc31c1281224f46405A2c43b95` | `0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e` | 35762 | Track 1: in-place authority rotation ECDSA -> ML-DSA-65 (0x0113) -> SLH-DSA-SHA2-128s (0x0115) with preserved allowances | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
+| `PQ3of5Multisig` | `0x615af6b122E8450c100c96912F8fff2F61C0339F` | `0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057` | 35822 | Track 2: single-transaction 3-of-5 ML-DSA-65 multisig, inline public keys vs 4-byte (uint32) public-key registry | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
+
+**Total contract addresses documented: 184** (plus the accounts referenced by the Hegota probe).

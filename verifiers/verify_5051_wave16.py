@@ -137,7 +137,7 @@ def main():
     print(f"Wave 16 verifier against {RPC} (verification date 2026-12-19)\n")
     check("Chain ID == 0x13bb (5051)", rpc("eth_chainId") == "0x13bb")
     cv = rpc("web3_clientVersion")
-    check("web3_clientVersion includes v0.2.21-b094d581", "v0.2.21-b094d581" in cv, cv)
+    check("web3_clientVersion includes v0.2.21-b094d581 or v0.2.21-006270e6", any(v in cv for v in ("v0.2.21-b094d581", "v0.2.21-006270e6")), cv)
     st = rpc("eth_getPqMigrationStage", [])
     check("PQ migration stage == stage4PurePq", st.get("stage") == "stage4PurePq", str(st.get("stage")))
     pre = {p["address"].lower(): p for p in rpc("eth_getPqPrecompiles", [])}

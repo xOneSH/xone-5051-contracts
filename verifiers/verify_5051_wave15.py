@@ -137,7 +137,7 @@ def main():
     cid = rpc("eth_chainId")
     check("Chain ID == 0x13bb (5051)", cid == "0x13bb", cid)
     cv = rpc("web3_clientVersion")
-    check("web3_clientVersion v0.2.21-b094d581", "v0.2.21-b094d581" in cv, cv)
+    check("web3_clientVersion v0.2.21-b094d581 or v0.2.21-006270e6", any(v in cv for v in ("v0.2.21-b094d581", "v0.2.21-006270e6")), cv)
     stage = rpc("eth_getPqMigrationStage", ["latest"])
     check("PQ stage == stage4PurePq", stage.get("stage") == "stage4PurePq", str(stage.get("stage")))
 

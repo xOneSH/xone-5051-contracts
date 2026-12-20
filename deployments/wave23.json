@@ -1,0 +1,835 @@
+{
+  "wave": "wave23",
+  "title": "Post-quantum institutional batch settlement and SSTORE2 ML-DSA-65 public key registry versus raw-calldata ML-DSA-65 (0x0113), with SLH-DSA-SHA2-128s (0x0115) emergency key revocation",
+  "verifiedDate": "2026-12-20",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-3e4188eb-20122026/linux-x86_64/rustc1.100.1",
+  "blocks": "50199-50396",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 1 --via-ir --evm-version cancun",
+  "keyGeneration": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave23.py",
+    "result": "50/50 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave23-pq-batch-settlement-and-sstore2-pubkey-registry-on-5051/"
+  },
+  "accounts": {
+    "deployer_admin": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "relayer_recipient": "0x93364D720116B3bb9528276143C9858E5590fede"
+  },
+  "keyIds": {
+    "KEY_ID_MAIN": "0xf0eb5851844566f4b4befad6e0dea68aa47b809560dad228c38b24cf1e35ac23",
+    "KEY_ID_UNKNOWN": "0x563ed4a7ba6dc976b3f14f6f2c91fb51119bcb6d126448c846dd57903ac174b0"
+  },
+  "pqKeys": {
+    "treasuryMlDsaHash": "0xf312c2fbfe71a9fb995925fc6fe0429818e78235bdd1008fc450280e7fa791cf",
+    "guardianSlhHash": "0xe4f10ab13ac35a2c11fbc2956564f9259c28327c4994b74671d681f27fe2be87",
+    "guardianSlhPubKey": "0x8a127f5ae8723abc24b0ee514d68f8812186c58a6ba2f70c9a0877bb290cad7b",
+    "mlDsaPkLen": 1952,
+    "mlDsaSigLen": 3309,
+    "slhDsaPkLen": 32,
+    "slhDsaSigLen": 7856
+  },
+  "deployments": [
+    {
+      "name": "W23USD",
+      "address": "0xd29c8a01D55E7ae775586094ffe860949DF8FC96",
+      "deployTx": "0x7eaf9c180f449b64c56dab4a1852a3d7099f6bccca9c0d96a1b65bacadc45ca8",
+      "block": 50199,
+      "status": 1,
+      "runtimeBytes": 984,
+      "initCodeBytes": 1030,
+      "gasUsed": 1729277,
+      "estimateGas": 1744169,
+      "usedMinusEstimate": -14892,
+      "source": "contracts/wave23/Wave23.sol",
+      "track": "ERC-20 settlement token W23USD (6 decimals) minted to the batch settlement contract"
+    },
+    {
+      "name": "PQPubkeyCodeRegistry",
+      "address": "0x50DE6866cb64f74DA5807d733b660b6136dd08aB",
+      "deployTx": "0x231b8653ebdb71ba62053987b8920096ee85ac0ffe3f3883125d7919b788f9d6",
+      "block": 50201,
+      "status": 1,
+      "runtimeBytes": 2526,
+      "initCodeBytes": 2721,
+      "gasUsed": 4115188,
+      "estimateGas": 4149015,
+      "usedMinusEstimate": -33827,
+      "source": "contracts/wave23/Wave23.sol",
+      "track": "ML-DSA-65 public key registry that deploys each 1,952 B key once as an SSTORE2 data contract and supports SLH-DSA-SHA2-128s (0x0115) emergency revocation"
+    },
+    {
+      "name": "PQBatchSettlement",
+      "address": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "deployTx": "0x32bee88bb889607643fd640e8adaf6148969ba7ab65a8d1839d0b89d94e2909b",
+      "block": 50203,
+      "status": 1,
+      "runtimeBytes": 4243,
+      "initCodeBytes": 4606,
+      "gasUsed": 6770042,
+      "estimateGas": 6824940,
+      "usedMinusEstimate": -54898,
+      "source": "contracts/wave23/Wave23.sol",
+      "track": "Institutional settlement contract: classical payouts, raw-calldata ML-DSA-65 payouts, SSTORE2 registered-key payouts and single-signature ML-DSA-65 batch settlement"
+    },
+    {
+      "name": "SSTORE2 ML-DSA-65 pubkey data contract",
+      "address": "0xfbaca47d7bfDD3d46c30B5B1Fc86Ac28632Ca64b",
+      "deployTx": "0x95e1f6f4fcda32bc8f1c382020971243e29770b784ce8b7d28f6de637e1a7e92",
+      "block": 50207,
+      "status": 1,
+      "runtimeBytes": 1953,
+      "createdBy": "internal CREATE in PQPubkeyCodeRegistry.registerPubkey",
+      "prefixByte": "0x00",
+      "pubkeyKeccakMatches": true,
+      "registerGasUsed": 3456783,
+      "registerEstimateGas": 3485385,
+      "usedMinusEstimate": -28602,
+      "track": "SSTORE2 data contract holding 0x00 || 1,952 B ML-DSA-65 public key, read with EXTCODECOPY"
+    }
+  ],
+  "sstore2Pointer": {
+    "address": "0xfbaca47d7bfDD3d46c30B5B1Fc86Ac28632Ca64b",
+    "codeBytes": 1953,
+    "prefixByte": "0x0",
+    "pubkeyKeccakMatches": true,
+    "registerTx": "0x95e1f6f4fcda32bc8f1c382020971243e29770b784ce8b7d28f6de637e1a7e92",
+    "registerBlock": 50207,
+    "registerGasUsed": 3456783,
+    "registerEstGas": 3485385,
+    "registerUsedMinusEst": -28602,
+    "registerCalldataBytes": 2052
+  },
+  "transactions": [
+    {
+      "track": "deploy",
+      "label": "deploy W23USD",
+      "tx": "0x7eaf9c180f449b64c56dab4a1852a3d7099f6bccca9c0d96a1b65bacadc45ca8",
+      "block": 50199,
+      "status": 1,
+      "gasUsed": 1729277,
+      "calldataBytes": 1030,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "estGas": 1744169,
+      "usedMinusEst": -14892,
+      "contractAddress": "0xd29c8a01d55e7ae775586094ffe860949df8fc96"
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQPubkeyCodeRegistry",
+      "tx": "0x231b8653ebdb71ba62053987b8920096ee85ac0ffe3f3883125d7919b788f9d6",
+      "block": 50201,
+      "status": 1,
+      "gasUsed": 4115188,
+      "calldataBytes": 2721,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "estGas": 4149015,
+      "usedMinusEst": -33827,
+      "contractAddress": "0x50de6866cb64f74da5807d733b660b6136dd08ab"
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQBatchSettlement",
+      "tx": "0x32bee88bb889607643fd640e8adaf6148969ba7ab65a8d1839d0b89d94e2909b",
+      "block": 50203,
+      "status": 1,
+      "gasUsed": 6770042,
+      "calldataBytes": 4606,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "estGas": 6824940,
+      "usedMinusEst": -54898,
+      "contractAddress": "0xb7fee73905548d133a3e7c2ce2be4a7b70dbca0d"
+    },
+    {
+      "track": "setup",
+      "label": "mint 1,000,000 W23USD to PQBatchSettlement",
+      "tx": "0xf3f16c8a9189e047cfe55f4a1ecccefcc85747ad1a22b3372afd56696d9bdd73",
+      "block": 50205,
+      "status": 1,
+      "gasUsed": 238195,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xd29c8a01D55E7ae775586094ffe860949DF8FC96",
+      "txType": "0x2",
+      "estGas": 241253,
+      "usedMinusEst": -3058,
+      "contractAddress": null
+    },
+    {
+      "track": "sstore2_register",
+      "label": "registerPubkey (SSTORE2 internal CREATE 1,953 B)",
+      "tx": "0x95e1f6f4fcda32bc8f1c382020971243e29770b784ce8b7d28f6de637e1a7e92",
+      "block": 50207,
+      "status": 1,
+      "gasUsed": 3456783,
+      "calldataBytes": 2052,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x50DE6866cb64f74DA5807d733b660b6136dd08aB",
+      "txType": "0x2",
+      "estGas": 3485385,
+      "usedMinusEst": -28602,
+      "contractAddress": null
+    },
+    {
+      "track": "path_a",
+      "label": "Path A: payoutClassical (N=1)",
+      "tx": "0x68c00b6c40505e5311cd390fcbaf3b012fe97a61d90acefb9ae31e3a4f73c238",
+      "block": 50209,
+      "status": 1,
+      "gasUsed": 145566,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 146727,
+      "usedMinusEst": -1161,
+      "contractAddress": null
+    },
+    {
+      "track": "path_a",
+      "label": "Path A: payoutBatchClassical (N=10, cold)",
+      "tx": "0xa93cad7cd7bddeedae6dd1c2e649ba347afd4e2a539c017e8fbfa694fec3be4d",
+      "block": 50293,
+      "status": 1,
+      "gasUsed": 1174842,
+      "calldataBytes": 772,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 1185333,
+      "usedMinusEst": -10491,
+      "contractAddress": null
+    },
+    {
+      "track": "path_a",
+      "label": "Path A: payoutBatchClassical (N=10, warm)",
+      "tx": "0x647bdbbbbc8352eca3e596d46244fc1ab2850e2d2865101386d8377011c528dc",
+      "block": 50294,
+      "status": 1,
+      "gasUsed": 195642,
+      "calldataBytes": 772,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 198362,
+      "usedMinusEst": -2720,
+      "contractAddress": null
+    },
+    {
+      "track": "path_b",
+      "label": "Path B: payoutRawPubkeyMLDSA (N=1, raw pk+sig)",
+      "tx": "0x0f122eff2e57bd89a29770ab66dfd310a1e949707b26c1cbaf87455bb8e710e3",
+      "block": 50296,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 370999,
+      "usedMinusEst": -1439,
+      "contractAddress": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG1: forged ML-DSA-65 sig on payoutRawPubkeyMLDSA -> revert",
+      "negId": "NEG1",
+      "tx": "0x3d5986bf7f220df07e7c132e9ea7579368bc182bc25c20c12238bef768dd5ac4",
+      "block": 50298,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "path_c",
+      "label": "Path C: payoutRegisteredKeyMLDSA (N=1, SSTORE2 keyId+sig)",
+      "tx": "0x031fb0bf65fc929206d04427e0fe7a85fe00a728a87c64c5de7c16c60fc6e8c7",
+      "block": 50300,
+      "status": 1,
+      "gasUsed": 344235,
+      "calldataBytes": 3556,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 348134,
+      "usedMinusEst": -3899,
+      "contractAddress": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG2: forged ML-DSA-65 sig on payoutRegisteredKeyMLDSA -> revert",
+      "negId": "NEG2",
+      "tx": "0xd374acdaf0ee8b018bfd7e7806f10b23d6a6a46617458ba3861d38d8f0feffb4",
+      "block": 50302,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "label": "NEG3: replayed nonce=2 on payoutRegisteredKeyMLDSA -> revert",
+      "negId": "NEG3",
+      "tx": "0x35fb037b0c906745a8652ae6d4d8496a915c0de3933767a9543a2b102dfbbe4b",
+      "block": 50304,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x1fb09b80",
+        "error": "NonceAlreadyUsed()",
+        "rawData": "0x1fb09b80",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "label": "NEG6: unregistered keyId on payoutRegisteredKeyMLDSA -> revert",
+      "negId": "NEG6",
+      "tx": "0xc228e9ae55ca93e6ee01eb2598adc60ff35c9fb35c7c465e20a0efeee6496176",
+      "block": 50305,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x815589fb",
+        "error": "KeyNotRegistered()",
+        "rawData": "0x815589fb",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "path_d",
+      "label": "Path D: executeBatchMLDSA (N=1, SSTORE2, cold)",
+      "tx": "0xb8b19c212fc763da602d03ad070ea53a88ccdd29ba20f210c796f214d4d9657e",
+      "block": 50306,
+      "status": 1,
+      "gasUsed": 346316,
+      "calldataBytes": 3684,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 350232,
+      "usedMinusEst": -3916,
+      "contractAddress": null
+    },
+    {
+      "track": "path_d",
+      "label": "Path D: executeBatchRawMLDSA (N=10, raw pk+sig, warm)",
+      "tx": "0xa210b5dd0b9ae14802c5b12e1e4afcc3deca7bbb044a9f3aa8abf673eb67404f",
+      "block": 50308,
+      "status": 1,
+      "gasUsed": 415597,
+      "calldataBytes": 6244,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 420063,
+      "usedMinusEst": -4466,
+      "contractAddress": null
+    },
+    {
+      "track": "path_d",
+      "label": "Path D: executeBatchMLDSA (N=10, SSTORE2, warm)",
+      "tx": "0xce7bf50f0ed99ebf8a5821e9ddc512f3cb8b8e657f7b2a9c5340c2e6d2328d11",
+      "block": 50310,
+      "status": 1,
+      "gasUsed": 396772,
+      "calldataBytes": 4260,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 401088,
+      "usedMinusEst": -4316,
+      "contractAddress": null
+    },
+    {
+      "track": "path_d",
+      "label": "Path D: executeBatchMLDSA (N=25, SSTORE2, warm)",
+      "tx": "0xfef2ef615ffa0c3bd428405f69cda81ec57b626dcf723486bacf9fca407c7b73",
+      "block": 50311,
+      "status": 1,
+      "gasUsed": 464184,
+      "calldataBytes": 5220,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": 469035,
+      "usedMinusEst": -4851,
+      "contractAddress": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG4: expired deadline on executeBatchMLDSA -> revert",
+      "negId": "NEG4",
+      "tx": "0x40b6b3a631a8d976277f7aaf0d7058e5b86bec1cf7fa2662f74046726dac2f2d",
+      "block": 50313,
+      "status": 0,
+      "gasUsed": 250776,
+      "calldataBytes": 3684,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x1ab7da6b",
+        "error": "DeadlineExpired()",
+        "rawData": "0x1ab7da6b",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "label": "NEG5: tampered amount on executeBatchMLDSA -> revert",
+      "negId": "NEG5",
+      "tx": "0x8b48ed7ecdb6bb39bcf65f219d10e84d411f027fe7ac1be67108583aca5699e5",
+      "block": 50315,
+      "status": 0,
+      "gasUsed": 250776,
+      "calldataBytes": 3684,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "label": "NEG9: mismatched recipients/amounts arrays on executeBatchMLDSA -> revert",
+      "negId": "NEG9",
+      "tx": "0x4d5eb033b981214debbcee31e2675cf0999027465ce628c557ee6a6963e662e5",
+      "block": 50317,
+      "status": 0,
+      "gasUsed": 252824,
+      "calldataBytes": 3716,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0xff633a38",
+        "error": "LengthMismatch()",
+        "rawData": "0xff633a38",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "label": "NEG7: forged SLH-DSA-128s sig on revokeKeyEmergency -> revert",
+      "negId": "NEG7",
+      "tx": "0xd98166d5e1bcb3e00de4bc87f05d80a1dd937f1d92c91bb0e41bb042e4605c6d",
+      "block": 50319,
+      "status": 0,
+      "gasUsed": 535448,
+      "calldataBytes": 8132,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x50DE6866cb64f74DA5807d733b660b6136dd08aB",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x66ca1c58",
+        "error": "InvalidSLHDSASignature()",
+        "rawData": "0x66ca1c58",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "slh_revoke",
+      "label": "SLH-DSA-128s: revokeKeyEmergency (relayer, nonce=0)",
+      "tx": "0x1235ac8a8902fe6fbd56935a35ed098d9543e294a60f1261f82e04d24f799e03",
+      "block": 50321,
+      "status": 1,
+      "gasUsed": 535448,
+      "calldataBytes": 8132,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x50DE6866cb64f74DA5807d733b660b6136dd08aB",
+      "txType": "0x2",
+      "estGas": 539630,
+      "usedMinusEst": -4182,
+      "contractAddress": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG8: post-revocation payout with revoked keyId -> revert",
+      "negId": "NEG8",
+      "tx": "0x4e7a7ac396847d0a83d28d1906067e79e47ee84bb99030b63da0705a450e8f34",
+      "block": 50396,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D",
+      "txType": "0x2",
+      "estGas": null,
+      "usedMinusEst": null,
+      "contractAddress": null,
+      "revertError": {
+        "selector": "0x469537f1",
+        "error": "KeyRevoked()",
+        "rawData": "0x469537f1",
+        "message": "execution reverted"
+      }
+    }
+  ],
+  "negatives": {
+    "NEG1": {
+      "tx": "0x3d5986bf7f220df07e7c132e9ea7579368bc182bc25c20c12238bef768dd5ac4",
+      "block": 50298,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      },
+      "label": "NEG1: forged ML-DSA-65 sig on payoutRawPubkeyMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG2": {
+      "tx": "0xd374acdaf0ee8b018bfd7e7806f10b23d6a6a46617458ba3861d38d8f0feffb4",
+      "block": 50302,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "revert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      },
+      "label": "NEG2: forged ML-DSA-65 sig on payoutRegisteredKeyMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG3": {
+      "tx": "0x35fb037b0c906745a8652ae6d4d8496a915c0de3933767a9543a2b102dfbbe4b",
+      "block": 50304,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "revert": {
+        "selector": "0x1fb09b80",
+        "error": "NonceAlreadyUsed()",
+        "rawData": "0x1fb09b80",
+        "message": "execution reverted"
+      },
+      "label": "NEG3: replayed nonce=2 on payoutRegisteredKeyMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG6": {
+      "tx": "0xc228e9ae55ca93e6ee01eb2598adc60ff35c9fb35c7c465e20a0efeee6496176",
+      "block": 50305,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "revert": {
+        "selector": "0x815589fb",
+        "error": "KeyNotRegistered()",
+        "rawData": "0x815589fb",
+        "message": "execution reverted"
+      },
+      "label": "NEG6: unregistered keyId on payoutRegisteredKeyMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG4": {
+      "tx": "0x40b6b3a631a8d976277f7aaf0d7058e5b86bec1cf7fa2662f74046726dac2f2d",
+      "block": 50313,
+      "status": 0,
+      "gasUsed": 250776,
+      "calldataBytes": 3684,
+      "revert": {
+        "selector": "0x1ab7da6b",
+        "error": "DeadlineExpired()",
+        "rawData": "0x1ab7da6b",
+        "message": "execution reverted"
+      },
+      "label": "NEG4: expired deadline on executeBatchMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG5": {
+      "tx": "0x8b48ed7ecdb6bb39bcf65f219d10e84d411f027fe7ac1be67108583aca5699e5",
+      "block": 50315,
+      "status": 0,
+      "gasUsed": 250776,
+      "calldataBytes": 3684,
+      "revert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      },
+      "label": "NEG5: tampered amount on executeBatchMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG9": {
+      "tx": "0x4d5eb033b981214debbcee31e2675cf0999027465ce628c557ee6a6963e662e5",
+      "block": 50317,
+      "status": 0,
+      "gasUsed": 252824,
+      "calldataBytes": 3716,
+      "revert": {
+        "selector": "0xff633a38",
+        "error": "LengthMismatch()",
+        "rawData": "0xff633a38",
+        "message": "execution reverted"
+      },
+      "label": "NEG9: mismatched recipients/amounts arrays on executeBatchMLDSA -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG7": {
+      "tx": "0xd98166d5e1bcb3e00de4bc87f05d80a1dd937f1d92c91bb0e41bb042e4605c6d",
+      "block": 50319,
+      "status": 0,
+      "gasUsed": 535448,
+      "calldataBytes": 8132,
+      "revert": {
+        "selector": "0x66ca1c58",
+        "error": "InvalidSLHDSASignature()",
+        "rawData": "0x66ca1c58",
+        "message": "execution reverted"
+      },
+      "label": "NEG7: forged SLH-DSA-128s sig on revokeKeyEmergency -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG8": {
+      "tx": "0x4e7a7ac396847d0a83d28d1906067e79e47ee84bb99030b63da0705a450e8f34",
+      "block": 50396,
+      "status": 0,
+      "gasUsed": 242584,
+      "calldataBytes": 3556,
+      "revert": {
+        "selector": "0x469537f1",
+        "error": "KeyRevoked()",
+        "rawData": "0x469537f1",
+        "message": "execution reverted"
+      },
+      "label": "NEG8: post-revocation payout with revoked keyId -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    }
+  },
+  "benchmarks": {
+    "classicalSingleCold": {
+      "gasUsed": 145566,
+      "calldataBytes": 68,
+      "gasPerPayout": 145566,
+      "payoutsPer60MBlock": 412
+    },
+    "classicalBatch10Cold": {
+      "gasUsed": 1174842,
+      "calldataBytes": 772,
+      "gasPerPayout": 117484.2,
+      "payoutsPer60MBlock": 510
+    },
+    "classicalBatch10Warm": {
+      "gasUsed": 195642,
+      "calldataBytes": 772,
+      "gasPerPayout": 19564.2,
+      "payoutsPer60MBlock": 3066
+    },
+    "rawSingleMLDSA": {
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "pcGas": 16386,
+      "gasPerPayout": 369560,
+      "payoutsPer60MBlock": 162
+    },
+    "sstore2SingleMLDSA": {
+      "gasUsed": 344235,
+      "calldataBytes": 3556,
+      "pcGas": 16385,
+      "gasPerPayout": 344235,
+      "payoutsPer60MBlock": 174
+    },
+    "batch1SSTORE2": {
+      "gasUsed": 346316,
+      "calldataBytes": 3684,
+      "pcGas": 16385,
+      "gasPerPayout": 346316,
+      "payoutsPer60MBlock": 173
+    },
+    "batch10RawMLDSAWarm": {
+      "gasUsed": 415597,
+      "calldataBytes": 6244,
+      "pcGas": 16386,
+      "gasPerPayout": 41559.7,
+      "payoutsPer60MBlock": 1443
+    },
+    "batch10SSTORE2Warm": {
+      "gasUsed": 396772,
+      "calldataBytes": 4260,
+      "pcGas": 16386,
+      "gasPerPayout": 39677.2,
+      "payoutsPer60MBlock": 1512
+    },
+    "batch25SSTORE2Warm": {
+      "gasUsed": 464184,
+      "calldataBytes": 5220,
+      "pcGas": 16386,
+      "gasPerPayout": 18567.36,
+      "payoutsPer60MBlock": 3231
+    },
+    "sstore2Economics": {
+      "registerGasUsed": 3456783,
+      "singleSavingsGas": 25325,
+      "singleSavingsCalldataBytes": 1984,
+      "singleBreakEvenExact": 136.4968608094768,
+      "singleBreakEvenCeil": 137,
+      "batch10SavingsGas": 18825,
+      "batch10SavingsCalldataBytes": 1984,
+      "batch10BreakEvenExact": 183.62725099601593,
+      "batch10BreakEvenCeil": 184
+    },
+    "slhRevoke": {
+      "gasUsed": 535448,
+      "calldataBytes": 8132,
+      "pcGas": 60414
+    }
+  },
+  "finalState": {
+    "totalPayoutsCount": 69,
+    "totalDisbursedW23USD": 6900,
+    "settlementRemainingW23USD": 993100,
+    "guardianNonce": 1,
+    "sampleRecipients": {
+      "rec_a1": "0x1c586b38b6287519E752B68fAa06132206A90c09",
+      "rec_b1": "0xd9712a7294963E49A5Fa6a768bcC26e2500A42Bf",
+      "rec_c1": "0x60a4490c9b2567952168874550bc0b176A11c4b7",
+      "rec_d1": "0x1eC8bcE098802FE2Cc0a9fd96fa2ED2cfC2526D0",
+      "emp_0": "0xFD412db0C4e18282580dbD60b49E14EFaD4896F4",
+      "emp_5": "0xdDc392AF8Dc9D157CFbC41f818fA94C916c42427"
+    }
+  },
+  "pqStage": {
+    "block": "0xc415",
+    "chainId": "0x13bb",
+    "stage": "stage4PurePq",
+    "stage1Block": "0x78",
+    "stage2Block": "0x12c",
+    "stage3Block": "0x1e0",
+    "stageIndex": "0x4"
+  },
+  "pqPrecompiles": [
+    {
+      "address": "0x0000000000000000000000000000000000000101",
+      "algId": "0x0",
+      "baseGas": "0x0",
+      "gasIsPlaceholder": true,
+      "input": "abi.encode(uint256 schemeId, bytes publicKey, bytes message, bytes signature)",
+      "name": "PQ_VERIFY",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x0",
+      "signatureBytes": "0x0"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000113",
+      "algId": "0x2",
+      "baseGas": "0x3e80",
+      "gasIsPlaceholder": true,
+      "input": "publicKey || signature || message",
+      "name": "VERIFY_MLDSA65",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x7a0",
+      "signatureBytes": "0xced"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000115",
+      "algId": "0x4",
+      "baseGas": "0xea60",
+      "gasIsPlaceholder": true,
+      "input": "publicKey || signature || message",
+      "name": "VERIFY_SLHDSA_SHA2_128S",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x20",
+      "signatureBytes": "0x1eb0"
+    }
+  ],
+  "gaps": {
+    "GAP-02": "resolved on v0.2.21-3e4188eb-20122026: all 4 CREATEs in Wave 23 (3 top-level deploys + 1 internal SSTORE2 CREATE) returned eth_estimateGas above actual gasUsed (used minus estimate between -14,892 and -54,898)",
+    "GAP-04": "open: eth_getPqPrecompiles reports gasIsPlaceholder: true for 0x0101, 0x0113 and 0x0115",
+    "GAP-05": "open: no public self-service faucet on 5051, and xdc_getPqStage returns -32601 (use eth_getPqMigrationStage)"
+  }
+}

@@ -411,3 +411,16 @@ Manifest: [`deployments/wave22.json`](deployments/wave22.json)
 | `PQLendingEngine` | `0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8` | `0x04e34b9dec78c2346e233c33f730ae0cc5d528079df68cc258cc3a3a4f229714` | 46473 | Lending market (max LTV 75%, liquidation threshold 80%, bonus 5%) with atomic liquidateWithPQPrice that pushes a 2-of-3 ML-DSA-65 price report and liquidates in one transaction | [`contracts/wave22/Wave22.sol`](contracts/wave22/Wave22.sol) |
 
 **Total contract addresses documented: 196** (plus the accounts referenced by the Hegota probe).
+
+## Wave 23: post-quantum institutional batch settlement and SSTORE2 ML-DSA-65 public key registry
+
+Manifest: [`deployments/wave23.json`](deployments/wave23.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W23USD` | `0xd29c8a01D55E7ae775586094ffe860949DF8FC96` | `0x7eaf9c180f449b64c56dab4a1852a3d7099f6bccca9c0d96a1b65bacadc45ca8` | 50199 | ERC-20 settlement token W23USD (6 decimals) minted to the batch settlement contract | [`contracts/wave23/Wave23.sol`](contracts/wave23/Wave23.sol) |
+| `PQPubkeyCodeRegistry` | `0x50DE6866cb64f74DA5807d733b660b6136dd08aB` | `0x231b8653ebdb71ba62053987b8920096ee85ac0ffe3f3883125d7919b788f9d6` | 50201 | ML-DSA-65 public key registry that deploys each 1,952 B key once as an SSTORE2 data contract, with SLH-DSA-SHA2-128s (`0x0115`) emergency revocation | [`contracts/wave23/Wave23.sol`](contracts/wave23/Wave23.sol) |
+| `PQBatchSettlement` | `0xB7FeE73905548D133a3E7C2ce2Be4A7b70DbcA0D` | `0x32bee88bb889607643fd640e8adaf6148969ba7ab65a8d1839d0b89d94e2909b` | 50203 | Institutional settlement: classical, raw-calldata ML-DSA-65, SSTORE2 registered-key and single-signature ML-DSA-65 batch payouts | [`contracts/wave23/Wave23.sol`](contracts/wave23/Wave23.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract | `0xfbaca47d7bfDD3d46c30B5B1Fc86Ac28632Ca64b` | `0x95e1f6f4fcda32bc8f1c382020971243e29770b784ce8b7d28f6de637e1a7e92` | 50207 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) read with `EXTCODECOPY` | [`contracts/wave23/Wave23.sol`](contracts/wave23/Wave23.sol) |
+
+**Total contract addresses documented: 200** (plus the accounts referenced by the Hegota probe).

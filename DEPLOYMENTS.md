@@ -453,3 +453,21 @@ Manifest: [`deployments/wave25.json`](deployments/wave25.json)
 | SSTORE2 ML-DSA-65 pubkey data contract | `0x030b2bf880C212a48F0734a8480C4a8786a18e27` | `0x3a8ca50ed1203a76280e71dd67d22c47a6e1ace8dc10e6b972f86c1eaba14705` | 57085 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
 
 **Total contract addresses documented: 211** (plus the accounts referenced by the Hegota probe).
+
+## Wave 26: post-quantum 2-of-3 social recovery and dead-man's-switch inheritance vault with SLH-DSA-128s owner veto
+
+Manifest: [`deployments/wave26.json`](deployments/wave26.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `Wave26Token` | `0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8` | `0xcf49abdfc0a85fb2931cc3e1d147b4f7b4fcc64e0b8e60db32e04ee1dd48d0e3` | 60902 | ERC-20 vault token W26USD (6 decimals) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| `SSTORE2PQKeyRegistry` | `0x93930F7bb8097b328c06fe668DC5465C7CACc9C6` | `0x1357297682e73a43f5f3c1aa488e88882f19b564331f075fd73a39d8e21c2c66` | 60903 | SSTORE2 registry storing each user's 1,952 B ML-DSA-65 (`0x0113`) public key once as contract code | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| `PQSocialRecoveryInheritanceVault` | `0xa88FD8ad295Bd898e56dbfDC23E03054db726d06` | `0x7b2b25e459fed9afacd5f8c615a3792e61a08497a3e01ab5f9c4753d474173b9` | 60915 | Vault with 2-of-3 SSTORE2 ML-DSA-65 social recovery, `0x0115` SLH-DSA-SHA2-128s owner veto, in-place key rotation and dead-man's-switch inheritance sweep | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (owner) | `0xaAc102F14550DD49bA60CB1B3736F5cAB44FD2e1` | `0x3152caebb031b75ee3c9d2636ee0173996871f101242996135ed682c27c020c5` | 60904 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (guardian1) | `0x8832419A3697aE297885b6cD258b2dfBaAcd493d` | `0x0525c95d97a9c32510664d40c74bda2607e037dd102854adbfbfac5e013b62b3` | 60906 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (guardian2) | `0xA9F907cEE40276F693E3c6330782a4A8C4fD587e` | `0x30d016ba0d1c8876e5d4e473649324e880b7843bb8afffdc2f546acaf978a3d9` | 60908 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (guardian3) | `0x4D3a086Bc618e57F0E5A89f6A3c56D695F3f3025` | `0x8f6f31d6034907af6ce965b50fa090b0da0aec72e1920bad98cdfbb348c5ffdc` | 60910 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (heir) | `0xB77D5EDA4b32A8e711f0DD3508123B95f21119C7` | `0xd876883471900f7e16a0200875c7010afadbad5ff7859033522bd236774fcf08` | 60911 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (ownerNew) | `0x0529a381523266DA855Dc572b4b48dB82f7aE609` | `0x4fc5e99f50ed51dc2a49e0c625da4739548c5006b92347cc2e4266b5a9da7061` | 60913 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
+
+**Total contract addresses documented: 220** (plus the accounts referenced by the Hegota probe).

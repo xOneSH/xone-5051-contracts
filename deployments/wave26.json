@@ -1,0 +1,1690 @@
+{
+  "txs": [
+    {
+      "track": "setup",
+      "negId": null,
+      "label": "top-up relayer +4.24 XDC",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "tx": "0x81f3614a79dc357c948c003d758b8767b4b8d1bfc1073b406753c23942ae1f58",
+      "block": 60900,
+      "status": 1,
+      "gasUsed": 21000,
+      "gasLimit": 64149,
+      "estGas": 21000,
+      "usedMinusEst": 0,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 13146000000000000,
+      "feeXDC": 0.013146,
+      "calldataBytes": 0,
+      "calldataStats": {
+        "bytes": 0,
+        "zeroBytes": 0,
+        "nonzeroBytes": 0,
+        "tokens": 0,
+        "eip7623Floor": 21000,
+        "standardCalldataGas": 21000
+      },
+      "txType": "0x2",
+      "txNonce": 715,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000003ad704a110295200"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "deploy",
+      "negId": null,
+      "label": "deploy Wave26Token",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "tx": "0xcf49abdfc0a85fb2931cc3e1d147b4f7b4fcc64e0b8e60db32e04ee1dd48d0e3",
+      "block": 60902,
+      "status": 1,
+      "gasUsed": 2523836,
+      "gasLimit": 2795034,
+      "estGas": 2545034,
+      "usedMinusEst": -21198,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 1579921336000000000,
+      "feeXDC": 1.579921336,
+      "calldataBytes": 1544,
+      "calldataStats": {
+        "bytes": 1544,
+        "zeroBytes": 98,
+        "nonzeroBytes": 1446,
+        "tokens": 5882,
+        "eip7623Floor": 79820,
+        "standardCalldataGas": 44528
+      },
+      "txType": "0x2",
+      "txNonce": 716,
+      "contractAddress": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+      "logs": [],
+      "ethCallRevert": null,
+      "name": "Wave26Token",
+      "address": "0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8",
+      "runtimeBytes": 1498,
+      "initCodeBytes": 1544,
+      "codeHash": "0xb693444a9918a42ffd3d69c8d5db6abc5be8017c4803a4c6a6c7308f6cfbd0a5"
+    },
+    {
+      "track": "deploy",
+      "negId": null,
+      "label": "deploy SSTORE2PQKeyRegistry",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "tx": "0x1357297682e73a43f5f3c1aa488e88882f19b564331f075fd73a39d8e21c2c66",
+      "block": 60903,
+      "status": 1,
+      "gasUsed": 1754225,
+      "gasLimit": 2019315,
+      "estGas": 1769315,
+      "usedMinusEst": -15090,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 1098144850000000000,
+      "feeXDC": 1.09814485,
+      "calldataBytes": 1026,
+      "calldataStats": {
+        "bytes": 1026,
+        "zeroBytes": 25,
+        "nonzeroBytes": 1001,
+        "tokens": 4029,
+        "eip7623Floor": 61290,
+        "standardCalldataGas": 37116
+      },
+      "txType": "0x2",
+      "txNonce": 717,
+      "contractAddress": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+      "logs": [],
+      "ethCallRevert": null,
+      "name": "SSTORE2PQKeyRegistry",
+      "address": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "runtimeBytes": 1000,
+      "initCodeBytes": 1026,
+      "codeHash": "0xb4ecc4ce9fbd5acb973602c9375e9bafc67315e37e14dab918b02e8311d1fd34"
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey owner (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x3152caebb031b75ee3c9d2636ee0173996871f101242996135ed682c27c020c5",
+      "block": 60904,
+      "status": 1,
+      "gasUsed": 3345617,
+      "gasLimit": 4019337,
+      "estGas": 3373337,
+      "usedMinusEst": -27720,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094356242000000000,
+      "feeXDC": 2.094356242,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 64,
+        "nonzeroBytes": 1956,
+        "tokens": 7888,
+        "eip7623Floor": 99880,
+        "standardCalldataGas": 52552
+      },
+      "txType": "0x2",
+      "txNonce": 718,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+            "0x000000000000000000000000aac102f14550dd49ba60cb1b3736f5cab44fd2e1"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey guardian1 (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x0525c95d97a9c32510664d40c74bda2607e037dd102854adbfbfac5e013b62b3",
+      "block": 60906,
+      "status": 1,
+      "gasUsed": 3345533,
+      "gasLimit": 4019239,
+      "estGas": 3373252,
+      "usedMinusEst": -27719,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094303658000000000,
+      "feeXDC": 2.094303658,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 71,
+        "nonzeroBytes": 1949,
+        "tokens": 7867,
+        "eip7623Floor": 99670,
+        "standardCalldataGas": 52468
+      },
+      "txType": "0x2",
+      "txNonce": 719,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x9cf77d4b514114baf881903f751864ca0a788287ab2a77e0e124bc734f8b92a4",
+            "0x0000000000000000000000008832419a3697ae297885b6cd258b2dfbaacd493d"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey guardian2 (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x30d016ba0d1c8876e5d4e473649324e880b7843bb8afffdc2f546acaf978a3d9",
+      "block": 60908,
+      "status": 1,
+      "gasUsed": 3345521,
+      "gasLimit": 4019225,
+      "estGas": 3373240,
+      "usedMinusEst": -27719,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094296146000000000,
+      "feeXDC": 2.094296146,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 72,
+        "nonzeroBytes": 1948,
+        "tokens": 7864,
+        "eip7623Floor": 99640,
+        "standardCalldataGas": 52456
+      },
+      "txType": "0x2",
+      "txNonce": 720,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x8057f2ecc79b73054a694852e411a02a36ca0fd862ca725b5b6ac7ab8cd0e5f7",
+            "0x000000000000000000000000a9f907cee40276f693e3c6330782a4a8c4fd587e"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey guardian3 (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x8f6f31d6034907af6ce965b50fa090b0da0aec72e1920bad98cdfbb348c5ffdc",
+      "block": 60910,
+      "status": 1,
+      "gasUsed": 3345581,
+      "gasLimit": 4019294,
+      "estGas": 3373300,
+      "usedMinusEst": -27719,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094333706000000000,
+      "feeXDC": 2.094333706,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 67,
+        "nonzeroBytes": 1953,
+        "tokens": 7879,
+        "eip7623Floor": 99790,
+        "standardCalldataGas": 52516
+      },
+      "txType": "0x2",
+      "txNonce": 721,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x05db2c6d9064434a7864282041575affb48431486864ff21b1246ef9c0e9a15d",
+            "0x0000000000000000000000004d3a086bc618e57f0e5a89f6a3c56d695f3f3025"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey heir (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0xd876883471900f7e16a0200875c7010afadbad5ff7859033522bd236774fcf08",
+      "block": 60911,
+      "status": 1,
+      "gasUsed": 3345521,
+      "gasLimit": 4019225,
+      "estGas": 3373240,
+      "usedMinusEst": -27719,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094296146000000000,
+      "feeXDC": 2.094296146,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 72,
+        "nonzeroBytes": 1948,
+        "tokens": 7864,
+        "eip7623Floor": 99640,
+        "standardCalldataGas": 52456
+      },
+      "txType": "0x2",
+      "txNonce": 722,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x90642d9a86215f1c4307d91336f58131a6e81a536fea6327dc82521708c24910",
+            "0x000000000000000000000000b77d5eda4b32a8e711f0dd3508123b95f21119c7"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "sstore2",
+      "negId": null,
+      "label": "registerPubkey ownerNew (SSTORE2 1,952 B)",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x4fc5e99f50ed51dc2a49e0c625da4739548c5006b92347cc2e4266b5a9da7061",
+      "block": 60913,
+      "status": 1,
+      "gasUsed": 3345569,
+      "gasLimit": 4019281,
+      "estGas": 3373288,
+      "usedMinusEst": -27719,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 2094326194000000000,
+      "feeXDC": 2.094326194,
+      "calldataBytes": 2020,
+      "calldataStats": {
+        "bytes": 2020,
+        "zeroBytes": 68,
+        "nonzeroBytes": 1952,
+        "tokens": 7876,
+        "eip7623Floor": 99760,
+        "standardCalldataGas": 52504
+      },
+      "txType": "0x2",
+      "txNonce": 723,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6",
+          "topics": [
+            "0x52d70d4091cdfd42711bc4a0b9ee43a0700201af14119551080201e95fa9eaca",
+            "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+            "0x0000000000000000000000000529a381523266da855dc572b4b48db82f7ae609"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000007a1"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "deploy",
+      "negId": null,
+      "label": "deploy PQSocialRecoveryInheritanceVault",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "tx": "0x7b2b25e459fed9afacd5f8c615a3792e61a08497a3e01ab5f9c4753d474173b9",
+      "block": 60915,
+      "status": 1,
+      "gasUsed": 11234967,
+      "gasLimit": 11575301,
+      "estGas": 11325301,
+      "usedMinusEst": -90334,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 7033089342000000000,
+      "feeXDC": 7.033089342,
+      "calldataBytes": 8029,
+      "calldataStats": {
+        "bytes": 8029,
+        "zeroBytes": 637,
+        "nonzeroBytes": 7392,
+        "tokens": 30205,
+        "eip7623Floor": 323050,
+        "standardCalldataGas": 141820
+      },
+      "txType": "0x2",
+      "txNonce": 724,
+      "contractAddress": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+      "logs": [],
+      "ethCallRevert": null,
+      "name": "PQSocialRecoveryInheritanceVault",
+      "address": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "runtimeBytes": 6682,
+      "initCodeBytes": 8029,
+      "codeHash": "0x54961c566ec7eb885e76426fff37a2b745d3e2f3e74770a49ea740fdabdc451a"
+    },
+    {
+      "track": "setup",
+      "negId": null,
+      "label": "mint 10,000 W26USD to Deployer",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8",
+      "tx": "0x36bac8ef62e43ba8e3b51a591c3eae57fecf0dc2028f61453cf3ff880bb19e1a",
+      "block": 60916,
+      "status": 1,
+      "gasUsed": 238210,
+      "gasLimit": 317458,
+      "estGas": 241268,
+      "usedMinusEst": -3058,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 149119460000000000,
+      "feeXDC": 0.14911946,
+      "calldataBytes": 68,
+      "calldataStats": {
+        "bytes": 68,
+        "zeroBytes": 40,
+        "nonzeroBytes": 28,
+        "tokens": 152,
+        "eip7623Floor": 22520,
+        "standardCalldataGas": 21608
+      },
+      "txType": "0x2",
+      "txNonce": 725,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000002540be400"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "setup",
+      "negId": null,
+      "label": "Deployer approve vault 10,000 W26USD",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8",
+      "tx": "0xfbbe0eba605aeec0139b771bc0bdf8f34bf3e48f01ec1b25ab3168458cad260f",
+      "block": 60918,
+      "status": 1,
+      "gasUsed": 127833,
+      "gasLimit": 188261,
+      "estGas": 128923,
+      "usedMinusEst": -1090,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 80023458000000000,
+      "feeXDC": 0.080023458,
+      "calldataBytes": 68,
+      "calldataStats": {
+        "bytes": 68,
+        "zeroBytes": 40,
+        "nonzeroBytes": 28,
+        "tokens": 152,
+        "eip7623Floor": 22520,
+        "standardCalldataGas": 21608
+      },
+      "txType": "0x2",
+      "txNonce": 726,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000002540be400"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "setup",
+      "negId": null,
+      "label": "depositERC20 10,000 W26USD",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x5c960f2bf1cf0b4da857ee6441a3047337bc6b86555ebfe164594bdf0d3e2540",
+      "block": 60919,
+      "status": 1,
+      "gasUsed": 134731,
+      "gasLimit": 223190,
+      "estGas": 159296,
+      "usedMinusEst": -24565,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 84341606000000000,
+      "feeXDC": 0.084341606,
+      "calldataBytes": 36,
+      "calldataStats": {
+        "bytes": 36,
+        "zeroBytes": 28,
+        "nonzeroBytes": 8,
+        "tokens": 60,
+        "eip7623Floor": 21600,
+        "standardCalldataGas": 21240
+      },
+      "txType": "0x2",
+      "txNonce": 727,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000002540be400"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xab79632de7fe1724598ce2214eaa326d90d48064d2d3397406ecc5769316a5f6",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000002540be400"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "setup",
+      "negId": null,
+      "label": "depositNative 0.05 XDC",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x834642c2d76375ce64974ae05cf62b581db028921b37ac629c8df2094b35574b",
+      "block": 60920,
+      "status": 1,
+      "gasUsed": 22474,
+      "gasLimit": 66230,
+      "estGas": 22809,
+      "usedMinusEst": -335,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 14068724000000000,
+      "feeXDC": 0.014068724,
+      "calldataBytes": 0,
+      "calldataStats": {
+        "bytes": 0,
+        "zeroBytes": 0,
+        "nonzeroBytes": 0,
+        "tokens": 0,
+        "eip7623Floor": 21000,
+        "standardCalldataGas": 21000
+      },
+      "txType": "0x2",
+      "txNonce": 728,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xb5d7700fb0cf415158b8db7cc7c39f0eab16a825c92e221404b4c8bb099b4bbb",
+            "0x000000000000000000000000ca69057ab974c775899f52d66682b386f2bba7a3"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000b1a2bc2ec50000"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "bench_checkin",
+      "negId": null,
+      "label": "checkInWithPQRaw (nonce=0, 1,952 B pk in calldata)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xe5625c9cfdfd22f303866dfb90af2dbd574eeacfbaff4ebd7801b018f9acc38f",
+      "block": 60922,
+      "status": 1,
+      "gasUsed": 365464,
+      "gasLimit": 463565,
+      "estGas": 368318,
+      "usedMinusEst": -2854,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 228780464000000000,
+      "feeXDC": 0.228780464,
+      "calldataBytes": 5476,
+      "calldataStats": {
+        "bytes": 5476,
+        "zeroBytes": 234,
+        "nonzeroBytes": 5242,
+        "tokens": 21202,
+        "eip7623Floor": 233020,
+        "standardCalldataGas": 105808
+      },
+      "txType": "0x2",
+      "txNonce": 80,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x434845434b494e5f524157000000000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004003"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xc9cd9f35e35b2122f35ad1542ce5ccdec4ec47457e47efdfbf39fb866dacab62",
+            "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000edfa"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "bench_checkin",
+      "negId": null,
+      "label": "checkInWithPQSSTORE2 (nonce=1, SSTORE2 pk)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xe5044adff1a083dee822e43fecf358c2caf070b5210975873ce01d58f7bbb746",
+      "block": 60924,
+      "status": 1,
+      "gasUsed": 238488,
+      "gasLimit": 316402,
+      "estGas": 240350,
+      "usedMinusEst": -1862,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 149293488000000000,
+      "feeXDC": 0.149293488,
+      "calldataBytes": 3492,
+      "calldataStats": {
+        "bytes": 3492,
+        "zeroBytes": 173,
+        "nonzeroBytes": 3319,
+        "tokens": 13449,
+        "eip7623Floor": 155490,
+        "standardCalldataGas": 74796
+      },
+      "txType": "0x2",
+      "txNonce": 81,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x434845434b494e5f5353544f5245320000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004004"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xc9cd9f35e35b2122f35ad1542ce5ccdec4ec47457e47efdfbf39fb866dacab62",
+            "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+            "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000edfc"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "negative",
+      "negId": "NEG8",
+      "label": "NEG8: checkInWithPQSSTORE2 expired deadline",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x2af556c9088e1fa30dfefb4d304d4f580a4b40316adbd1399c896ff802aa8890",
+      "block": 60926,
+      "status": 0,
+      "gasUsed": 238488,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x1ab7da6b",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 149293488000000000,
+      "feeXDC": 0.149293488,
+      "calldataBytes": 3492,
+      "calldataStats": {
+        "bytes": 3492,
+        "zeroBytes": 180,
+        "nonzeroBytes": 3312,
+        "tokens": 13428,
+        "eip7623Floor": 155280,
+        "standardCalldataGas": 74712
+      },
+      "txType": "0x2",
+      "txNonce": 82,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x1ab7da6b",
+        "error": "DeadlineExpired()",
+        "rawData": "0x1ab7da6b",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "negId": "NEG9",
+      "label": "NEG9: checkInWithPQSSTORE2 unregistered keyId",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xf55035cb7930a9b92fdc2ffc3e9fc374f0cf62a0a01c6ffb00b9a6439080769f",
+      "block": 60927,
+      "status": 0,
+      "gasUsed": 238488,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x815589fb",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 149293488000000000,
+      "feeXDC": 0.149293488,
+      "calldataBytes": 3492,
+      "calldataStats": {
+        "bytes": 3492,
+        "zeroBytes": 173,
+        "nonzeroBytes": 3319,
+        "tokens": 13449,
+        "eip7623Floor": 155490,
+        "standardCalldataGas": 74796
+      },
+      "txType": "0x2",
+      "txNonce": 83,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x815589fb",
+        "error": "KeyNotRegistered()",
+        "rawData": "0x815589fb",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "workflow_withdraw",
+      "negId": null,
+      "label": "withdrawWithPQSSTORE2 (1,000 W26USD + 0.01 XDC, 5 W26USD fee)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x3a325b3267ab53b6f0ac4acc0f7cc7b4aacb707474c919acc8ac736e249e8514",
+      "block": 60929,
+      "status": 1,
+      "gasUsed": 570209,
+      "gasLimit": 702287,
+      "estGas": 575902,
+      "usedMinusEst": -5693,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 356950834000000000,
+      "feeXDC": 0.356950834,
+      "calldataBytes": 3620,
+      "calldataStats": {
+        "bytes": 3620,
+        "zeroBytes": 285,
+        "nonzeroBytes": 3335,
+        "tokens": 13625,
+        "eip7623Floor": 157250,
+        "standardCalldataGas": 75500
+      },
+      "txType": "0x2",
+      "txNonce": 84,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x57495448445241575f5353544f52453200000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004003"
+        },
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06",
+            "0x00000000000000000000000019f801c2906924582e8d03772914f7f2bcfadb7f"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000003b9aca00"
+        },
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000004c4b40"
+        },
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06",
+            "0x00000000000000000000000019f801c2906924582e8d03772914f7f2bcfadb7f"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000002386f26fc10000"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x2b986a5a4fff8caa82247d2677f1302398d4a6a6539dfdd3ca5b04ac2e4a6d44",
+            "0x00000000000000000000000019f801c2906924582e8d03772914f7f2bcfadb7f",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000003b9aca00000000000000000000000000000000000000000000000000002386f26fc1000000000000000000000000000000000000000000000000000000000000004c4b40"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "negative",
+      "negId": "NEG1",
+      "label": "NEG1: duplicate guardian (0,0) in 2-of-3 recovery",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x57b4581e2975fc0e75d2e2909aaddd1101358e61564c32e27d59d9d8e06d9b7c",
+      "block": 60931,
+      "status": 0,
+      "gasUsed": 459672,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x6f3bdabb",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 287754672000000000,
+      "feeXDC": 0.287754672,
+      "calldataBytes": 6948,
+      "calldataStats": {
+        "bytes": 6948,
+        "zeroBytes": 350,
+        "nonzeroBytes": 6598,
+        "tokens": 26742,
+        "eip7623Floor": 288420,
+        "standardCalldataGas": 127968
+      },
+      "txType": "0x2",
+      "txNonce": 85,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x6f3bdabb",
+        "error": "DuplicateGuardian()",
+        "rawData": "0x6f3bdabb",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "negId": "NEG2",
+      "label": "NEG2: forged ML-DSA-65 sig on Guardian 2",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xf1a911290bb68297dac07f0779495c11700300a36a0f0fcefd8dca6fe1370d01",
+      "block": 60933,
+      "status": 0,
+      "gasUsed": 459672,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x01dd6720",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 287754672000000000,
+      "feeXDC": 0.287754672,
+      "calldataBytes": 6948,
+      "calldataStats": {
+        "bytes": 6948,
+        "zeroBytes": 353,
+        "nonzeroBytes": 6595,
+        "tokens": 26733,
+        "eip7623Floor": 288330,
+        "standardCalldataGas": 127932
+      },
+      "txType": "0x2",
+      "txNonce": 86,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "rawData": "0x01dd6720",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "workflow_recovery_veto",
+      "negId": null,
+      "label": "initiateRecoveryWith2of3SSTORE2 (G1+G2, nonce=0)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xd5d1bfaac656eea006f14edb8dc02be94a899db569e8fa9e3c6cb2ad24ea8901",
+      "block": 60934,
+      "status": 1,
+      "gasUsed": 745773,
+      "gasLimit": 905787,
+      "estGas": 752859,
+      "usedMinusEst": -7086,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 466853898000000000,
+      "feeXDC": 0.466853898,
+      "calldataBytes": 6948,
+      "calldataStats": {
+        "bytes": 6948,
+        "zeroBytes": 353,
+        "nonzeroBytes": 6595,
+        "tokens": 26733,
+        "eip7623Floor": 288330,
+        "standardCalldataGas": 127932
+      },
+      "txType": "0x2",
+      "txNonce": 87,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x5245434f564552595f4731000000000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004004"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x5245434f564552595f4732000000000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004006"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x4c5e870b5fa34eed051bf9cadff73e9e9e5b3243fc4215ab9fdf9f55f697b13c",
+            "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+            "0x0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000ee12000000000000000000000000000000000000000000000000000000000000800a"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "negative",
+      "negId": "NEG3",
+      "label": "NEG3: premature finalizeRecovery during challenge window",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xff3658976d78b80510c893b33c7e6d5f8d07b09bbaeb496b499fdbc40ff29cc7",
+      "block": 60936,
+      "status": 0,
+      "gasUsed": 19963,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x90109168",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 12496838000000000,
+      "feeXDC": 0.012496838,
+      "calldataBytes": 4,
+      "calldataStats": {
+        "bytes": 4,
+        "zeroBytes": 0,
+        "nonzeroBytes": 4,
+        "tokens": 16,
+        "eip7623Floor": 21160,
+        "standardCalldataGas": 21064
+      },
+      "txType": "0x2",
+      "txNonce": 88,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x90109168",
+        "error": "ChallengeWindowActive()",
+        "rawData": "0x90109168",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "negId": "NEG4",
+      "label": "NEG4: forged SLH-DSA-128s owner veto",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x0582e61533fae233f6e4cf07b711e5539958b69552b04d8727ef2a2449551fc8",
+      "block": 60938,
+      "status": 0,
+      "gasUsed": 533400,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x66ca1c58",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 333908400000000000,
+      "feeXDC": 0.3339084,
+      "calldataBytes": 8100,
+      "calldataStats": {
+        "bytes": 8100,
+        "zeroBytes": 227,
+        "nonzeroBytes": 7873,
+        "tokens": 31719,
+        "eip7623Floor": 338190,
+        "standardCalldataGas": 147876
+      },
+      "txType": "0x2",
+      "txNonce": 89,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x66ca1c58",
+        "error": "InvalidSLHDSASignature()",
+        "rawData": "0x66ca1c58",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "workflow_recovery_veto",
+      "negId": null,
+      "label": "vetoRecoveryWithSLHDSA (0x0115 owner veto, nonce=0)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xb5b8ad3fb7aa7db5f963bd2c20e49061fb8f14db97c4c8c2a2f2b23e50116b35",
+      "block": 60939,
+      "status": 1,
+      "gasUsed": 533400,
+      "gasLimit": 658200,
+      "estGas": 537566,
+      "usedMinusEst": -4166,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 333908400000000000,
+      "feeXDC": 0.3339084,
+      "calldataBytes": 8100,
+      "calldataStats": {
+        "bytes": 8100,
+        "zeroBytes": 227,
+        "nonzeroBytes": 7873,
+        "tokens": 31719,
+        "eip7623Floor": 338190,
+        "standardCalldataGas": 147876
+      },
+      "txType": "0x2",
+      "txNonce": 90,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x5645544f5f534c48445341000000000000000000000000000000000000000000"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000ebe3"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xb0bfaf8657d7323063a8b503c96455258b20b1175eeb4fcbf57c450d8b757f4e",
+            "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+            "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000ee0b000000000000000000000000000000000000000000000000000000000000ebe3"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "negative",
+      "negId": "NEG5",
+      "label": "NEG5: replay vetoed recovery initiation nonce=0",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xb14bf849b1e5721ab8a3bb9b5e51bcc856b17e624bcbc77840f1e37d9236f7c9",
+      "block": 60940,
+      "status": 0,
+      "gasUsed": 459672,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x756688fe",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 287754672000000000,
+      "feeXDC": 0.287754672,
+      "calldataBytes": 6948,
+      "calldataStats": {
+        "bytes": 6948,
+        "zeroBytes": 353,
+        "nonzeroBytes": 6595,
+        "tokens": 26733,
+        "eip7623Floor": 288330,
+        "standardCalldataGas": 127932
+      },
+      "txType": "0x2",
+      "txNonce": 91,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x756688fe",
+        "error": "InvalidNonce()",
+        "rawData": "0x756688fe",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "workflow_recovery_finalize",
+      "negId": null,
+      "label": "initiateRecoveryWith2of3SSTORE2 (G1+G3, nonce=1)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xa5c575809f6e58835d7872a7acde7de0f09ae6d09d2a1d87165029d4350c93ff",
+      "block": 60942,
+      "status": 1,
+      "gasUsed": 648117,
+      "gasLimit": 792592,
+      "estGas": 654428,
+      "usedMinusEst": -6311,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 405721242000000000,
+      "feeXDC": 0.405721242,
+      "calldataBytes": 6948,
+      "calldataStats": {
+        "bytes": 6948,
+        "zeroBytes": 331,
+        "nonzeroBytes": 6617,
+        "tokens": 26799,
+        "eip7623Floor": 288990,
+        "standardCalldataGas": 128196
+      },
+      "txType": "0x2",
+      "txNonce": 92,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x5245434f564552595f4731000000000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004004"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x5245434f564552595f4732000000000000000000000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004006"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x4c5e870b5fa34eed051bf9cadff73e9e9e5b3243fc4215ab9fdf9f55f697b13c",
+            "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+            "0x0000000000000000000000000000000000000000000000000000000000000001"
+          ],
+          "data": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000ee1a000000000000000000000000000000000000000000000000000000000000800a"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "workflow_recovery_finalize",
+      "negId": null,
+      "label": "finalizeRecovery (in-place ownerKeyId rotation)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x5ed1362528ac92d6d01cf7a16f0b93c792f6b91beeb2a231c8fc2c9776f8a5c0",
+      "block": 60956,
+      "status": 1,
+      "gasUsed": 72460,
+      "gasLimit": 145353,
+      "estGas": 91612,
+      "usedMinusEst": -19152,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 45359960000000000,
+      "feeXDC": 0.04535996,
+      "calldataBytes": 4,
+      "calldataStats": {
+        "bytes": 4,
+        "zeroBytes": 0,
+        "nonzeroBytes": 4,
+        "tokens": 16,
+        "eip7623Floor": 21160,
+        "standardCalldataGas": 21064
+      },
+      "txType": "0x2",
+      "txNonce": 93,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0xed807eca56a7ffea9404e618c9d9799d5da9a9bb8ddc40ae23d6de07b965386c",
+            "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+            "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000000000ee1c"
+        }
+      ],
+      "ethCallRevert": null
+    },
+    {
+      "track": "negative",
+      "negId": "NEG6",
+      "label": "NEG6: premature claimInheritanceWithPQSSTORE2 while owner active",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xd9d229b9f1c9f19744ad6ec770630eab8079277acece968a792053713c1339b4",
+      "block": 60958,
+      "status": 0,
+      "gasUsed": 240536,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0x0bffac56",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 150575536000000000,
+      "feeXDC": 0.150575536,
+      "calldataBytes": 3524,
+      "calldataStats": {
+        "bytes": 3524,
+        "zeroBytes": 186,
+        "nonzeroBytes": 3338,
+        "tokens": 13538,
+        "eip7623Floor": 156380,
+        "standardCalldataGas": 75152
+      },
+      "txType": "0x2",
+      "txNonce": 94,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0x0bffac56",
+        "error": "OwnerStillActive()",
+        "rawData": "0x0bffac56",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "negative",
+      "negId": "NEG7",
+      "label": "NEG7: non-heir key calling claimInheritanceWithPQSSTORE2",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x886ab26b720236ff5dcf165c82f82ec039d8ebd4dfa4c4e8496e67abccd35d9d",
+      "block": 60972,
+      "status": 0,
+      "gasUsed": 240536,
+      "gasLimit": 1500000,
+      "estGas": null,
+      "usedMinusEst": null,
+      "estError": {
+        "code": 3,
+        "data": "0xb5472f3d",
+        "message": "execution reverted"
+      },
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 150575536000000000,
+      "feeXDC": 0.150575536,
+      "calldataBytes": 3524,
+      "calldataStats": {
+        "bytes": 3524,
+        "zeroBytes": 178,
+        "nonzeroBytes": 3346,
+        "tokens": 13562,
+        "eip7623Floor": 156620,
+        "standardCalldataGas": 75248
+      },
+      "txType": "0x2",
+      "txNonce": 95,
+      "contractAddress": null,
+      "logs": [],
+      "ethCallRevert": {
+        "selector": "0xb5472f3d",
+        "error": "InvalidHeirKey()",
+        "rawData": "0xb5472f3d",
+        "message": "execution reverted"
+      }
+    },
+    {
+      "track": "workflow_inheritance",
+      "negId": null,
+      "label": "claimInheritanceWithPQSSTORE2 (sweeps 8,995 W26USD + 0.04 XDC)",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0xa32820edc939f1464b85c872aa4687cd8249d28bd86aa0a93e1be94f53383363",
+      "block": 60974,
+      "status": 1,
+      "gasUsed": 650700,
+      "gasLimit": 802371,
+      "estGas": 662932,
+      "usedMinusEst": -12232,
+      "estError": null,
+      "effectiveGasPrice": 626000000000,
+      "feeWei": 407338200000000000,
+      "feeXDC": 0.4073382,
+      "calldataBytes": 3524,
+      "calldataStats": {
+        "bytes": 3524,
+        "zeroBytes": 186,
+        "nonzeroBytes": 3338,
+        "tokens": 13538,
+        "eip7623Floor": 156380,
+        "standardCalldataGas": 75152
+      },
+      "txType": "0x2",
+      "txNonce": 96,
+      "contractAddress": null,
+      "logs": [
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x221f0f580cfcc790b029328aa24f41a8d47e725d9a1339634f1177caacf0f179",
+            "0x494e4845524954414e43455f5353544f52453200000000000000000000000000"
+          ],
+          "data": "0x0000000000000000000000000000000000000000000000000000000000004004"
+        },
+        {
+          "address": "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06",
+            "0x000000000000000000000000fe96ae814476c53c01da68dccae1ab295b09a32a"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000021824cec0"
+        },
+        {
+          "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+          "topics": [
+            "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+            "0x000000000000000000000000a88fd8ad295bd898e56dbfdc23e03054db726d06",
+            "0x000000000000000000000000fe96ae814476c53c01da68dccae1ab295b09a32a"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000008e1bc9bf040000"
+        },
+        {
+          "address": "0xa88fd8ad295bd898e56dbfdc23e03054db726d06",
+          "topics": [
+            "0x8b6ed70bfb1e913ec574cd149a156b5100c94045840a1b8c0c155d65b8d29eb5",
+            "0x90642d9a86215f1c4307d91336f58131a6e81a536fea6327dc82521708c24910",
+            "0x000000000000000000000000fe96ae814476c53c01da68dccae1ab295b09a32a",
+            "0x00000000000000000000000093364d720116b3bb9528276143c9858e5590fede"
+          ],
+          "data": "0x000000000000000000000000000000000000000000000000000000021824cec0000000000000000000000000000000000000000000000000008e1bc9bf0400000000000000000000000000000000000000000000000000000000000000004004"
+        }
+      ],
+      "ethCallRevert": null
+    }
+  ],
+  "creates": [
+    {
+      "name": "Wave26Token",
+      "address": "0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8",
+      "tx": "0xcf49abdfc0a85fb2931cc3e1d147b4f7b4fcc64e0b8e60db32e04ee1dd48d0e3",
+      "block": 60902,
+      "runtimeBytes": 1498,
+      "initCodeBytes": 1544,
+      "codeHash": "0xb693444a9918a42ffd3d69c8d5db6abc5be8017c4803a4c6a6c7308f6cfbd0a5",
+      "gasUsed": 2523836,
+      "estGas": 2545034,
+      "usedMinusEst": -21198,
+      "label": "deploy Wave26Token"
+    },
+    {
+      "name": "SSTORE2PQKeyRegistry",
+      "address": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+      "tx": "0x1357297682e73a43f5f3c1aa488e88882f19b564331f075fd73a39d8e21c2c66",
+      "block": 60903,
+      "runtimeBytes": 1000,
+      "initCodeBytes": 1026,
+      "codeHash": "0xb4ecc4ce9fbd5acb973602c9375e9bafc67315e37e14dab918b02e8311d1fd34",
+      "gasUsed": 1754225,
+      "estGas": 1769315,
+      "usedMinusEst": -15090,
+      "label": "deploy SSTORE2PQKeyRegistry"
+    },
+    {
+      "name": "PQSocialRecoveryInheritanceVault",
+      "address": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06",
+      "tx": "0x7b2b25e459fed9afacd5f8c615a3792e61a08497a3e01ab5f9c4753d474173b9",
+      "block": 60915,
+      "runtimeBytes": 6682,
+      "initCodeBytes": 8029,
+      "codeHash": "0x54961c566ec7eb885e76426fff37a2b745d3e2f3e74770a49ea740fdabdc451a",
+      "gasUsed": 11234967,
+      "estGas": 11325301,
+      "usedMinusEst": -90334,
+      "label": "deploy PQSocialRecoveryInheritanceVault"
+    }
+  ],
+  "sstore2Keys": {
+    "owner": {
+      "keyId": "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+      "pointer": "0xaAc102F14550DD49bA60CB1B3736F5cAB44FD2e1",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0x3152caebb031b75ee3c9d2636ee0173996871f101242996135ed682c27c020c5",
+      "block": 60904,
+      "gasUsed": 3345617,
+      "estGas": 3373337,
+      "usedMinusEst": -27720,
+      "calldataBytes": 2020
+    },
+    "guardian1": {
+      "keyId": "0x9cf77d4b514114baf881903f751864ca0a788287ab2a77e0e124bc734f8b92a4",
+      "pointer": "0x8832419A3697aE297885b6cD258b2dfBaAcd493d",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0x0525c95d97a9c32510664d40c74bda2607e037dd102854adbfbfac5e013b62b3",
+      "block": 60906,
+      "gasUsed": 3345533,
+      "estGas": 3373252,
+      "usedMinusEst": -27719,
+      "calldataBytes": 2020
+    },
+    "guardian2": {
+      "keyId": "0x8057f2ecc79b73054a694852e411a02a36ca0fd862ca725b5b6ac7ab8cd0e5f7",
+      "pointer": "0xA9F907cEE40276F693E3c6330782a4A8C4fD587e",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0x30d016ba0d1c8876e5d4e473649324e880b7843bb8afffdc2f546acaf978a3d9",
+      "block": 60908,
+      "gasUsed": 3345521,
+      "estGas": 3373240,
+      "usedMinusEst": -27719,
+      "calldataBytes": 2020
+    },
+    "guardian3": {
+      "keyId": "0x05db2c6d9064434a7864282041575affb48431486864ff21b1246ef9c0e9a15d",
+      "pointer": "0x4D3a086Bc618e57F0E5A89f6A3c56D695F3f3025",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0x8f6f31d6034907af6ce965b50fa090b0da0aec72e1920bad98cdfbb348c5ffdc",
+      "block": 60910,
+      "gasUsed": 3345581,
+      "estGas": 3373300,
+      "usedMinusEst": -27719,
+      "calldataBytes": 2020
+    },
+    "heir": {
+      "keyId": "0x90642d9a86215f1c4307d91336f58131a6e81a536fea6327dc82521708c24910",
+      "pointer": "0xB77D5EDA4b32A8e711f0DD3508123B95f21119C7",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0xd876883471900f7e16a0200875c7010afadbad5ff7859033522bd236774fcf08",
+      "block": 60911,
+      "gasUsed": 3345521,
+      "estGas": 3373240,
+      "usedMinusEst": -27719,
+      "calldataBytes": 2020
+    },
+    "ownerNew": {
+      "keyId": "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+      "pointer": "0x0529a381523266DA855Dc572b4b48dB82f7aE609",
+      "runtimeBytes": 1953,
+      "stopPrefix": "0x00",
+      "tx": "0x4fc5e99f50ed51dc2a49e0c625da4739548c5006b92347cc2e4266b5a9da7061",
+      "block": 60913,
+      "gasUsed": 3345569,
+      "estGas": 3373288,
+      "usedMinusEst": -27719,
+      "calldataBytes": 2020
+    }
+  },
+  "meta": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "clientVersion": "xone/v05-rpc-0/v0.2.21-6bbf2879-20122026/linux-x86_64/rustc1.100.1",
+    "pqMigrationStage": {
+      "block": "0xede4",
+      "chainId": "0x13bb",
+      "stage": "stage4PurePq",
+      "stage1Block": "0x78",
+      "stage2Block": "0x12c",
+      "stage3Block": "0x1e0",
+      "stageIndex": "0x4"
+    },
+    "pqPrecompiles": [
+      {
+        "address": "0x0000000000000000000000000000000000000101",
+        "algId": "0x0",
+        "baseGas": "0x0",
+        "gasIsPlaceholder": true,
+        "input": "abi.encode(uint256 schemeId, bytes publicKey, bytes message, bytes signature)",
+        "name": "PQ_VERIFY",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x0",
+        "signatureBytes": "0x0"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000113",
+        "algId": "0x2",
+        "baseGas": "0x3e80",
+        "gasIsPlaceholder": true,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_MLDSA65",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x7a0",
+        "signatureBytes": "0xced"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000115",
+        "algId": "0x4",
+        "baseGas": "0xea60",
+        "gasIsPlaceholder": true,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_SLHDSA_SHA2_128S",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x20",
+        "signatureBytes": "0x1eb0"
+      }
+    ],
+    "startBlock": 60900,
+    "deployer": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "relayer": "0x93364D720116B3bb9528276143C9858E5590fede",
+    "withdrawDest": "0x19F801c2906924582e8d03772914F7f2bcFAdb7F",
+    "heirDest": "0xfe96ae814476c53c01Da68DCcAE1aB295B09A32a",
+    "challengeWindowBlocks": 12,
+    "inactivityWindowBlocks": 15,
+    "ownerSlhPubkeyHash": "0x0971771d4a32a184e5c902ae408f40753b52b9d81c36f7ead4e9833024b6f819",
+    "keyIds": {
+      "owner": "0x74576a6f160d2a907af9530390206018b4029295eee4bf122f6c82a75b0a8652",
+      "ownerNew": "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+      "guardian1": "0x9cf77d4b514114baf881903f751864ca0a788287ab2a77e0e124bc734f8b92a4",
+      "guardian2": "0x8057f2ecc79b73054a694852e411a02a36ca0fd862ca725b5b6ac7ab8cd0e5f7",
+      "guardian3": "0x05db2c6d9064434a7864282041575affb48431486864ff21b1246ef9c0e9a15d",
+      "heir": "0x90642d9a86215f1c4307d91336f58131a6e81a536fea6327dc82521708c24910"
+    },
+    "endBlock": 60975
+  },
+  "contracts": {
+    "Wave26Token": "0x967ad6B4b2294A93e1Df03dA8Ea4AafcBDd879B8",
+    "SSTORE2PQKeyRegistry": "0x93930F7bb8097b328c06fe668DC5465C7CACc9C6",
+    "PQSocialRecoveryInheritanceVault": "0xa88FD8ad295Bd898e56dbfDC23E03054db726d06"
+  },
+  "benchmarks": {
+    "checkInRaw": {
+      "tx": "0xe5625c9cfdfd22f303866dfb90af2dbd574eeacfbaff4ebd7801b018f9acc38f",
+      "block": 60922,
+      "gasUsed": 365464,
+      "calldataBytes": 5476,
+      "verifyGas0113": 16387
+    },
+    "checkInSstore2": {
+      "tx": "0xe5044adff1a083dee822e43fecf358c2caf070b5210975873ce01d58f7bbb746",
+      "block": 60924,
+      "gasUsed": 238488,
+      "calldataBytes": 3492,
+      "verifyGas0113": 16388
+    },
+    "checkInSstore2Savings": {
+      "gasSavedVsRaw": 126976,
+      "calldataSavedBytesVsRaw": 1984
+    },
+    "withdrawSstore2": {
+      "tx": "0x3a325b3267ab53b6f0ac4acc0f7cc7b4aacb707474c919acc8ac736e249e8514",
+      "block": 60929,
+      "gasUsed": 570209,
+      "calldataBytes": 3620,
+      "verifyGas0113": 16387
+    },
+    "recoveryInitVetoed": {
+      "tx": "0xd5d1bfaac656eea006f14edb8dc02be94a899db569e8fa9e3c6cb2ad24ea8901",
+      "block": 60934,
+      "gasUsed": 745773,
+      "calldataBytes": 6948,
+      "verifyGas0113Each": [
+        16388,
+        16390
+      ],
+      "pubkeyCalldataSavedBytes": 3904
+    },
+    "vetoSlhDsa": {
+      "tx": "0xb5b8ad3fb7aa7db5f963bd2c20e49061fb8f14db97c4c8c2a2f2b23e50116b35",
+      "block": 60939,
+      "gasUsed": 533400,
+      "calldataBytes": 8100,
+      "verifyGas0115": 60387
+    },
+    "recoveryInitFinalized": {
+      "tx": "0xa5c575809f6e58835d7872a7acde7de0f09ae6d09d2a1d87165029d4350c93ff",
+      "block": 60942,
+      "gasUsed": 648117,
+      "calldataBytes": 6948,
+      "verifyGas0113Each": [
+        16388,
+        16390
+      ],
+      "pubkeyCalldataSavedBytes": 3904
+    },
+    "finalizeRecovery": {
+      "tx": "0x5ed1362528ac92d6d01cf7a16f0b93c792f6b91beeb2a231c8fc2c9776f8a5c0",
+      "block": 60956,
+      "gasUsed": 72460,
+      "calldataBytes": 4
+    },
+    "claimInheritanceSstore2": {
+      "tx": "0xa32820edc939f1464b85c872aa4687cd8249d28bd86aa0a93e1be94f53383363",
+      "block": 60974,
+      "gasUsed": 650700,
+      "calldataBytes": 3524,
+      "verifyGas0113": 16388
+    }
+  },
+  "finalState": {
+    "ownerKeyId": "0x932f6aee8a98578e35c187cc060143f620965c0f2358fd7370c504f352ec9cb5",
+    "ownerNonce": 3,
+    "recoveryNonce": 2,
+    "vetoNonce": 1,
+    "inheritanceNonce": 1,
+    "lastHeartbeatBlock": 60956,
+    "inherited": 1,
+    "vaultTokenBalance": 0,
+    "vaultNativeBalance": 0,
+    "withdrawDestTokenBalance": 1000000000,
+    "withdrawDestNativeBalance": 10000000000000000,
+    "relayerTokenBalance": 5000000,
+    "heirDestTokenBalance": 8995000000,
+    "heirDestNativeBalance": 40000000000000000
+  }
+}

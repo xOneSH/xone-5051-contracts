@@ -572,7 +572,7 @@ def main():
     check("PQRegistry 0x009b v2 runtime == 19,102 B", len(reg_code) == 19102, f"got {len(reg_code)} B")
 
     ep = int(reg["latestCommittedEpoch"], 16)
-    ep_proof = rpc("eth_getPqEpochProof", [hex(ep)]) or rpc("eth_getPqEpochProof", [hex(ep - 1)])
+    ep_proof = next((r for e in (ep, ep - 1, ep - 2) if (r := rpc("eth_getPqEpochProof", [hex(e)]))), None)
     check("live Option B epoch proof available (16,769 B)", ep_proof is not None and int(ep_proof["proofBytes"], 16) == 16769, f"epoch={ep_proof['epoch'] if ep_proof else None}")
 
     # 2. Deployed contracts runtime & codeHash

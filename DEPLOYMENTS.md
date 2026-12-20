@@ -424,3 +424,18 @@ Manifest: [`deployments/wave23.json`](deployments/wave23.json)
 | SSTORE2 ML-DSA-65 pubkey data contract | `0xfbaca47d7bfDD3d46c30B5B1Fc86Ac28632Ca64b` | `0x95e1f6f4fcda32bc8f1c382020971243e29770b784ce8b7d28f6de637e1a7e92` | 50207 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) read with `EXTCODECOPY` | [`contracts/wave23/Wave23.sol`](contracts/wave23/Wave23.sol) |
 
 **Total contract addresses documented: 200** (plus the accounts referenced by the Hegota probe).
+
+## Wave 24: crypto-agile post-quantum verifier registry and mempool-safe commit-reveal emergency sweep
+
+Manifest: [`deployments/wave24.json`](deployments/wave24.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W24USD` | `0xCbC217Cc980d0C1dE9b96198d0eE2EBC2Ba191b8` | `0x1793e09359e899dec432ed3a78b1e934ae38c0f0e13238f27e4d51e6f507a56b` | 53883 | ERC-20 vault token W24USD (6 decimals) minted to the commit-reveal vault | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+| `MLDSA65Adapter` | `0x5c1975cb48461b841B37d78505FA9343Cc8e9EcD` | `0x55149750e9155184cd5113274b9d73f382c759c71e4ab826985a564405338377` | 53884 | Scheme 1 adapter verifying ML-DSA-65 (`0x0113`) signatures | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+| `SLHDSA128sAdapter` | `0x97e2C68eBbF368115C3fC240c5D7ef0AB818820a` | `0x6c3152746d99e9d5e657fd600249e5892fecec71b60604d9f89fc9375c5139fb` | 53886 | Scheme 2 adapter verifying SLH-DSA-SHA2-128s (`0x0115`) signatures | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+| `HybridDualPQAdapter` | `0x14662fC57dBdc0D5D3560d73c2bF7c4218C16E04` | `0x07fb59dcc502268d5b09e1ecb2caf4e9199d1a1de5950e70f94436a4bd475cf9` | 53888 | Scheme 3 adapter: hybrid dual-PQ, atomic AND of ML-DSA-65 (`0x0113`) and SLH-DSA-SHA2-128s (`0x0115`) | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+| `PQVerifierRegistry` | `0xc117Da9566e81E20f9F92F3762BF406601c840D5` | `0x31ed86f085ded16603019bfda55540f24ca3e359093d35258b2486cfc8123662` | 53890 | Crypto-agile registry mapping `schemeId` to an adapter, with `registerScheme` and `deprecateScheme` | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+| `PQCommitRevealVault` | `0x1B83ce0b191DD6C5e1F52C4039577089b98Dd9f6` | `0xed4e8e6fc893525f15d86e2755820e874c816cb086c0b4e5d5db900cac6a6f03` | 53896 | Commit-reveal emergency sweep vault with in-place scheme rotation `1 -> 3 -> 2` | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
+
+**Total contract addresses documented: 206** (plus the accounts referenced by the Hegota probe).

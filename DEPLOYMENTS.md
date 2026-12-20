@@ -439,3 +439,17 @@ Manifest: [`deployments/wave24.json`](deployments/wave24.json)
 | `PQCommitRevealVault` | `0x1B83ce0b191DD6C5e1F52C4039577089b98Dd9f6` | `0xed4e8e6fc893525f15d86e2755820e874c816cb086c0b4e5d5db900cac6a6f03` | 53896 | Commit-reveal emergency sweep vault with in-place scheme rotation `1 -> 3 -> 2` | [`contracts/wave24/Wave24.sol`](contracts/wave24/Wave24.sol) |
 
 **Total contract addresses documented: 206** (plus the accounts referenced by the Hegota probe).
+
+## Wave 25: quantum circuit breaker and PQ-only escape hatch for an ERC-4626 yield vault
+
+Manifest: [`deployments/wave25.json`](deployments/wave25.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `Wave25Asset` (`W25USD`) | `0x94Ff86443FD7A3f10f9FbB1A3872E2a62fc788E9` | `0x28102dd417eff082adf26ba2faa2f371d07efc05d033cae1cbd842cfdcff7551` | 57053 | ERC-20 vault asset W25USD (6 decimals) | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
+| `SSTORE2PQKeyRegistry` | `0x997BB33883457DA1EB41a0B4728725E2E19eA2b6` | `0x4edb9ba906e9ad9a059ac8dbf38a225af3dec998c1951ea21d60f98a6332920b` | 57055 | SSTORE2 registry storing each user's 1,952 B ML-DSA-65 (`0x0113`) public key once as contract code | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
+| `QuantumCircuitBreaker` | `0xED0775204701Ff6C80563397C4c7A40ceAfeBAd5` | `0x8dc8a111a09d65a9f1ae554a41cbcdd58b04d9a969f3e92f13117d10b012dd18` | 57057 | Mode controller (`NORMAL` / `PQ_ONLY_EMERGENCY`) driven by a hash-based `0x0115` SLH-DSA-SHA2-128s guardian | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
+| `PQCircuitBreakerERC4626` | `0xFde127849003FcfbcF08d1EB1735EcbDd4B40160` | `0x0547c747fec7c8eb1f9f7d564025663377f5e91b1a531ee2438bb956c9fec5b3` | 57059 | ERC-4626 yield vault with classical entrypoints frozen in emergency and a `redeemWithPQSSTORE2` PQ escape hatch | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract | `0x030b2bf880C212a48F0734a8480C4a8786a18e27` | `0x3a8ca50ed1203a76280e71dd67d22c47a6e1ace8dc10e6b972f86c1eaba14705` | 57085 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave25/Wave25.sol`](contracts/wave25/Wave25.sol) |
+
+**Total contract addresses documented: 211** (plus the accounts referenced by the Hegota probe).

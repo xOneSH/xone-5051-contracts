@@ -368,7 +368,7 @@ Manifest: [`deployments/wave19.json`](deployments/wave19.json)
 | `PQProgrammableWallet` | `0x435D0d71b092BdDc31c1281224f46405A2c43b95` | `0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e` | 35762 | Track 1: in-place authority rotation ECDSA -> ML-DSA-65 (0x0113) -> SLH-DSA-SHA2-128s (0x0115) with preserved allowances | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 | `PQ3of5Multisig` | `0x615af6b122E8450c100c96912F8fff2F61C0339F` | `0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057` | 35822 | Track 2: single-transaction 3-of-5 ML-DSA-65 multisig, inline public keys vs 4-byte (uint32) public-key registry | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 
-**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 196** (plus the accounts referenced by the Hegota probe).
 
 
 ## Wave 20: ML-DSA-65 spending-policy vault and unidirectional ML-DSA-65 payment channel
@@ -381,7 +381,7 @@ Manifest: [`deployments/wave20.json`](deployments/wave20.json)
 | `PQAgentPaymentVault` | `0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f` | `0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05` | 39381 | Track 1: ML-DSA-65 spending-policy vault with merchant allowlist, per-payment cap, epoch cap, deadlines, nonce replay protection, owner freeze and key rotation | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
 | `PQPaymentChannel` | `0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d` | `0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79` | 39436 | Track 2: unidirectional ML-DSA-65 payment channel settling cumulative off-chain vouchers on-chain | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
 
-**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 196** (plus the accounts referenced by the Hegota probe).
 
 
 ## Wave 21: post-quantum protocol admin guard (UUPS upgrade, mint and treasury sweep)
@@ -396,4 +396,18 @@ Manifest: [`deployments/wave21.json`](deployments/wave21.json)
 | `ProtocolImplV2` | `0x8c35D299D6702EC809F236B8A70f83B61951D06B` | `0x1d7aab4daaa097cb59bdebeb3987be3067cd5e83d20dca71518dab46110f114c` | 42815 | UUPS-style logic contract V2 (version 2) behind the EIP-1967 proxy; upgradeTo callable only by the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
 | `PQGuardedProxy` | `0x2a32e878a49ce74A82396A90153805f1982E2EF4` | `0x5efb031b4de0732cfe2424771b515c68d85f88a79cc29483e251efd4b0423b88` | 42817 | Minimal EIP-1967 proxy whose upgrades are reachable only through the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
 
-**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 196** (plus the accounts referenced by the Hegota probe).
+
+
+## Wave 22: post-quantum pull oracle, atomic DeFi liquidation and SLH-DSA-SHA2-128s circuit-breaker
+
+Manifest: [`deployments/wave22.json`](deployments/wave22.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W22Collateral` | `0x47970628438b0225a81De2EC84ea3A4099c1FbFC` | `0x46f8b8fd820e9f194d51e8e8e6edb819a7ec29dcc4823bc252159feb3ab03dd2` | 46469 | ERC-20 collateral token W22C (18 decimals) for the Wave 22 lending market | [`contracts/wave22/Wave22.sol`](contracts/wave22/Wave22.sol) |
+| `W22Debt` | `0xCb713AA4bc9881d140A145f9FD294389646166b3` | `0x994f7ca6d149291b4763b63c0068afa4770aa02d5cf3fa47673894ba2c8c70e3` | 46471 | ERC-20 debt token W22D (6 decimals) for the Wave 22 lending market | [`contracts/wave22/Wave22.sol`](contracts/wave22/Wave22.sol) |
+| `PQPullOracle` | `0x68847f77FC81B5456bF7150385250098bae89B42` | `0xb5dd470948a0fc20bd9d78c82d80dc948be6dda5157f6a059cd52b3503f329fe` | 46472 | 2-of-3 ML-DSA-65 (0x0113) pull oracle storing only keccak256 publisher key hashes, with a hash-based SLH-DSA-SHA2-128s (0x0115) break-glass guardian that pauses and unpauses-and-rotates a publisher slot | [`contracts/wave22/Wave22.sol`](contracts/wave22/Wave22.sol) |
+| `PQLendingEngine` | `0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8` | `0x04e34b9dec78c2346e233c33f730ae0cc5d528079df68cc258cc3a3a4f229714` | 46473 | Lending market (max LTV 75%, liquidation threshold 80%, bonus 5%) with atomic liquidateWithPQPrice that pushes a 2-of-3 ML-DSA-65 price report and liquidates in one transaction | [`contracts/wave22/Wave22.sol`](contracts/wave22/Wave22.sol) |
+
+**Total contract addresses documented: 196** (plus the accounts referenced by the Hegota probe).

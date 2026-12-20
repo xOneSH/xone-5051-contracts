@@ -1,0 +1,897 @@
+{
+  "wave": "wave22",
+  "title": "Post-quantum 2-of-3 ML-DSA-65 (0x0113) pull oracle, atomic pull-price DeFi liquidation, and a hash-based SLH-DSA-SHA2-128s (0x0115) break-glass circuit-breaker with publisher rotation",
+  "verifiedDate": "2026-12-20",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-3e4188eb-20122026/linux-x86_64/rustc1.100.1",
+  "blocks": "46469-46510",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+  "keyGeneration": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave22.py",
+    "result": "50/50 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave22-pq-pull-oracle-and-atomic-liquidation-on-5051/"
+  },
+  "accounts": {
+    "deployer_admin": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "borrower_owner2": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+    "liquidator_bob": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+    "relayer_recipient": "0x93364D720116B3bb9528276143C9858E5590fede"
+  },
+  "feeds": {
+    "COLL_USD": "0x034c64cd6d533656d6d6f70aedd3c24da1d9d97331bff4f00fe9b50a7f469170",
+    "OTHER_USD": "0x90157b53b5c76d6bf15e48af1772f46391e2e45e05dea083c707ff7434435865"
+  },
+  "pqKeys": {
+    "pub0Hash": "0xc09a3368db709e8beb844d51bd3823dd0fc0bc12290a623ef132651c405b4001",
+    "pub1Hash": "0x817a2fbf7f444449eae8f77c80fb5b5d1808b497a8025e4079025b9b33e489d5",
+    "pub2Hash": "0x0af5ca0ffb9df6b1cb4fd230dcc1e73496320ac19cd651d9df9a3ebc7136287f",
+    "pub0NewHash": "0xfd27b4987ee148681bf42a3b458dd6c6ce23de0cf44585af4c2ca2a82fd6b3cc",
+    "guardianSlhHash": "0x30c82bd61b17d375f4a3daa33f292437d3de93ae98aa972f418563deae55698c",
+    "guardianSlhPubKey": "0xeb446bb83fe23edf98d54a3c4cc7803f758fe686e41bff90e97bbe57679a745e",
+    "mlDsaPkLen": 1952,
+    "mlDsaSigLen": 3309,
+    "slhDsaPkLen": 32,
+    "slhDsaSigLen": 7856
+  },
+  "deployments": [
+    {
+      "name": "W22Collateral",
+      "address": "0x47970628438b0225a81De2EC84ea3A4099c1FbFC",
+      "deployTx": "0x46f8b8fd820e9f194d51e8e8e6edb819a7ec29dcc4823bc252159feb3ab03dd2",
+      "block": 46469,
+      "status": 1,
+      "runtimeBytes": 1447,
+      "initCodeBytes": 1493,
+      "gasUsed": 2444986,
+      "estimateGas": 2465558,
+      "usedMinusEstimate": -20572,
+      "source": "contracts/wave22/Wave22.sol",
+      "track": "ERC-20 collateral token W22C (18 decimals) for the Wave 22 lending market"
+    },
+    {
+      "name": "W22Debt",
+      "address": "0xCb713AA4bc9881d140A145f9FD294389646166b3",
+      "deployTx": "0x994f7ca6d149291b4763b63c0068afa4770aa02d5cf3fa47673894ba2c8c70e3",
+      "block": 46471,
+      "status": 1,
+      "runtimeBytes": 1445,
+      "initCodeBytes": 1491,
+      "gasUsed": 2441894,
+      "estimateGas": 2462441,
+      "usedMinusEstimate": -20547,
+      "source": "contracts/wave22/Wave22.sol",
+      "track": "ERC-20 debt token W22D (6 decimals) for the Wave 22 lending market"
+    },
+    {
+      "name": "PQPullOracle",
+      "address": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "deployTx": "0xb5dd470948a0fc20bd9d78c82d80dc948be6dda5157f6a059cd52b3503f329fe",
+      "block": 46472,
+      "status": 1,
+      "runtimeBytes": 3801,
+      "initCodeBytes": 4268,
+      "gasUsed": 6421254,
+      "estimateGas": 6473384,
+      "usedMinusEstimate": -52130,
+      "source": "contracts/wave22/Wave22.sol",
+      "track": "2-of-3 ML-DSA-65 (0x0113) pull oracle storing only keccak256 publisher key hashes, with a hash-based SLH-DSA-SHA2-128s (0x0115) break-glass guardian that pauses and unpauses-and-rotates a publisher slot"
+    },
+    {
+      "name": "PQLendingEngine",
+      "address": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "deployTx": "0x04e34b9dec78c2346e233c33f730ae0cc5d528079df68cc258cc3a3a4f229714",
+      "block": 46473,
+      "status": 1,
+      "runtimeBytes": 3693,
+      "initCodeBytes": 4116,
+      "gasUsed": 5919843,
+      "estimateGas": 5967993,
+      "usedMinusEstimate": -48150,
+      "source": "contracts/wave22/Wave22.sol",
+      "track": "Lending market (max LTV 75%, liquidation threshold 80%, bonus 5%) with atomic liquidateWithPQPrice that pushes a 2-of-3 ML-DSA-65 price report and liquidates in one transaction"
+    }
+  ],
+  "transactions": [
+    {
+      "track": "deploy",
+      "label": "deploy W22Collateral",
+      "tx": "0x46f8b8fd820e9f194d51e8e8e6edb819a7ec29dcc4823bc252159feb3ab03dd2",
+      "block": 46469,
+      "status": 1,
+      "gasUsed": 2444986,
+      "calldataBytes": 1493,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy W22Debt",
+      "tx": "0x994f7ca6d149291b4763b63c0068afa4770aa02d5cf3fa47673894ba2c8c70e3",
+      "block": 46471,
+      "status": 1,
+      "gasUsed": 2441894,
+      "calldataBytes": 1491,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQPullOracle",
+      "tx": "0xb5dd470948a0fc20bd9d78c82d80dc948be6dda5157f6a059cd52b3503f329fe",
+      "block": 46472,
+      "status": 1,
+      "gasUsed": 6421254,
+      "calldataBytes": 4268,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQLendingEngine",
+      "tx": "0x04e34b9dec78c2346e233c33f730ae0cc5d528079df68cc258cc3a3a4f229714",
+      "block": 46473,
+      "status": 1,
+      "gasUsed": 5919843,
+      "calldataBytes": 4116,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": null,
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "setup",
+      "label": "mint 1,000 W22C to borrower",
+      "tx": "0x208c8aa8373c3ea0004ba4168a43ca422241deccd8b8d3bc827100b6a29c6df6",
+      "block": 46475,
+      "status": 1,
+      "gasUsed": 238246,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x47970628438b0225a81De2EC84ea3A4099c1FbFC",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "setup",
+      "label": "mint 5,000 W22D liquidity to PQLendingEngine",
+      "tx": "0x8ba78d76c166ba68622c61e196231cee53302bd3c900b93c5e4cffb155a822d9",
+      "block": 46477,
+      "status": 1,
+      "gasUsed": 238210,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xCb713AA4bc9881d140A145f9FD294389646166b3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "setup",
+      "label": "mint 2,000 W22D to liquidator",
+      "tx": "0xfe0eae86ed9c272b9ef031a174b3655afa1208f520082c4f2322ecb81af3fc43",
+      "block": 46479,
+      "status": 1,
+      "gasUsed": 140278,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0xCb713AA4bc9881d140A145f9FD294389646166b3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "setup",
+      "label": "borrower approve 1,000 W22C",
+      "tx": "0xad122f37ad7a9890f73d1772465bcefaf9e71e9d2da7dfac65d9baa0e368c72f",
+      "block": 46480,
+      "status": 1,
+      "gasUsed": 127869,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "to": "0x47970628438b0225a81De2EC84ea3A4099c1FbFC",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "setup",
+      "label": "liquidator approve 2,000 W22D",
+      "tx": "0xc095b2777d87136bfe38b7be40894105a008c01f1cb88185c43569a1932e0995",
+      "block": 46481,
+      "status": 1,
+      "gasUsed": 127821,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0xCb713AA4bc9881d140A145f9FD294389646166b3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "baseline",
+      "label": "baseline classical updatePriceClassical $2.00",
+      "tx": "0xd0badbdda6722e49ea0941e69c51d2476c3f9b71e1c6015efcf3f591a168cb7f",
+      "block": 46483,
+      "status": 1,
+      "gasUsed": 241408,
+      "calldataBytes": 100,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "pq_oracle",
+      "label": "PASS updatePricePQ $2.10 publishers (0,1)",
+      "tx": "0xebd25c6cb47104842f10a640a3c49409f7b11cb2ff109ef0bfe54c089bbf8d09",
+      "block": 46485,
+      "status": 1,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG1 tampered ML-DSA-65 sig on updatePricePQ -> revert",
+      "tx": "0x45b11773a3599e383b481dc4de57941ab45c2cb15d875dbdbbd3921551179193",
+      "block": 46487,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "InvalidMLDSASignature(uint8)"
+    },
+    {
+      "track": "negative",
+      "label": "NEG2 duplicate publisher index [1,1] -> revert",
+      "tx": "0xe7d0e2ef6a8b9e018d943d1866e824b749f882fa7d7bac8eafab859a0fa8c8a1",
+      "block": 46488,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "InvalidPublisherIndices(uint8,uint8)"
+    },
+    {
+      "track": "negative",
+      "label": "NEG3 stale/replayed publishTime <= lastPublishTime -> revert",
+      "tx": "0xe40be0cf19b6158cfcd7f6f70fc2b3d32a6eac03c26cae9f248a48cd9569d9f9",
+      "block": 46490,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "StalePublishTime(uint64,uint64)"
+    },
+    {
+      "track": "negative",
+      "label": "NEG4 cross-domain wrong-feed ML-DSA-65 sig -> revert",
+      "tx": "0x44732d7de45e59eb6c04cf5216f126b963a07a39c5a67fa4891f7ac98cc95232",
+      "block": 46492,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "InvalidMLDSASignature(uint8)"
+    },
+    {
+      "track": "lending",
+      "label": "PASS depositCollateral 1,000 W22C",
+      "tx": "0x1f5a024aeb8b24a0b8ea2d56b0d8c6fe46e026c9b01613d713a9f71d140ebfc5",
+      "block": 46493,
+      "status": 1,
+      "gasUsed": 245087,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "to": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "lending",
+      "label": "PASS borrow 1,400 W22D at $2.10 (66.67% LTV)",
+      "tx": "0x3586c2c8e9e02f8e61ad65b74ea26718b010d8312e614c5e2442a748e2334929",
+      "block": 46494,
+      "status": 1,
+      "gasUsed": 269297,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "to": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG5 borrow +200 W22D exceeding 75% max LTV -> revert",
+      "tx": "0x5120ef1baf9b0ac27d375337376c894d2094ea6adc73e8d8d892df14f093549a",
+      "block": 46496,
+      "status": 0,
+      "gasUsed": 31109,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "to": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "txType": "0x2",
+      "revertError": "ExceedsMaxLTV(uint256,uint256)"
+    },
+    {
+      "track": "negative",
+      "label": "NEG6 liquidateWithPQPrice healthy position at $2.20 -> revert",
+      "tx": "0x8b4cfef150c2f3dbaa7819dd1086f8bb53db77461b1d7d47d72eb0f496185ba0",
+      "block": 46497,
+      "status": 0,
+      "gasUsed": 723864,
+      "calldataBytes": 11076,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "txType": "0x2",
+      "revertError": "PositionHealthy(uint256,uint256)"
+    },
+    {
+      "track": "liquidation",
+      "label": "PASS atomic liquidateWithPQPrice $1.50 repay 700 W22D publishers (1,2)",
+      "tx": "0x632912d887006179ffc86899809c107a8d42dec2013b6ccc31ce1c7ef7a33d02",
+      "block": 46499,
+      "status": 1,
+      "gasUsed": 723864,
+      "calldataBytes": 11076,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0xAD95c27b5F908B73e0ff10974202fE6538A3cfE8",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG7 tampered SLH-DSA-128s sig on emergencyPause -> revert",
+      "tx": "0x94633932ea719a1d5c9080b447d623aad6568e9db0426323ac87bb7f1b0df750",
+      "block": 46501,
+      "status": 0,
+      "gasUsed": 533400,
+      "calldataBytes": 8100,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "InvalidSLHDSASignature()"
+    },
+    {
+      "track": "guardian",
+      "label": "PASS SLH-DSA-128s emergencyPause (relayer)",
+      "tx": "0x8310a35b7f9d46ecad1b0942191a33b8651bc1c58ec7d80a6a50a21a8f276963",
+      "block": 46503,
+      "status": 1,
+      "gasUsed": 533400,
+      "calldataBytes": 8100,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG8 valid 2-of-3 ML-DSA-65 updatePricePQ while paused -> revert",
+      "tx": "0xfaff8eb4b13646c15cdd9108f40c677c50effd55595977c74b4dfc19714c5083",
+      "block": 46505,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "OraclePaused()"
+    },
+    {
+      "track": "guardian",
+      "label": "PASS SLH-DSA-128s unpauseAndRotatePublisher slot 0 -> key #4 (relayer)",
+      "tx": "0x8779c51c380c8f689da729653098acadd42f4b5583a7afbd94e8750643598dcb",
+      "block": 46507,
+      "status": 1,
+      "gasUsed": 537496,
+      "calldataBytes": 8164,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "negative",
+      "label": "NEG9 retired publisher key #0 after rotation -> revert",
+      "tx": "0xaac10a781a26770d6d91f7875f744c98e5e837f8b11a84b2abf6b08ca5583d02",
+      "block": 46509,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": "PublisherKeyMismatch(uint8)"
+    },
+    {
+      "track": "pq_oracle",
+      "label": "PASS post-rotation updatePricePQ $1.60 publishers (0_new,2)",
+      "tx": "0x837a44d3b98a68c796076a76bc650c5153567e1b80c1d9e1b3ee14be7a0cb56c",
+      "block": 46510,
+      "status": 1,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "to": "0x68847f77FC81B5456bF7150385250098bae89B42",
+      "txType": "0x2",
+      "revertError": null
+    }
+  ],
+  "negatives": {
+    "NEG1": {
+      "tx": "0x45b11773a3599e383b481dc4de57941ab45c2cb15d875dbdbbd3921551179193",
+      "block": 46487,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0x67bc9bec",
+        "error": "InvalidMLDSASignature(uint8)",
+        "rawData": "0x67bc9bec0000000000000000000000000000000000000000000000000000000000000001",
+        "message": "execution reverted"
+      },
+      "label": "NEG1 tampered ML-DSA-65 sig on updatePricePQ -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG2": {
+      "tx": "0xe7d0e2ef6a8b9e018d943d1866e824b749f882fa7d7bac8eafab859a0fa8c8a1",
+      "block": 46488,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0x6b2b30cd",
+        "error": "InvalidPublisherIndices(uint8,uint8)",
+        "rawData": "0x6b2b30cd00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001",
+        "message": "execution reverted"
+      },
+      "label": "NEG2 duplicate publisher index [1,1] -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG3": {
+      "tx": "0xe40be0cf19b6158cfcd7f6f70fc2b3d32a6eac03c26cae9f248a48cd9569d9f9",
+      "block": 46490,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0x54007f2b",
+        "error": "StalePublishTime(uint64,uint64)",
+        "rawData": "0x54007f2b000000000000000000000000000000000000000000000000000000006b274165000000000000000000000000000000000000000000000000000000006b274165",
+        "message": "execution reverted"
+      },
+      "label": "NEG3 stale/replayed publishTime <= lastPublishTime -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG4": {
+      "tx": "0x44732d7de45e59eb6c04cf5216f126b963a07a39c5a67fa4891f7ac98cc95232",
+      "block": 46492,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0x67bc9bec",
+        "error": "InvalidMLDSASignature(uint8)",
+        "rawData": "0x67bc9bec0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "execution reverted"
+      },
+      "label": "NEG4 cross-domain wrong-feed ML-DSA-65 sig -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG5": {
+      "tx": "0x5120ef1baf9b0ac27d375337376c894d2094ea6adc73e8d8d892df14f093549a",
+      "block": 46496,
+      "status": 0,
+      "gasUsed": 31109,
+      "calldataBytes": 36,
+      "revert": {
+        "selector": "0xd83e978f",
+        "error": "ExceedsMaxLTV(uint256,uint256)",
+        "rawData": "0xd83e978f000000000000000000000000000000000000000000000000000000005f5e1000000000000000000000000000000000000000000000000000000000005de097c0",
+        "message": "execution reverted"
+      },
+      "label": "NEG5 borrow +200 W22D exceeding 75% max LTV -> revert",
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2"
+    },
+    "NEG6": {
+      "tx": "0x8b4cfef150c2f3dbaa7819dd1086f8bb53db77461b1d7d47d72eb0f496185ba0",
+      "block": 46497,
+      "status": 0,
+      "gasUsed": 723864,
+      "calldataBytes": 11076,
+      "revert": {
+        "selector": "0x07df4444",
+        "error": "PositionHealthy(uint256,uint256)",
+        "rawData": "0x07df44440000000000000000000000000000000000000000000000000000000053724e000000000000000000000000000000000000000000000000000000000083215600",
+        "message": "execution reverted"
+      },
+      "label": "NEG6 liquidateWithPQPrice healthy position at $2.20 -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG7": {
+      "tx": "0x94633932ea719a1d5c9080b447d623aad6568e9db0426323ac87bb7f1b0df750",
+      "block": 46501,
+      "status": 0,
+      "gasUsed": 533400,
+      "calldataBytes": 8100,
+      "revert": {
+        "selector": "0x66ca1c58",
+        "error": "InvalidSLHDSASignature()",
+        "rawData": "0x66ca1c58",
+        "message": "execution reverted"
+      },
+      "label": "NEG7 tampered SLH-DSA-128s sig on emergencyPause -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG8": {
+      "tx": "0xfaff8eb4b13646c15cdd9108f40c677c50effd55595977c74b4dfc19714c5083",
+      "block": 46505,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0xe28b7053",
+        "error": "OraclePaused()",
+        "rawData": "0xe28b7053",
+        "message": "execution reverted"
+      },
+      "label": "NEG8 valid 2-of-3 ML-DSA-65 updatePricePQ while paused -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG9": {
+      "tx": "0xaac10a781a26770d6d91f7875f744c98e5e837f8b11a84b2abf6b08ca5583d02",
+      "block": 46509,
+      "status": 0,
+      "gasUsed": 721816,
+      "calldataBytes": 11044,
+      "revert": {
+        "selector": "0xd7483d7c",
+        "error": "PublisherKeyMismatch(uint8)",
+        "rawData": "0xd7483d7c0000000000000000000000000000000000000000000000000000000000000000",
+        "message": "execution reverted"
+      },
+      "label": "NEG9 retired publisher key #0 after rotation -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    }
+  },
+  "finalState": {
+    "oraclePaused": false,
+    "guardianNonce": 2,
+    "publisherKeyHash0": "0xfd27b4987ee148681bf42a3b458dd6c6ce23de0cf44585af4c2ca2a82fd6b3cc",
+    "publisherKeyHash1": "0x817a2fbf7f444449eae8f77c80fb5b5d1808b497a8025e4079025b9b33e489d5",
+    "publisherKeyHash2": "0x0af5ca0ffb9df6b1cb4fd230dcc1e73496320ac19cd651d9df9a3ebc7136287f",
+    "finalPrice": 160000000,
+    "finalPublishTime": 1797735057,
+    "borrowerCollateralW22C": "510000000000000000000",
+    "borrowerDebtW22D": "700000000",
+    "borrowerHealth": [
+      "510000000000000000000",
+      "700000000",
+      "160000000",
+      "8578"
+    ],
+    "liquidatorW22C": "490000000000000000000",
+    "liquidatorW22D": "1300000000",
+    "engineW22C": "510000000000000000000",
+    "engineW22D": "4300000000",
+    "borrowerW22D": "1400000000"
+  },
+  "pqStage": {
+    "block": "0xb583",
+    "chainId": "0x13bb",
+    "stage": "stage4PurePq",
+    "stage1Block": "0x78",
+    "stage2Block": "0x12c",
+    "stage3Block": "0x1e0",
+    "stageIndex": "0x4"
+  },
+  "calldataAnalysis": {
+    "mint 1,000 W22C to borrower": {
+      "bytes": 68,
+      "zeroBytes": 37,
+      "nonzeroBytes": 31,
+      "tokens": 161,
+      "eip7623Floor": 22610,
+      "standardCalldataGas": 21644,
+      "gasUsed": 238246
+    },
+    "mint 5,000 W22D liquidity to PQLendingEngine": {
+      "bytes": 68,
+      "zeroBytes": 40,
+      "nonzeroBytes": 28,
+      "tokens": 152,
+      "eip7623Floor": 22520,
+      "standardCalldataGas": 21608,
+      "gasUsed": 238210
+    },
+    "mint 2,000 W22D to liquidator": {
+      "bytes": 68,
+      "zeroBytes": 41,
+      "nonzeroBytes": 27,
+      "tokens": 149,
+      "eip7623Floor": 22490,
+      "standardCalldataGas": 21596,
+      "gasUsed": 140278
+    },
+    "borrower approve 1,000 W22C": {
+      "bytes": 68,
+      "zeroBytes": 37,
+      "nonzeroBytes": 31,
+      "tokens": 161,
+      "eip7623Floor": 22610,
+      "standardCalldataGas": 21644,
+      "gasUsed": 127869
+    },
+    "liquidator approve 2,000 W22D": {
+      "bytes": 68,
+      "zeroBytes": 41,
+      "nonzeroBytes": 27,
+      "tokens": 149,
+      "eip7623Floor": 22490,
+      "standardCalldataGas": 21596,
+      "gasUsed": 127821
+    },
+    "baseline classical updatePriceClassical $2.00": {
+      "bytes": 100,
+      "zeroBytes": 57,
+      "nonzeroBytes": 43,
+      "tokens": 229,
+      "eip7623Floor": 23290,
+      "standardCalldataGas": 21916,
+      "gasUsed": 241408
+    },
+    "PASS updatePricePQ $2.10 publishers (0,1)": {
+      "bytes": 11044,
+      "zeroBytes": 531,
+      "nonzeroBytes": 10513,
+      "tokens": 42583,
+      "eip7623Floor": 446830,
+      "standardCalldataGas": 191332,
+      "gasUsed": 721816
+    },
+    "NEG1 tampered ML-DSA-65 sig on updatePricePQ -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 548,
+      "nonzeroBytes": 10496,
+      "tokens": 42532,
+      "eip7623Floor": 446320,
+      "standardCalldataGas": 191128,
+      "gasUsed": 721816
+    },
+    "NEG2 duplicate publisher index [1,1] -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 542,
+      "nonzeroBytes": 10502,
+      "tokens": 42550,
+      "eip7623Floor": 446500,
+      "standardCalldataGas": 191200,
+      "gasUsed": 721816
+    },
+    "NEG3 stale/replayed publishTime <= lastPublishTime -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 531,
+      "nonzeroBytes": 10513,
+      "tokens": 42583,
+      "eip7623Floor": 446830,
+      "standardCalldataGas": 191332,
+      "gasUsed": 721816
+    },
+    "NEG4 cross-domain wrong-feed ML-DSA-65 sig -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 526,
+      "nonzeroBytes": 10518,
+      "tokens": 42598,
+      "eip7623Floor": 446980,
+      "standardCalldataGas": 191392,
+      "gasUsed": 721816
+    },
+    "PASS depositCollateral 1,000 W22C": {
+      "bytes": 36,
+      "zeroBytes": 25,
+      "nonzeroBytes": 11,
+      "tokens": 69,
+      "eip7623Floor": 21690,
+      "standardCalldataGas": 21276,
+      "gasUsed": 245087
+    },
+    "PASS borrow 1,400 W22D at $2.10 (66.67% LTV)": {
+      "bytes": 36,
+      "zeroBytes": 29,
+      "nonzeroBytes": 7,
+      "tokens": 57,
+      "eip7623Floor": 21570,
+      "standardCalldataGas": 21228,
+      "gasUsed": 269297
+    },
+    "NEG5 borrow +200 W22D exceeding 75% max LTV -> revert": {
+      "bytes": 36,
+      "zeroBytes": 29,
+      "nonzeroBytes": 7,
+      "tokens": 57,
+      "eip7623Floor": 21570,
+      "standardCalldataGas": 21228,
+      "gasUsed": 31109
+    },
+    "NEG6 liquidateWithPQPrice healthy position at $2.20 -> revert": {
+      "bytes": 11076,
+      "zeroBytes": 573,
+      "nonzeroBytes": 10503,
+      "tokens": 42585,
+      "eip7623Floor": 446850,
+      "standardCalldataGas": 191340,
+      "gasUsed": 723864
+    },
+    "PASS atomic liquidateWithPQPrice $1.50 repay 700 W22D publishers (1,2)": {
+      "bytes": 11076,
+      "zeroBytes": 564,
+      "nonzeroBytes": 10512,
+      "tokens": 42612,
+      "eip7623Floor": 447120,
+      "standardCalldataGas": 191448,
+      "gasUsed": 723864
+    },
+    "NEG7 tampered SLH-DSA-128s sig on emergencyPause -> revert": {
+      "bytes": 8100,
+      "zeroBytes": 226,
+      "nonzeroBytes": 7874,
+      "tokens": 31722,
+      "eip7623Floor": 338220,
+      "standardCalldataGas": 147888,
+      "gasUsed": 533400
+    },
+    "PASS SLH-DSA-128s emergencyPause (relayer)": {
+      "bytes": 8100,
+      "zeroBytes": 226,
+      "nonzeroBytes": 7874,
+      "tokens": 31722,
+      "eip7623Floor": 338220,
+      "standardCalldataGas": 147888,
+      "gasUsed": 533400
+    },
+    "NEG8 valid 2-of-3 ML-DSA-65 updatePricePQ while paused -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 527,
+      "nonzeroBytes": 10517,
+      "tokens": 42595,
+      "eip7623Floor": 446950,
+      "standardCalldataGas": 191380,
+      "gasUsed": 721816
+    },
+    "PASS SLH-DSA-128s unpauseAndRotatePublisher slot 0 -> key #4 (relayer)": {
+      "bytes": 8164,
+      "zeroBytes": 259,
+      "nonzeroBytes": 7905,
+      "tokens": 31879,
+      "eip7623Floor": 339790,
+      "standardCalldataGas": 148516,
+      "gasUsed": 537496
+    },
+    "NEG9 retired publisher key #0 after rotation -> revert": {
+      "bytes": 11044,
+      "zeroBytes": 545,
+      "nonzeroBytes": 10499,
+      "tokens": 42541,
+      "eip7623Floor": 446410,
+      "standardCalldataGas": 191164,
+      "gasUsed": 721816
+    },
+    "PASS post-rotation updatePricePQ $1.60 publishers (0_new,2)": {
+      "bytes": 11044,
+      "zeroBytes": 526,
+      "nonzeroBytes": 10518,
+      "tokens": 42598,
+      "eip7623Floor": 446980,
+      "standardCalldataGas": 191392,
+      "gasUsed": 721816
+    }
+  },
+  "gaps": {
+    "GAP-02": "resolved on v0.2.21-3e4188eb-20122026: eth_estimateGas exceeded gasUsed for all 4 top-level CREATE deployments (used minus estimate -20,572, -20,547, -52,130 and -48,150 gas), and the two-sender probe (deployer vs bob) showed 0 drift on all 4 init codes",
+    "GAP-04": "open: eth_getPqPrecompiles reports gasIsPlaceholder: true for 0x0101, 0x0113 and 0x0115"
+  },
+  "gap02SenderProbe": [
+    {
+      "name": "W22Collateral",
+      "actual": 2444986,
+      "recordedEstFromDeployer": 2465558,
+      "usedMinusEst": -20572,
+      "estFrom_deployer": 2465558,
+      "estFrom_bob": 2465558,
+      "bobMinusDeployer": 0,
+      "bobMinusActual": 20572
+    },
+    {
+      "name": "W22Debt",
+      "actual": 2441894,
+      "recordedEstFromDeployer": 2462441,
+      "usedMinusEst": -20547,
+      "estFrom_deployer": 2462441,
+      "estFrom_bob": 2462441,
+      "bobMinusDeployer": 0,
+      "bobMinusActual": 20547
+    },
+    {
+      "name": "PQPullOracle",
+      "actual": 6421254,
+      "recordedEstFromDeployer": 6473384,
+      "usedMinusEst": -52130,
+      "estFrom_deployer": 6473384,
+      "estFrom_bob": 6473384,
+      "bobMinusDeployer": 0,
+      "bobMinusActual": 52130
+    },
+    {
+      "name": "PQLendingEngine",
+      "actual": 5919843,
+      "recordedEstFromDeployer": 5967993,
+      "usedMinusEst": -48150,
+      "estFrom_deployer": 5967993,
+      "estFrom_bob": 5967993,
+      "bobMinusDeployer": 0,
+      "bobMinusActual": 48150
+    }
+  ],
+  "pqPrecompiles": [
+    {
+      "name": "PQ_VERIFY",
+      "address": "0x0000000000000000000000000000000000000101",
+      "gasIsPlaceholder": true
+    },
+    {
+      "name": "VERIFY_MLDSA65",
+      "address": "0x0000000000000000000000000000000000000113",
+      "gasIsPlaceholder": true
+    },
+    {
+      "name": "VERIFY_SLHDSA_SHA2_128S",
+      "address": "0x0000000000000000000000000000000000000115",
+      "gasIsPlaceholder": true
+    }
+  ]
+}

@@ -49,6 +49,17 @@ python3 verifiers/verify_5051_epoch_prover.py --json   # JSON report
 
 Result on December 20, 2026 (client `v0.2.21-b6ae0a43-20122026`, head `53105`, epoch boundary `53100`): **34/34 checks passed** in about 1.5 s. No epoch proof was observed in any inspected header.
 
+
+### Option B PQ epoch prover: live prerequisites after `f13c556a`
+
+[`verifiers/verify_5051_option_b_epoch_prover_live.py`](verifiers/verify_5051_option_b_epoch_prover_live.py) is a standalone, read-only, standard-library Python 3 verifier for the live chain facts that the built-in Option B PQ-quorum epoch proof (xOneRS `fba16bb`, PR #6417) binds to. It checks chain ID `5051`, the genesis hash, client build `f13c556a`, live 2-second sealing, the 60-block XDPoS epoch length and the next epoch boundary, the V2 quorum certificate (3 x 3,374 B hybrid signatures) on the last epoch boundary and the head, `PQRegistry` `0x009b` runtime code, `latestCommittedEpoch` and `pqKeysRoot(epoch)` against raw slot-7 storage, `0x0101` `PQ_VERIFY` with a valid, message-tampered and signature-tampered ML-DSA-65 (scheme `0x0002`) vector, and the v2 proof byte layout (233 B header + 3 x 5,512 B attestation records = 16,769 B).
+
+```bash
+python3 verifiers/verify_5051_option_b_epoch_prover_live.py
+```
+
+Result on December 20, 2026 (client `v0.2.21-f13c556a-20122026`, head `55641`): **47/47 PASS (0 FAIL)**.
+
 ## Waves and articles
 
 | Wave | Scope | Contracts | Verifier | Result | Blocks | Articles | Sources | Manifest |

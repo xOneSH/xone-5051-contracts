@@ -1,0 +1,2147 @@
+{
+  "article": "Article 6 - WP v0.5 Stage 4 full validation on an xOneRS private network",
+  "measuredOn": "2026-12-20",
+  "client": "xone/v0.2.21-6bbf2879-20122026/linux-x86_64/rustc1.100.1",
+  "network": {
+    "description": "Local 4-node private XDPoS network generated for the Stage 4 run, 2 second blocks",
+    "chainId": 29551,
+    "genesisHash": "0x2a5e071c3f61dacd51fa74aed1903d2e18f530732d99237e457dff42fbeed86f",
+    "latestBlockAtEnd": 340,
+    "blockGasLimit": 60000000,
+    "stageSchedule": {
+      "stage1Registration": 10,
+      "stage2Hybrid": 20,
+      "stage3EcdsaFreeze": 30,
+      "stage4PurePq": 40
+    },
+    "stageAtEnd": {
+      "block": "0x154",
+      "chainId": "0x736f",
+      "stage": "stage4PurePq",
+      "stage1Block": "0xa",
+      "stage2Block": "0x14",
+      "stage3Block": "0x1e",
+      "stageIndex": "0x4"
+    }
+  },
+  "runs": {
+    "A": "transaction types 0x00, 0x01, 0x02; ERC-20, ERC-721, UUPS proxy, escrow",
+    "B": "Type 0x04 and Type 0x06 retries",
+    "C": "PQ smart account (first build) and PQ 2-of-3 multisig",
+    "C2": "PQ smart account rerun with the corrected SSTORE2 creation code",
+    "D": "PQ precompiles 0x0101, 0x0113, 0x0115; system contracts 0x0088, 0x009b, PQOwnerVault guard; Type 0x06 negatives",
+    "E": "0x0088 vote retry"
+  },
+  "systemContracts": {
+    "0x0088": {
+      "name": "XDCValidator",
+      "codeBytes": 14452,
+      "minCandidateCap": 10000000000000000000000000,
+      "minVoterCap": 25000000000000000000000,
+      "candidateWithdrawDelay": 1296000,
+      "voterWithdrawDelay": 432000,
+      "candidates": [
+        "0x03800C14E48BB6067eb4A8E2d61f490f130c56d7",
+        "0xdf09b09cb3AdBcaA30A51F7911241fA3F63e068F",
+        "0xC5348128A2A80426A683484fA23D64cc32E4Aea8",
+        "0x3Ca0607F0F1230d175dEe00D2B6C671dFE346304"
+      ]
+    },
+    "0x009b": {
+      "name": "PQRegistry v2",
+      "codeBytes": 19102,
+      "slot0": "0x1c20000000000000384",
+      "epochLen": 900,
+      "gapLen": 450,
+      "freezeBlock": 0,
+      "frozen": 0,
+      "currentEpoch": 0,
+      "targetEpoch": 1,
+      "ownerPqHashDeployer": {
+        "stored": "0xb51dd736c1426f8cc7a522451aa7ae56b237cbaab4a4fad4b451b005fbb07f01",
+        "expected": "0xb51dd736c1426f8cc7a522451aa7ae56b237cbaab4a4fad4b451b005fbb07f01"
+      },
+      "ownerPqHashOwner3": {
+        "stored": "0xa22b2f3f6bffa19628ec8ac8c96e403b01df17b16c31b197d4acbe556630cd0a",
+        "expected": "0xa22b2f3f6bffa19628ec8ac8c96e403b01df17b16c31b197d4acbe556630cd0a"
+      }
+    },
+    "PQOwnerVault": {
+      "status": "not created: onboardPQNewcomer reverts NotFrozenYet() while frozen() is false; freezeBlock is 0 on this network"
+    }
+  },
+  "precompiles": [
+    {
+      "address": "0x0000000000000000000000000000000000000101",
+      "algId": "0x0",
+      "baseGas": "0x0",
+      "gasIsPlaceholder": true,
+      "input": "abi.encode(uint256 schemeId, bytes publicKey, bytes message, bytes signature)",
+      "name": "PQ_VERIFY",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x0",
+      "signatureBytes": "0x0"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000113",
+      "algId": "0x2",
+      "baseGas": "0x3e80",
+      "gasIsPlaceholder": true,
+      "input": "publicKey || signature || message",
+      "name": "VERIFY_MLDSA65",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x7a0",
+      "signatureBytes": "0xced"
+    },
+    {
+      "address": "0x0000000000000000000000000000000000000115",
+      "algId": "0x4",
+      "baseGas": "0xea60",
+      "gasIsPlaceholder": true,
+      "input": "publicKey || signature || message",
+      "name": "VERIFY_SLHDSA_SHA2_128S",
+      "perWordGas": "0x6",
+      "publicKeyBytes": "0x20",
+      "signatureBytes": "0x1eb0"
+    }
+  ],
+  "eip7702": {
+    "tx": "0x4a1d5a80e6b0f1ef689d0cda178b7b19921600580390b8bb40427f25f3ed2e9e",
+    "authority": "0xCB4C9A2D0d88dDd349E7E80457A6888B5709c5C7",
+    "code": "0xef0100211a75371f3bc20b4e3202b5d0f7e83162c339ab",
+    "delegatedTo": "0x211A75371f3BC20b4E3202b5d0F7E83162C339AB"
+  },
+  "type06": {
+    "tx": "0x42e5fd87472c049400fd1edbefb0c28bd6a51053e1db0f2b7b33a404fe61c59c",
+    "frameReceipts": [
+      {
+        "executionGasUsed": "0x5334",
+        "gasUsed": "0x5334",
+        "logs": [],
+        "stateGasUsed": "0x0",
+        "status": "0x1"
+      },
+      {
+        "executionGasUsed": "0x8bc",
+        "gasUsed": "0x8bc",
+        "logs": [],
+        "stateGasUsed": "0x0",
+        "status": "0x1"
+      },
+      {
+        "executionGasUsed": "0xbb8",
+        "gasUsed": "0xbb8",
+        "logs": [
+          {
+            "address": "0xfffffffffffffffffffffffffffffffffffffffe",
+            "blockHash": "0x83b22a264a6d14ca101a5d839941d1d7c103bc1825b96706f0fa96481f2c6442",
+            "blockNumber": "0xc1",
+            "blockTimestamp": "0x6b27dc2e",
+            "data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "logIndex": "0x0",
+            "removed": false,
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x000000000000000000000000aa62a9daecf87a89fc264785305ec847eb169508",
+              "0x000000000000000000000000a7a90dee8fbe6f756389b139b9fad08de4a45426"
+            ],
+            "transactionHash": "0x42e5fd87472c049400fd1edbefb0c28bd6a51053e1db0f2b7b33a404fe61c59c",
+            "transactionIndex": "0x0"
+          }
+        ],
+        "stateGasUsed": "0x0",
+        "status": "0x1"
+      }
+    ],
+    "recipient": "0xa7A90Dee8fBE6F756389B139B9FaD08de4a45426",
+    "frameAccount": "0xAA62A9DaEcf87A89Fc264785305EC847eb169508"
+  },
+  "contracts": [
+    {
+      "name": "Stage4Token",
+      "category": "ERC-20 token",
+      "address": "0xF5fA1D070Df9c84f17fe305830d8cCeefc981BBF",
+      "deployTx": "0xfa3fc6f98effc9ed762a6842427186f965d7d2c3fdf2efd13408f4cbca217e4b",
+      "block": 58,
+      "gasUsed": 2687981,
+      "runtimeBytes": 1459,
+      "codeHash": "0x6036fe5003d4454bdb9ce68e8938ecdb5407e4cd9cf0e314d3060075857f2a5e",
+      "run": "A"
+    },
+    {
+      "name": "Stage4NFT",
+      "category": "ERC-721 token",
+      "address": "0x74cfad1bb20850B7693FEC263E89556c17Df3f0e",
+      "deployTx": "0xec244fd891ca8a6bb337ad1198341824ac0d52803a4102c02655e9d13bba3258",
+      "block": 69,
+      "gasUsed": 4433953,
+      "runtimeBytes": 2733,
+      "codeHash": "0x23797f1bf1ec198b50c141ee3c36bc47d351db08c219ab3d73a5a6bdbdb099a1",
+      "run": "A"
+    },
+    {
+      "name": "Stage4NFTReceiver",
+      "category": "ERC-721 receiver",
+      "address": "0x1C966A4D42638C1d41869f20b4797E37dc43e407",
+      "deployTx": "0xc114cbcac357f72abca4b03a5126367e0bda86abc3d21e4d4287555d06ce128a",
+      "block": 70,
+      "gasUsed": 571433,
+      "runtimeBytes": 235,
+      "codeHash": "0x8cc872b0bf274a528fc663e72c018771a1458cb2e3ea19bdfafdd81d794ec340",
+      "run": "A"
+    },
+    {
+      "name": "Stage4LogicV1",
+      "category": "UUPS logic V1",
+      "address": "0x32aa28f8FDcacedAF567E1CCF931148e4d199c92",
+      "deployTx": "0x4b8246965344f685e2bf508076e82ad8753b0d39af19cc60785303317efc1480",
+      "block": 77,
+      "gasUsed": 1095431,
+      "runtimeBytes": 574,
+      "codeHash": "0x7faf53bb4db3e8db13a26c2b1271db626bc57c0f3a5cf7394abebdbdad603ccf",
+      "run": "A"
+    },
+    {
+      "name": "Stage4LogicV2",
+      "category": "UUPS logic V2",
+      "address": "0x50f7E34698669Ec1c0703909BC9A37a47BdFa72b",
+      "deployTx": "0xc704bcd97fb3c53cb3e6c58d782f7fa0322597eda1f3130dad7f2aee18d18c2d",
+      "block": 78,
+      "gasUsed": 1219130,
+      "runtimeBytes": 654,
+      "codeHash": "0x8da8bb3cb75bf041ab66171b2c6bfd6005ac80f2d8b396fb26b28424c58331f6",
+      "run": "A"
+    },
+    {
+      "name": "Stage4Proxy",
+      "category": "ERC-1967 UUPS proxy",
+      "address": "0x6600211ffe785e91B953b97Bed2C6b15F822B10d",
+      "deployTx": "0x54fb2bbd56128f30c888ab029ae4dc3e182cb6fab7d20daa66c9501e07c39dfb",
+      "block": 79,
+      "gasUsed": 779276,
+      "runtimeBytes": 220,
+      "codeHash": "0x634711cb8dca0be67914eb9387c94f8dd8e9e442f649012af80e7fe7806fa9e7",
+      "run": "A"
+    },
+    {
+      "name": "Stage4Escrow",
+      "category": "Escrow (release path)",
+      "address": "0xc142274F9da9fE54130BceF8Fcedb6d65C1F216c",
+      "deployTx": "0x02ff87efb014b3ea34c932101c91e2a5eadf733cf1b53847baa243490a829709",
+      "block": 83,
+      "gasUsed": 2171253,
+      "runtimeBytes": 1269,
+      "codeHash": "0xbd5061e74a1b1d47d6dcc191354ebba5e1c1e54f3626fb69850cfdf05a0f7549",
+      "run": "A"
+    },
+    {
+      "name": "Stage4Escrow",
+      "category": "Escrow (refund path, deployed with Type 0x00)",
+      "address": "0x46eF93e0360F7CFAAA3B500ef99F0201C79f1C6a",
+      "deployTx": "0x1dcf41ca0e16682cc9f8b7084bc2a1e6ccd4c6b3b3199aec59156bb20483f684",
+      "block": 87,
+      "gasUsed": 2171253,
+      "runtimeBytes": 1269,
+      "codeHash": "0xbd5061e74a1b1d47d6dcc191354ebba5e1c1e54f3626fb69850cfdf05a0f7549",
+      "run": "A"
+    },
+    {
+      "name": "FrameAccount 0x81a3",
+      "category": "EIP-8141 leanSPHINCS-144 frame account",
+      "address": "0x6216b9628fa6f9cD4a9A7f8B65c25A53d4b7Fbf9",
+      "deployTx": "0x1b6856ef99c993fff07fee6963a7d05b0ac2226e9714cda4cb13c92618ca4baf",
+      "block": 61,
+      "gasUsed": 381549,
+      "runtimeBytes": null,
+      "codeHash": null,
+      "run": "A",
+      "note": "first attempt; its Type 0x04 delegation was written but the outer call failed"
+    },
+    {
+      "name": "FrameAccount 0x81a3",
+      "category": "EIP-8141 leanSPHINCS-144 frame account",
+      "address": "0x211A75371f3BC20b4E3202b5d0F7E83162C339AB",
+      "deployTx": "0x033225e6d960b5b5e5fad71b91054a704e094c0750c2dff76428127c7b6312dd",
+      "block": 148,
+      "gasUsed": 381549,
+      "runtimeBytes": 41,
+      "codeHash": null,
+      "run": "B",
+      "note": "delegation target of the successful Type 0x04"
+    },
+    {
+      "name": "FrameAccount 0x81a3",
+      "category": "EIP-8141 leanSPHINCS-144 frame account",
+      "address": "0xAA62A9DaEcf87A89Fc264785305EC847eb169508",
+      "deployTx": "0x62fef451a98c3d74aec39e9b979900d0b041ec1d18bacaab3593329a48855e31",
+      "block": 192,
+      "gasUsed": 381549,
+      "runtimeBytes": null,
+      "codeHash": null,
+      "run": "B",
+      "note": "sender of the successful Type 0x06"
+    },
+    {
+      "name": "Stage4PQAccount",
+      "category": "PQ smart account (ML-DSA-65), first build",
+      "address": "0xFe116E604De132Ed287e900A1901854Ddf80A04D",
+      "deployTx": "0x6e9fedc01400597cd1f36dbc12e496d739d48ce72e658c22dd4b7d9a9d80ad33",
+      "block": 217,
+      "gasUsed": 3498251,
+      "runtimeBytes": 2128,
+      "codeHash": "0x085bbce4b6fce4b4797fce4f1a648663c53582f2f25d8f6d81ae6a7dfa2503c1",
+      "run": "C",
+      "note": "SSTORE2 pointer held no code; superseded by the fixed build"
+    },
+    {
+      "name": "Stage4PQMultisig",
+      "category": "PQ 2-of-3 multisig (ML-DSA-65 x2 + SLH-DSA-SHA2-128s)",
+      "address": "0xA177730630D12C061bE12f35b21C601dc9dF2bca",
+      "deployTx": "0xcbc5130da2f2a3dc374cfa5fd8f0b5e26663214a94c8107d3a98f35c604ce59c",
+      "block": 227,
+      "gasUsed": 3116100,
+      "runtimeBytes": 1664,
+      "codeHash": "0x882e9ad58a3ad0bf787ba8902cc9d9f86bba9c13f014c6531f331a5a6d19436c",
+      "run": "C"
+    },
+    {
+      "name": "Stage4PQAccount",
+      "category": "PQ smart account (ML-DSA-65), fixed SSTORE2 build",
+      "address": "0x15bdF0F3Ca2959282208ad6E9a2425c31e9aBDCe",
+      "deployTx": "0x0a599ac48b452db03463b8d71f8b3580c80bc4ff902b67f02b8ff79147378b48",
+      "block": 265,
+      "gasUsed": 7408616,
+      "run": "C2",
+      "keyPointer": "0xEf829181D249a0CC959B46BadA90726A7032B90F"
+    }
+  ],
+  "checks": [
+    {
+      "run": "A",
+      "section": "stage",
+      "name": "local network eth_getPqMigrationStage == stage4PurePq",
+      "pass": true,
+      "detail": "{\"block\": \"0x33\", \"chainId\": \"0x736f\", \"stage\": \"stage4PurePq\", \"stage1Block\": \"0xa\", \"stage2Block\": \"0x14\", \"stage3Block\": \"0x1e\", \"stageIndex\": \"0x4\"}"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "Type 0x00 legacy transfer mined with status 1",
+      "pass": true,
+      "detail": "0x3d69aacc0d8dc11547331eb44093757488dd3e275a069669576d1ba9ae2b53c0 block 57 gas 21000"
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "name": "Stage4Token (ERC-20) deployed",
+      "pass": true,
+      "detail": "0xF5fA1D070Df9c84f17fe305830d8cCeefc981BBF 0xfa3fc6f98effc9ed762a6842427186f965d7d2c3fdf2efd13408f4cbca217e4b block 58 gas 2687981"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "Type 0x01 EIP-2930 token transfer mined with status 1",
+      "pass": true,
+      "detail": "0x63eab357ddb717a391cdc944a0f3412e41fc191f88e034189b02d6312d1f6dc9 block 59 gas 146821"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "Type 0x02 EIP-1559 token transfer mined with status 1",
+      "pass": true,
+      "detail": "0x4375d7494e8d979a4d9f92d1de905a4808117a09a9de74245462d1bc39f37a7d block 60 gas 140593"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "0x81a3 leanSPHINCS-144 frame account deployed (runtime matches fixture, slot 0 = key word)",
+      "pass": true,
+      "detail": "0x6216b9628fa6f9cD4a9A7f8B65c25A53d4b7Fbf9 0x1b6856ef99c993fff07fee6963a7d05b0ac2226e9714cda4cb13c92618ca4baf block 61 gas 381549"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "Type 0x04 EIP-7702 delegation mined; authority code = 0xef0100 || frame account",
+      "pass": false,
+      "detail": "0xdd1206332a8f711e7ab8f1870cd98fd566f7e619d8e1f73da9769b58e0fe5eee block 62 gas 500000 code 0xef01006216b9628fa6f9cd4a9a7f8b65c25a53d4b7fbf9",
+      "superseded": "first attempt called the authority itself; the delegation 0xef0100 || frame account was written but the outer call executed the frame-only runtime (opcode 0xb0) and failed with status 0x0"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "Type 0x06 PQ-signed frame transfer mined: status 1, recipient +1 wei, frame account nonce +1",
+      "pass": false,
+      "detail": "None block None gas None delta 0 wei frames null",
+      "superseded": "frame transaction fees are a total max_fee, not a per-gas cap; rejected with tip cap 0"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "name": "NEG tampered Type 0x06 rejected; frame account nonce unchanged",
+      "pass": true,
+      "detail": "transaction gas price below minimum: gas tip cap 0, minimum needed 1 nonce 1",
+      "superseded": "rejected for the fee floor before signature checks; repeated with valid fees in run D"
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "name": "ERC-20 approve succeeds",
+      "pass": true,
+      "detail": "0xc5ef4283dffde25b120d2ebcca0a7d4bb0d4b6ab84d7218f3d44410d9d3d7cc3 block 65 gas 127891"
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "name": "ERC-20 transferFrom by spender succeeds; allowance left 30",
+      "pass": true,
+      "detail": "0x4e16975eb80d67355da1b0038d663480327bfae72f5c88ffb4c6e2b424fa0ffa block 66 gas 153569"
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "name": "NEG ERC-20 over-allowance transferFrom reverts",
+      "pass": true,
+      "detail": "0xf7b70b621dfe8b286cc0c94953bd1e62ff8baea0137e0869775271a613d51bcf block 67 gas 21400"
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "name": "NEG ERC-20 mint from non-minter reverts",
+      "pass": true,
+      "detail": "0x2dd9c20eb182d49e599951bb6a3293c00744111e86be5bd23f798acc6c1e4001 block 68 gas 19352"
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "name": "ERC-721 tokens 1 and 2 minted to bob",
+      "pass": true,
+      "detail": "0x74cfad1bb20850B7693FEC263E89556c17Df3f0e; 0x18e83dbf78c82fa3034cbf5fdb9e4bf2895ae7b6da8b5913d19cc22f0134e161 block 71; 0xdbc688d15440569ceb03a9d2076b6410200f13d0dafd83ee356981e8953a255d block 72"
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "name": "ERC-721 approve + transferFrom moves token 1",
+      "pass": true,
+      "detail": "0x4331ef095407594b800bf32e4c661e3466415043f3dc5a93c63b7caa92f1bfd1 / 0x09132f6f758e01112fbbb1f4948b8993aa4ea350f7245635bef33366a24f5830 block 74"
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "name": "ERC-721 safeTransferFrom to receiver contract succeeds",
+      "pass": true,
+      "detail": "0xd660053e0952d92b1a5e864064648460777f01859cfc35836374a316fcaa84a9 block 75 gas 148416"
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "name": "NEG ERC-721 transfer by non-owner reverts",
+      "pass": true,
+      "detail": "0x6b3561b7856e5c721309db823ab74c62859213438bb924dbeb4401654434e29d block 76 gas 23154"
+    },
+    {
+      "run": "A",
+      "section": "uups-proxy",
+      "name": "NEG proxy upgrade by non-owner reverts",
+      "pass": true,
+      "detail": "0x8b9ffbff4f0bc27bb85f29fca2b2b8e7c52688f87c6cb1e7cbea1dcda38d9ea6 block 81 gas 23019"
+    },
+    {
+      "run": "A",
+      "section": "uups-proxy",
+      "name": "proxy upgraded to V2, value 21 kept, doubled() == 42",
+      "pass": true,
+      "detail": "0x6600211ffe785e91B953b97Bed2C6b15F822B10d 0xeff86ceb3b23621486ef827c747da5bc1f5f619fed64db1e995d864de9640aed block 82 gas 33237"
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "name": "NEG escrow release by non-arbiter reverts",
+      "pass": true,
+      "detail": "0x6fd6436ad9cb496bf58be973ec6dadd268d2931276a8115f491a0662cec22f6d block 85 gas 15318"
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "name": "escrow A released to seller (+5 XDC), state 2",
+      "pass": true,
+      "detail": "0xc142274F9da9fE54130BceF8Fcedb6d65C1F216c 0xc2c84e8b4518afa17d843790eec60feb097ec86c2a6f2964f63fc579007ab1cd block 86 gas 43414"
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "name": "escrow B refunded to buyer (+2 XDC), state 3",
+      "pass": true,
+      "detail": "0x46eF93e0360F7CFAAA3B500ef99F0201C79f1C6a 0x2aa54d0f26cf20c08d221c3f03c5fa19cd9561c4eda748be569e3a40f99fc6a6 block 89 gas 43370"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "0x81a3 leanSPHINCS-144 frame account B deployed (runtime matches fixture, slot 0 = key word)",
+      "pass": true,
+      "detail": "0x211A75371f3BC20b4E3202b5d0F7E83162C339AB 0x033225e6d960b5b5e5fad71b91054a704e094c0750c2dff76428127c7b6312dd block 148 gas 381549"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "Type 0x04 EIP-7702 delegation mined with status 1; authority code = 0xef0100 || frame account",
+      "pass": false,
+      "detail": "0xf41774c6a6824aa3e63bdef7b8ebb4ee44e4dc0483b57a6e2165c799b9c7cfeb block 149 gas 200000 authority 0xCBD8c2de81C283EBA3E60100191CB50a1cB8b5BB code 0x",
+      "superseded": "gas limit 200,000 was below the 250,606 gas a successful delegation used; retried with gas 1,000,000"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "NEG Type 0x04 authorization with wrong nonce is skipped; authority keeps empty code",
+      "pass": true,
+      "detail": "0xba0a6f807ec1c79904c226ab0c63f57994c9479e6d0cc30bdf504b74162edf1d block 150 status 1 code 0x "
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "Type 0x06 PQ-signed frame transfer mined: status 1, recipient +1 wei, frame account nonce +1",
+      "pass": false,
+      "detail": "0x8cb2bcfa1f71d402a9022f437bd25babcfc0b013474de8c3868491cfb6bc920d block 151 gas 384672 delta 0 wei frames [{\"executionGasUsed\": \"0x5334\", \"gasUsed\": \"0x5334\", \"logs\": [], \"stateGasUsed\": \"0x0\", \"status\": \"0x1\"}, {\"executionGasUsed\": \"0x8bc\", \"gasUsed\": \"0x8bc\", \"logs\": [], \"stateGasUsed\": \"0x0\", \"status\": \"0x1\"}, {\"executionGasUsed\": \"0xc350\", \"gasUsed\": \"0xc350\", \"logs\": [], \"stateGasUsed\": \"0x0\", \"sta ",
+      "superseded": "recipient was a fresh empty account; the SENDER frame budget of 50,000 ran out on the new-account cost; repeated to an existing account"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "NEG tampered Type 0x06 rejected for its signature; frame account nonce unchanged",
+      "pass": true,
+      "detail": "frame transaction rejected: validation prefix: invalid frame execution: proof frame claim does not hold nonce 2"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "NEG Type 0x06 with wrong nonce rejected; frame account nonce unchanged",
+      "pass": true,
+      "detail": "frame transaction rejected: validation prefix: nonce too high, expected 2, got 7 nonce 2"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "0x81a3 leanSPHINCS-144 frame account C deployed (runtime matches fixture, slot 0 = key word)",
+      "pass": true,
+      "detail": "0xAA62A9DaEcf87A89Fc264785305EC847eb169508 0x62fef451a98c3d74aec39e9b979900d0b041ec1d18bacaab3593329a48855e31 block 192 gas 381549"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "name": "Type 0x06 PQ-signed frame transfer mined: status 1, recipient +1 wei, frame account nonce +1",
+      "pass": true,
+      "detail": "0x42e5fd87472c049400fd1edbefb0c28bd6a51053e1db0f2b7b33a404fe61c59c block 193 gas 384672 delta 1 wei nonce 1->2 frames [{\"executionGasUsed\": \"0x5334\", \"gasUsed\": \"0x5334\", \"logs\": [], \"stateGasUsed\": \"0x0\", \"status\": \"0x1\"}, {\"executionGasUsed\": \"0x8bc\", \"gasUsed\": \"0x8bc\", \"logs\": [], \"stateGasUsed\": \"0x0\", \"status\": \"0x1\"}, {\"executionGasUsed\": \"0xbb8\", \"gasUsed\": \"0xbb8\", \"logs\": [{\"address\": \"0xfffffffffffffffff "
+    },
+    {
+      "run": "C",
+      "section": "stage",
+      "name": "local network eth_getPqMigrationStage == stage4PurePq",
+      "pass": true,
+      "detail": "{\"block\": \"0xd8\", \"chainId\": \"0x736f\", \"stage\": \"stage4PurePq\", \"stage1Block\": \"0xa\", \"stage2Block\": \"0x14\", \"stage3Block\": \"0x1e\", \"stageIndex\": \"0x4\"}"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "Stage4PQAccount (PQ smart account) deployed",
+      "pass": true,
+      "detail": "0xFe116E604De132Ed287e900A1901854Ddf80A04D 0x6e9fedc01400597cd1f36dbc12e496d739d48ce72e658c22dd4b7d9a9d80ad33 block 217 gas 3498251"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "owner key registered: SSTORE2 pointer holds STOP + 1,952 B key, keyHash = keccak256(pk)",
+      "pass": false,
+      "detail": "0x916df8b1410102f4840d39d48718aac5584770a9bbe8dd58a1c8d3b29e807789 block 218 gas 467342 pointer 0x53640FB636D66482eD499812be088278CA0aE1b9",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "NEG second key registration reverts",
+      "pass": true,
+      "detail": "0xbe05e13f99f76bb008829113a977f17d7c6cc8be4d4c67dba31780c3f91ec532 block 220 gas 144280"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "PQ smart account executes owner-signed native transfer (relayed by recipient)",
+      "pass": false,
+      "detail": "0xf72bf11cc4731c4b2453c24c8c06f8a72f8bb642e949f14e99bc8e7dfa4b36e5 block 221 gas 240536 precompileGas(log) None",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "PQ smart account executes owner-signed ERC-20 transfer",
+      "pass": false,
+      "detail": "0xeb457ed99cea09383177e1fefc641beb33d40364a4b2f0fb04e0259349a66090 block 223 gas 246680",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "NEG tampered ML-DSA-65 signature reverts InvalidPQSignature, nonce stays 2",
+      "pass": false,
+      "detail": "0x8549045bc4a6f4736af53c89b7536f4e9c958ca6c6e4fb1a0eea1fe12106b156 block 224 gas 240536 eth_call error 0x4e487b71",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "NEG signature from a non-owner ML-DSA-65 key reverts, balance unchanged",
+      "pass": false,
+      "detail": "0x485fd911e58022f372005fa8de2424af5f9e61611d6f671792a0b4ed7beff2eb block 225 gas 240536",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "name": "NEG replayed earlier signature reverts (nonce bound into digest)",
+      "pass": false,
+      "detail": "0xb5d7d21c587614c2ff502a04d8b7272a3b49ab07aec8ebd98f4455bf9938e53e block 226 gas 240536",
+      "superseded": "SSTORE2 creation code in the first build began with STOP, so the key pointer held no code and SSTORE2.read underflowed; fixed and rerun in run C2"
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "name": "Stage4PQMultisig (2-of-3: ML-DSA-65, ML-DSA-65, SLH-DSA-SHA2-128s) deployed and funded",
+      "pass": true,
+      "detail": "0xA177730630D12C061bE12f35b21C601dc9dF2bca 0xcbc5130da2f2a3dc374cfa5fd8f0b5e26663214a94c8107d3a98f35c604ce59c block 227 gas 3116100"
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "name": "multisig 2-of-3 (two ML-DSA-65) pays out",
+      "pass": true,
+      "detail": "0xa0731eaa553e8a832012b79104c1020bc4f092e1432e481ba9eae2fd7f8e2355 block 229 gas 723864 precompileGas(log) 32777"
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "name": "multisig 2-of-3 (ML-DSA-65 + SLH-DSA-SHA2-128s recovery) pays out",
+      "pass": true,
+      "detail": "0xb6e788262fb8b8bd8d9b524b435834cbe71bd0b5e308fef3c530fb326842e09f block 230 gas 891800 precompileGas(log) 76777"
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "name": "NEG tampered SLH-DSA signature reverts; nonce stays 2",
+      "pass": true,
+      "detail": "0x4d3745d823b7268e5cdd654210b51754b5e07d92cdf1eab1e21dfc30136f5b5a block 231 gas 891800"
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "name": "NEG duplicate signer (one key counted twice) reverts",
+      "pass": true,
+      "detail": "0x8f251f7cfbab9433f0dc557a1dfe0a32d9a5a68924ac6291df20912e080b628d block 232 gas 723864"
+    },
+    {
+      "run": "C2",
+      "section": "stage",
+      "name": "local network eth_getPqMigrationStage == stage4PurePq",
+      "pass": true,
+      "detail": "{\"block\": \"0x108\", \"chainId\": \"0x736f\", \"stage\": \"stage4PurePq\", \"stage1Block\": \"0xa\", \"stage2Block\": \"0x14\", \"stage3Block\": \"0x1e\", \"stageIndex\": \"0x4\"}"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "Stage4PQAccount (PQ smart account) deployed",
+      "pass": true,
+      "detail": "0x15bdF0F3Ca2959282208ad6E9a2425c31e9aBDCe 0x0a599ac48b452db03463b8d71f8b3580c80bc4ff902b67f02b8ff79147378b48 block 265 gas 7408616"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "owner key registered: SSTORE2 pointer holds STOP + 1,952 B key, keyHash = keccak256(pk)",
+      "pass": true,
+      "detail": "0x8affefcc7ba2f16e00a739439907a8bbfdcbb23b1a8d95d3f733753fd45b88b3 block 266 gas 3456971 pointer 0xEf829181D249a0CC959B46BadA90726A7032B90F"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "NEG second key registration reverts",
+      "pass": true,
+      "detail": "0x9c271388d494d49a60a7785c25582b13f747f512dc27d41cc8452f92e57d541a block 268 gas 144280"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "PQ smart account executes owner-signed native transfer (relayed by recipient)",
+      "pass": true,
+      "detail": "0x0a30e85cd4aa86c01ffd96308f547dbb66f6fe3e27c98ea4c6a873c9bdc11b28 block 269 gas 240536 precompileGas(log) 17776 | re-evaluated as PASS: receipt status 0x1, PQ account nonce 0 -> 1, native transfer log 0.1 XDC from the PQ account to the recipient; the relayer paid gas, so the recipient balance delta is not exactly 0.1 XDC"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "PQ smart account executes owner-signed ERC-20 transfer",
+      "pass": true,
+      "detail": "0x7dc73383e618ea8d825987aac1bde4f9e3fbe9f441c8c6db98aea9c9ef16d177 block 271 gas 246680"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "NEG tampered ML-DSA-65 signature reverts InvalidPQSignature, nonce stays 2",
+      "pass": true,
+      "detail": "0xf688c3d30f6d5e6e0f1c5142526ed72aec46713b2de10163ea464402923406db block 272 gas 240536 eth_call error 0x7fd2fae9"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "NEG signature from a non-owner ML-DSA-65 key reverts, balance unchanged",
+      "pass": true,
+      "detail": "0x2e6dbe0d976508f0501a0528f09cb0b27f599482e59af9bc00ac1568fb1f6d25 block 273 gas 240536"
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "name": "NEG replayed earlier signature reverts (nonce bound into digest)",
+      "pass": true,
+      "detail": "0x9649e285aa6389f2e431a1af3aeb64f21b0b65242ae45062fe325152ff0b54d6 block 274 gas 240536"
+    },
+    {
+      "run": "D",
+      "section": "stage",
+      "name": "local network eth_getPqMigrationStage == stage4PurePq",
+      "pass": true,
+      "detail": "{\"block\": \"0x126\", \"chainId\": \"0x736f\", \"stage\": \"stage4PurePq\", \"stage1Block\": \"0xa\", \"stage2Block\": \"0x14\", \"stage3Block\": \"0x1e\", \"stageIndex\": \"0x4\"}"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "eth_getPqPrecompiles lists 0x0101, 0x0113 and 0x0115",
+      "pass": true,
+      "detail": "000101 PQ_VERIFY, 000113 VERIFY_MLDSA65, 000115 VERIFY_SLHDSA_SHA2_128S"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000113 ML-DSA-65 fresh valid signature -> 1",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000113 ML-DSA-65 1-byte tampered signature -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000113 ML-DSA-65 1-byte tampered message -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "0x0101 PQ_VERIFY scheme 2 (ML-DSA-65) fresh valid signature -> 1",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "0x0101 PQ_VERIFY scheme 2 (ML-DSA-65) 1-byte tampered signature -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000115 SLH-DSA-SHA2-128s fresh valid signature -> 1",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000115 SLH-DSA-SHA2-128s 1-byte tampered signature -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000115 SLH-DSA-SHA2-128s 1-byte tampered message -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "0x0101 PQ_VERIFY scheme 4 (SLH-DSA-SHA2-128s) fresh valid signature -> 1",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "0x0101 PQ_VERIFY scheme 4 (SLH-DSA-SHA2-128s) 1-byte tampered signature -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000113 ML-DSA-65 published fixture vector valid -> 1, tampered -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001 / 0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "000115 SLH-DSA-SHA2-128s published fixture vector valid -> 1, tampered -> 0",
+      "pass": true,
+      "detail": "0x0000000000000000000000000000000000000000000000000000000000000001 / 0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "run": "D",
+      "section": "precompiles",
+      "name": "0x0101 PQ_VERIFY unknown scheme id 3 does not return 1",
+      "pass": true,
+      "detail": "result 0x0000000000000000000000000000000000000000000000000000000000000000 error None"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 XDCValidator predeploy present (14,452 bytes)",
+      "pass": true,
+      "detail": "14452 bytes"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 minimums: candidate 10,000,000 XDC, voter 25,000 XDC; withdraw delays 1,296,000 / 432,000 blocks",
+      "pass": true,
+      "detail": "{\"minCandidateCap\": 10000000, \"minVoterCap\": 25000, \"candidateWithdrawDelay\": 1296000, \"voterWithdrawDelay\": 432000}"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 getCandidates lists the 4 genesis validators",
+      "pass": true,
+      "detail": "[\"0x03800C14E48BB6067eb4A8E2d61f490f130c56d7\", \"0xdf09b09cb3AdBcaA30A51F7911241fA3F63e068F\", \"0xC5348128A2A80426A683484fA23D64cc32E4Aea8\", \"0x3Ca0607F0F1230d175dEe00D2B6C671dFE346304\"]"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 uploadKYC succeeds in Stage 4 (Type 0x00)",
+      "pass": true,
+      "detail": "0x6ccca4ae8cc679b734b2de6ba4bff3b76246e1890ecac8f4c50489d3c0149800 block 296 gas 239444 type 0x0"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "NEG 0x0088 propose below the candidate minimum reverts",
+      "pass": true,
+      "detail": "0x94d2987198e1f621a92d0b28f548bafd2ee19bd3fd7236a5984cd138aa26c616 block 297 gas 23711"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "NEG 0x0088 propose by an owner without KYC reverts",
+      "pass": true,
+      "detail": "0xfb740664ce6e9226fbaa6003e15c5d5021cec89c8258853e0c4e47e8c6821bbd block 298 gas 23711"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "NEG 0x0088 vote below the voter minimum reverts",
+      "pass": true,
+      "detail": "0x27be0b868c5eccc8211e3221d0d533492716a98c30c6601bd967edee378799df block 299 gas 24082"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 vote of 30,000 XDC recorded for the voter in Stage 4",
+      "pass": false,
+      "detail": "None block None gas None voterCap 0 -> 0 XDC",
+      "superseded": "voter balance below 30,000 XDC; transaction not sent"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "0x0088 unvote of 5,000 XDC leaves 25,000 XDC (Type 0x01)",
+      "pass": false,
+      "detail": "0x45de3f50eaf53668887bd9b731d5a37f4e8230dc6296076cc3223c7ccafbafc6 block 300 gas 19352 voterCap 0 XDC",
+      "superseded": "no vote existed to unvote"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "NEG 0x0088 unvote by an address with no vote reverts",
+      "pass": true,
+      "detail": "0xf5411c9e16aa2146d5f22fd065959b300b215ffb79a13f0f07ae0d5ddb437ac4 block 301 gas 19352"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "name": "NEG 0x0088 resign by a non-owner reverts",
+      "pass": false,
+      "detail": "0xeb167274e92eb756db2868615f55ff289dc3cada22bc49039edf1287c0b05f9d block 302 gas 18342",
+      "superseded": "status 0x0 as expected; the extra isCandidate() condition in the script reads false for genesis validators"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "0x009b PQRegistry v2 predeploy present (19,102 bytes), slot 0 epochLen 900 / gapLen 450",
+      "pass": true,
+      "detail": "{\"codeBytes\": 19102, \"slot0\": \"0x1c20000000000000384\", \"epochLen\": 900, \"gapLen\": 450, \"freezeBlock\": 0, \"frozen\": 0, \"currentEpoch\": 0, \"targetEpoch\": 1}"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "0x009b frozen() == false (freezeBlock 0 on this local network)",
+      "pass": true,
+      "detail": "frozen 0 freezeBlock 0"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "NEG 0x009b registerOwnerPQ with tampered proof-of-possession reverts",
+      "pass": true,
+      "detail": "0x79695d8b1f267aa244fc56d11c6ba6bda4ded9192e4f20292e38fbf0312db06c block 303 gas 363416 eth_call error 0x39cc9bc2"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "0x009b registerOwnerPQ (ML-DSA-65) succeeds; ownerPqHash[deployer] = keccak256(abi.encode(scheme, pk))",
+      "pass": true,
+      "detail": "0x07f24eefe1b3e0037746ef07a18d69bec6552a9cf03151417a72964bbe5929b5 block 304 gas 470072 stored 0xb51dd736c1426f8cc7a522451aa7ae56b237cbaab4a4fad4b451b005fbb07f01"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "NEG 0x009b second registerOwnerPQ for the same owner reverts (write-once)",
+      "pass": true,
+      "detail": "0x06447372e9c6cbfbf4c14b2d5a1233f652dbda77a41f69932310946ef12f2eca block 305 gas 363416"
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "name": "0x009b registerOwnerPQ (SLH-DSA-SHA2-128s) succeeds; ownerPqHash[owner3] matches",
+      "pass": true,
+      "detail": "0xe2811ff4df0ec3aa61f5469ef19c67aaee19640113dd1912ae654bf944d68258 block 306 gas 561900 stored 0xa22b2f3f6bffa19628ec8ac8c96e403b01df17b16c31b197d4acbe556630cd0a"
+    },
+    {
+      "run": "D",
+      "section": "system-vault",
+      "name": "NEG onboardPQNewcomer before the freeze reverts NotFrozenYet(); PQOwnerVault not created",
+      "pass": true,
+      "detail": "0x8ef953c8d14c7923da5729c0076ee086778d16b81a708e650cb1ab6da1e7c166 block 307 gas 885656 eth_call error 0xeba6e6ff (NotFrozenYet 0xeba6e6ff)"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "name": "frame account C key matches its stored key word",
+      "pass": true,
+      "detail": "0xAA62A9DaEcf87A89Fc264785305EC847eb169508"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "name": "NEG tampered Type 0x06 rejected for its signature; frame account nonce unchanged",
+      "pass": true,
+      "detail": "frame transaction rejected: validation prefix: invalid frame execution: proof frame claim does not hold nonce 2"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "name": "NEG Type 0x06 with wrong nonce rejected; frame account nonce unchanged",
+      "pass": true,
+      "detail": "frame transaction rejected: validation prefix: nonce too high, expected 2, got 7 nonce 2"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "name": "NEG Type 0x06 with total max_fee below max_gas x base fee rejected; nonce unchanged",
+      "pass": true,
+      "detail": "max priority fee per gas higher than max fee per gas nonce 2"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "name": "Type 0x04 EIP-7702 delegation mined with status 1; authority code = 0xef0100 || frame account B",
+      "pass": true,
+      "detail": "0x4a1d5a80e6b0f1ef689d0cda178b7b19921600580390b8bb40427f25f3ed2e9e block 179 gas 250606 authority 0xCB4C9A2D0d88dDd349E7E80457A6888B5709c5C7 code 0xef0100211a75371f3bc20b4e3202b5d0f7e83162c339ab"
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "name": "0x0088 vote of 30,000 XDC recorded for the voter in Stage 4 (Type 0x02)",
+      "pass": false,
+      "detail": "0xf4ad6bd633ebaffca35469b044adfccd1bde558dd20f9f9b61030dc789a33953 block 317 gas 26390 voterCap 0 -> 0 XDC "
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "name": "0x0088 unvote of 5,000 XDC leaves 25,000 XDC (Type 0x01)",
+      "pass": false,
+      "detail": "0x858cb5f385ce51d250ac4d9e99272b97d8b94b96d1f58830edad5d7da5090aaf block 318 gas 19352 voterCap 0 XDC"
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "name": "NEG 0x0088 unvote above the voter cap reverts; voter cap unchanged",
+      "pass": true,
+      "detail": "0x5bd08924ddcc7254e13069cc8b235cb24eb7e577527be966b16b0f3d169e63f7 block 319 gas 19352"
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "name": "NEG 0x0088 resign by a non-owner reverts; candidate owner unchanged",
+      "pass": true,
+      "detail": "0x906bc72d2029ab9ad269dc75c6f53b32af19ad3374941bc7ca2999b74e2e6457 block 320 gas 18342 owner 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7"
+    }
+  ],
+  "transactions": [
+    {
+      "run": "A",
+      "section": "funding",
+      "label": "fund 0x85d996CABDF9de4d73a6bB26Dd65D138aee410D0 with 10,000 XDC from the local genesis test account",
+      "tx": "0xe582038b34e737c31c886441889f8245d8bc5f1e64ded416f227acd274d5e757",
+      "block": 52,
+      "status": "0x1",
+      "gasUsed": 204600,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "funding",
+      "label": "fund 0x9a986E83eEBA7e53A7b0EB0c05A07CfEf2017613 with 10,000 XDC from the local genesis test account",
+      "tx": "0xd0a07530ff8c30cd91f35d1e3ec48c5bed56ab2e60f761842287de4c443e12c6",
+      "block": 53,
+      "status": "0x1",
+      "gasUsed": 204600,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "funding",
+      "label": "fund 0xa7A90Dee8fBE6F756389B139B9FaD08de4a45426 with 10,000 XDC from the local genesis test account",
+      "tx": "0x3b35835e00a2f981c48463e3c3ecd990202c6348425f9a9235da13e63f1e49f1",
+      "block": 54,
+      "status": "0x1",
+      "gasUsed": 204600,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "funding",
+      "label": "fund 0x8e996Df56fA32fbbACDBe66d47108B92F4ae9414 with 10,000 XDC from the local genesis test account",
+      "tx": "0xa2c6f2c30d21b3df971546e71a36a005bab9b151fa6579c1946a44e93de4ab1b",
+      "block": 55,
+      "status": "0x1",
+      "gasUsed": 204600,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "funding",
+      "label": "fund 0xE73528627Bd0647013fa25Ece1C854F083583339 with 10,000 XDC from the local genesis test account",
+      "tx": "0x97257ae833b8a2970ad830a8085aebf5a5c2650c9683cb6ebf8d6eb4593b513f",
+      "block": 56,
+      "status": "0x1",
+      "gasUsed": 204600,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "0x00 legacy transfer 1 wei bob -> recipient",
+      "tx": "0x3d69aacc0d8dc11547331eb44093757488dd3e275a069669576d1ba9ae2b53c0",
+      "block": 57,
+      "status": "0x1",
+      "gasUsed": 21000,
+      "type": "0x0",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4Token",
+      "tx": "0xfa3fc6f98effc9ed762a6842427186f965d7d2c3fdf2efd13408f4cbca217e4b",
+      "block": 58,
+      "status": "0x1",
+      "gasUsed": 2687981,
+      "type": "0x2",
+      "contractAddress": "0xf5fa1d070df9c84f17fe305830d8cceefc981bbf",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "0x01 EIP-2930 transfer 1000 S4T to bob with access list",
+      "tx": "0x63eab357ddb717a391cdc944a0f3412e41fc191f88e034189b02d6312d1f6dc9",
+      "block": 59,
+      "status": "0x1",
+      "gasUsed": 146821,
+      "type": "0x1",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "0x02 EIP-1559 transfer 100 S4T bob -> recipient",
+      "tx": "0x4375d7494e8d979a4d9f92d1de905a4808117a09a9de74245462d1bc39f37a7d",
+      "block": 60,
+      "status": "0x1",
+      "gasUsed": 140593,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "deploy fresh 0x81a3 leanSPHINCS-144 frame account (Type 0x02 create, funded 10 XDC)",
+      "tx": "0x1b6856ef99c993fff07fee6963a7d05b0ac2226e9714cda4cb13c92618ca4baf",
+      "block": 61,
+      "status": "0x1",
+      "gasUsed": 381549,
+      "type": "0x2",
+      "contractAddress": "0x6216b9628fa6f9cd4a9a7f8b65c25a53d4b7fbf9",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "0x04 EIP-7702 set-code: fresh EOA delegates to the PQ frame account",
+      "tx": "0xdd1206332a8f711e7ab8f1870cd98fd566f7e619d8e1f73da9769b58e0fe5eee",
+      "block": 62,
+      "status": "0x0",
+      "gasUsed": 500000,
+      "type": "0x4",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "0x06 EIP-8141 frame tx: leanSPHINCS-144 signed transfer of 1 wei",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "transaction gas price below minimum: gas tip cap 0, minimum needed 1"
+    },
+    {
+      "run": "A",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx with 1 signature byte flipped",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "transaction gas price below minimum: gas tip cap 0, minimum needed 1"
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "label": "ERC-20 approve recipient to spend 50 S4T",
+      "tx": "0xc5ef4283dffde25b120d2ebcca0a7d4bb0d4b6ab84d7218f3d44410d9d3d7cc3",
+      "block": 65,
+      "status": "0x1",
+      "gasUsed": 127891,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "label": "ERC-20 transferFrom bob -> owner2 20 S4T (Type 0x00)",
+      "tx": "0x4e16975eb80d67355da1b0038d663480327bfae72f5c88ffb4c6e2b424fa0ffa",
+      "block": 66,
+      "status": "0x1",
+      "gasUsed": 153569,
+      "type": "0x0",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "label": "NEG ERC-20 transferFrom 31 S4T above allowance",
+      "tx": "0xf7b70b621dfe8b286cc0c94953bd1e62ff8baea0137e0869775271a613d51bcf",
+      "block": 67,
+      "status": "0x0",
+      "gasUsed": 21400,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc20",
+      "label": "NEG ERC-20 mint by non-minter",
+      "tx": "0x2dd9c20eb182d49e599951bb6a3293c00744111e86be5bd23f798acc6c1e4001",
+      "block": 68,
+      "status": "0x0",
+      "gasUsed": 19352,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4NFT",
+      "tx": "0xec244fd891ca8a6bb337ad1198341824ac0d52803a4102c02655e9d13bba3258",
+      "block": 69,
+      "status": "0x1",
+      "gasUsed": 4433953,
+      "type": "0x2",
+      "contractAddress": "0x74cfad1bb20850b7693fec263e89556c17df3f0e",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4NFTReceiver",
+      "tx": "0xc114cbcac357f72abca4b03a5126367e0bda86abc3d21e4d4287555d06ce128a",
+      "block": 70,
+      "status": "0x1",
+      "gasUsed": 571433,
+      "type": "0x2",
+      "contractAddress": "0x1c966a4d42638c1d41869f20b4797e37dc43e407",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "ERC-721 mint token 1 to bob",
+      "tx": "0x18e83dbf78c82fa3034cbf5fdb9e4bf2895ae7b6da8b5913d19cc22f0134e161",
+      "block": 71,
+      "status": "0x1",
+      "gasUsed": 349827,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "ERC-721 mint token 2 to bob",
+      "tx": "0xdbc688d15440569ceb03a9d2076b6410200f13d0dafd83ee356981e8953a255d",
+      "block": 72,
+      "status": "0x1",
+      "gasUsed": 251907,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "ERC-721 approve recipient for token 1 (Type 0x01)",
+      "tx": "0x4331ef095407594b800bf32e4c661e3466415043f3dc5a93c63b7caa92f1bfd1",
+      "block": 73,
+      "status": "0x1",
+      "gasUsed": 130286,
+      "type": "0x1",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "ERC-721 transferFrom token 1 bob -> recipient",
+      "tx": "0x09132f6f758e01112fbbb1f4948b8993aa4ea350f7245635bef33366a24f5830",
+      "block": 74,
+      "status": "0x1",
+      "gasUsed": 154259,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "ERC-721 safeTransferFrom token 2 bob -> receiver contract",
+      "tx": "0xd660053e0952d92b1a5e864064648460777f01859cfc35836374a316fcaa84a9",
+      "block": 75,
+      "status": "0x1",
+      "gasUsed": 148416,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "erc721",
+      "label": "NEG ERC-721 transfer token 1 by non-owner",
+      "tx": "0x6b3561b7856e5c721309db823ab74c62859213438bb924dbeb4401654434e29d",
+      "block": 76,
+      "status": "0x0",
+      "gasUsed": 23154,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4LogicV1",
+      "tx": "0x4b8246965344f685e2bf508076e82ad8753b0d39af19cc60785303317efc1480",
+      "block": 77,
+      "status": "0x1",
+      "gasUsed": 1095431,
+      "type": "0x2",
+      "contractAddress": "0x32aa28f8fdcacedaf567e1ccf931148e4d199c92",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4LogicV2",
+      "tx": "0xc704bcd97fb3c53cb3e6c58d782f7fa0322597eda1f3130dad7f2aee18d18c2d",
+      "block": 78,
+      "status": "0x1",
+      "gasUsed": 1219130,
+      "type": "0x2",
+      "contractAddress": "0x50f7e34698669ec1c0703909bc9a37a47bdfa72b",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4Proxy",
+      "tx": "0x54fb2bbd56128f30c888ab029ae4dc3e182cb6fab7d20daa66c9501e07c39dfb",
+      "block": 79,
+      "status": "0x1",
+      "gasUsed": 779276,
+      "type": "0x2",
+      "contractAddress": "0x6600211ffe785e91b953b97bed2c6b15f822b10d",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "uups-proxy",
+      "label": "proxy setValue(21)",
+      "tx": "0x4f0f695e11d20dd4a6d6a62743a374256dfa78bdf8f1e694d385ec9b6b2a7aca",
+      "block": 80,
+      "status": "0x1",
+      "gasUsed": 132816,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "uups-proxy",
+      "label": "NEG proxy upgradeTo(V2) by non-owner",
+      "tx": "0x8b9ffbff4f0bc27bb85f29fca2b2b8e7c52688f87c6cb1e7cbea1dcda38d9ea6",
+      "block": 81,
+      "status": "0x0",
+      "gasUsed": 23019,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "uups-proxy",
+      "label": "proxy upgradeTo(V2) by owner",
+      "tx": "0xeff86ceb3b23621486ef827c747da5bc1f5f619fed64db1e995d864de9640aed",
+      "block": 82,
+      "status": "0x1",
+      "gasUsed": 33237,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4Escrow A",
+      "tx": "0x02ff87efb014b3ea34c932101c91e2a5eadf733cf1b53847baa243490a829709",
+      "block": 83,
+      "status": "0x1",
+      "gasUsed": 2171253,
+      "type": "0x2",
+      "contractAddress": "0xc142274f9da9fe54130bcef8fcedb6d65c1f216c",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "label": "escrow A deposit 5 XDC",
+      "tx": "0xc15ea61cf993df4df4fa37f7d35a14436ce902f7c0b7dfd324703f11bf323659",
+      "block": 84,
+      "status": "0x1",
+      "gasUsed": 243092,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "label": "NEG escrow A release by non-arbiter",
+      "tx": "0x6fd6436ad9cb496bf58be973ec6dadd268d2931276a8115f491a0662cec22f6d",
+      "block": 85,
+      "status": "0x0",
+      "gasUsed": 15318,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "label": "escrow A release to seller",
+      "tx": "0xc2c84e8b4518afa17d843790eec60feb097ec86c2a6f2964f63fc579007ab1cd",
+      "block": 86,
+      "status": "0x1",
+      "gasUsed": 43414,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "contracts",
+      "label": "deploy Stage4Escrow B (Type 0x00)",
+      "tx": "0x1dcf41ca0e16682cc9f8b7084bc2a1e6ccd4c6b3b3199aec59156bb20483f684",
+      "block": 87,
+      "status": "0x1",
+      "gasUsed": 2171253,
+      "type": "0x0",
+      "contractAddress": "0x46ef93e0360f7cfaaa3b500ef99f0201c79f1c6a",
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "label": "escrow B deposit 2 XDC",
+      "tx": "0x19d7b36d06b596d3547993894d950647fd8c5bdb6d8506355c961f56997035cf",
+      "block": 88,
+      "status": "0x1",
+      "gasUsed": 243092,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "A",
+      "section": "escrow",
+      "label": "escrow B refund to buyer",
+      "tx": "0x2aa54d0f26cf20c08d221c3f03c5fa19cd9561c4eda748be569e3a40f99fc6a6",
+      "block": 89,
+      "status": "0x1",
+      "gasUsed": 43370,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "deploy fresh 0x81a3 leanSPHINCS-144 frame account B (Type 0x02 create, funded 10 XDC)",
+      "tx": "0x033225e6d960b5b5e5fad71b91054a704e094c0750c2dff76428127c7b6312dd",
+      "block": 148,
+      "status": "0x1",
+      "gasUsed": 381549,
+      "type": "0x2",
+      "contractAddress": "0x211a75371f3bc20b4e3202b5d0f7e83162c339ab",
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "0x04 EIP-7702 set-code to plain recipient: fresh EOA delegates to the PQ frame account",
+      "tx": "0xf41774c6a6824aa3e63bdef7b8ebb4ee44e4dc0483b57a6e2165c799b9c7cfeb",
+      "block": 149,
+      "status": "0x0",
+      "gasUsed": 200000,
+      "type": "0x4",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "NEG 0x04 authorization with wrong authority nonce (7)",
+      "tx": "0xba0a6f807ec1c79904c226ab0c63f57994c9479e6d0cc30bdf504b74162edf1d",
+      "block": 150,
+      "status": "0x1",
+      "gasUsed": 22816,
+      "type": "0x4",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "0x06 EIP-8141 frame tx: leanSPHINCS-144 signed transfer of 1 wei",
+      "tx": "0x8cb2bcfa1f71d402a9022f437bd25babcfc0b013474de8c3868491cfb6bc920d",
+      "block": 151,
+      "status": "0x0",
+      "gasUsed": 384672,
+      "type": "0x6",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx with 1 signature byte flipped",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "frame transaction rejected: validation prefix: invalid frame execution: proof frame claim does not hold"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx with nonce too high",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "frame transaction rejected: validation prefix: nonce too high, expected 2, got 7"
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "0x04 EIP-7702 set-code to plain recipient, gas 1000000: fresh EOA delegates to the PQ frame account",
+      "tx": "0x4a1d5a80e6b0f1ef689d0cda178b7b19921600580390b8bb40427f25f3ed2e9e",
+      "block": 179,
+      "status": "0x1",
+      "gasUsed": 250606,
+      "type": "0x4",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "deploy fresh 0x81a3 leanSPHINCS-144 frame account C (Type 0x02 create, funded 10 XDC)",
+      "tx": "0x62fef451a98c3d74aec39e9b979900d0b041ec1d18bacaab3593329a48855e31",
+      "block": 192,
+      "status": "0x1",
+      "gasUsed": 381549,
+      "type": "0x2",
+      "contractAddress": "0xaa62a9daecf87a89fc264785305ec847eb169508",
+      "sendError": null
+    },
+    {
+      "run": "B",
+      "section": "tx-types",
+      "label": "0x06 EIP-8141 frame tx: leanSPHINCS-144 signed transfer of 1 wei to an existing account",
+      "tx": "0x42e5fd87472c049400fd1edbefb0c28bd6a51053e1db0f2b7b33a404fe61c59c",
+      "block": 193,
+      "status": "0x1",
+      "gasUsed": 384672,
+      "type": "0x6",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "contracts",
+      "label": "deploy Stage4PQAccount",
+      "tx": "0x6e9fedc01400597cd1f36dbc12e496d739d48ce72e658c22dd4b7d9a9d80ad33",
+      "block": 217,
+      "status": "0x1",
+      "gasUsed": 3498251,
+      "type": "0x2",
+      "contractAddress": "0xfe116e604de132ed287e900a1901854ddf80a04d",
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "registerKey: store ML-DSA-65 owner key (1,952 B) in SSTORE2",
+      "tx": "0x916df8b1410102f4840d39d48718aac5584770a9bbe8dd58a1c8d3b29e807789",
+      "block": 218,
+      "status": "0x1",
+      "gasUsed": 467342,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "fund PQ smart account with 1 XDC",
+      "tx": "0x31a1f25d2c4928f90a6c854d08d2ad64d22eb9385e222d808fe7b4bde83138c9",
+      "block": 219,
+      "status": "0x1",
+      "gasUsed": 21062,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "NEG registerKey again by another sender",
+      "tx": "0xbe05e13f99f76bb008829113a977f17d7c6cc8be4d4c67dba31780c3f91ec532",
+      "block": 220,
+      "status": "0x0",
+      "gasUsed": 144280,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "relayed execute: ML-DSA-65 owner signature sends 0.1 XDC to recipient",
+      "tx": "0xf72bf11cc4731c4b2453c24c8c06f8a72f8bb642e949f14e99bc8e7dfa4b36e5",
+      "block": 221,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "mint 50 S4T to PQ smart account",
+      "tx": "0x257764b65f688781d04a65e440545f350f11908d114833d1c127f58093808853",
+      "block": 222,
+      "status": "0x1",
+      "gasUsed": 140348,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "relayed execute: ML-DSA-65 signed ERC-20 transfer of 5 S4T from PQ account to owner3",
+      "tx": "0xeb457ed99cea09383177e1fefc641beb33d40364a4b2f0fb04e0259349a66090",
+      "block": 223,
+      "status": "0x0",
+      "gasUsed": 246680,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "NEG relayed execute with 1-byte tampered ML-DSA-65 signature",
+      "tx": "0x8549045bc4a6f4736af53c89b7536f4e9c958ca6c6e4fb1a0eea1fe12106b156",
+      "block": 224,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "NEG relayed execute signed by a different ML-DSA-65 key",
+      "tx": "0x485fd911e58022f372005fa8de2424af5f9e61611d6f671792a0b4ed7beff2eb",
+      "block": 225,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-account",
+      "label": "NEG replay of the nonce-0 ML-DSA-65 signature at nonce 2",
+      "tx": "0xb5d7d21c587614c2ff502a04d8b7272a3b49ab07aec8ebd98f4455bf9938e53e",
+      "block": 226,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "contracts",
+      "label": "deploy Stage4PQMultisig",
+      "tx": "0xcbc5130da2f2a3dc374cfa5fd8f0b5e26663214a94c8107d3a98f35c604ce59c",
+      "block": 227,
+      "status": "0x1",
+      "gasUsed": 3116100,
+      "type": "0x2",
+      "contractAddress": "0xa177730630d12c061be12f35b21c601dc9df2bca",
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "label": "fund PQ 2-of-3 multisig with 1 XDC",
+      "tx": "0x751cea6ca7feaf84372cbfb89290d95911064ced10f1708df77397b387c3dcaa",
+      "block": 228,
+      "status": "0x1",
+      "gasUsed": 21067,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "label": "2-of-3 execute with ML-DSA-65 signers 0+1: pay 0.2 XDC to owner3",
+      "tx": "0xa0731eaa553e8a832012b79104c1020bc4f092e1432e481ba9eae2fd7f8e2355",
+      "block": 229,
+      "status": "0x1",
+      "gasUsed": 723864,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "label": "2-of-3 execute with ML-DSA-65 signer 1 + SLH-DSA-SHA2-128s recovery signer 2: pay 0.1 XDC",
+      "tx": "0xb6e788262fb8b8bd8d9b524b435834cbe71bd0b5e308fef3c530fb326842e09f",
+      "block": 230,
+      "status": "0x1",
+      "gasUsed": 891800,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "label": "NEG 2-of-3 execute with tampered SLH-DSA-SHA2-128s signature",
+      "tx": "0x4d3745d823b7268e5cdd654210b51754b5e07d92cdf1eab1e21dfc30136f5b5a",
+      "block": 231,
+      "status": "0x0",
+      "gasUsed": 891800,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C",
+      "section": "pq-multisig",
+      "label": "NEG 2-of-3 execute with duplicate signer ids [0,0]",
+      "tx": "0x8f251f7cfbab9433f0dc557a1dfe0a32d9a5a68924ac6291df20912e080b628d",
+      "block": 232,
+      "status": "0x0",
+      "gasUsed": 723864,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "contracts",
+      "label": "deploy Stage4PQAccount",
+      "tx": "0x0a599ac48b452db03463b8d71f8b3580c80bc4ff902b67f02b8ff79147378b48",
+      "block": 265,
+      "status": "0x1",
+      "gasUsed": 7408616,
+      "type": "0x2",
+      "contractAddress": "0x15bdf0f3ca2959282208ad6e9a2425c31e9abdce",
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "registerKey: store ML-DSA-65 owner key (1,952 B) in SSTORE2",
+      "tx": "0x8affefcc7ba2f16e00a739439907a8bbfdcbb23b1a8d95d3f733753fd45b88b3",
+      "block": 266,
+      "status": "0x1",
+      "gasUsed": 3456971,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "fund PQ smart account with 1 XDC",
+      "tx": "0xb6d74cdbf7c3ccc903179112ffe40a06963462ecd2b8d52d1b9ed64eba34fcec",
+      "block": 267,
+      "status": "0x1",
+      "gasUsed": 21055,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "NEG registerKey again by another sender",
+      "tx": "0x9c271388d494d49a60a7785c25582b13f747f512dc27d41cc8452f92e57d541a",
+      "block": 268,
+      "status": "0x0",
+      "gasUsed": 144280,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "relayed execute: ML-DSA-65 owner signature sends 0.1 XDC to recipient",
+      "tx": "0x0a30e85cd4aa86c01ffd96308f547dbb66f6fe3e27c98ea4c6a873c9bdc11b28",
+      "block": 269,
+      "status": "0x1",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "mint 50 S4T to PQ smart account",
+      "tx": "0xe92b5d9d4e16a3323d2396043bda84fe592b74b2f90766b5386eaf4fa7887546",
+      "block": 270,
+      "status": "0x1",
+      "gasUsed": 140348,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "relayed execute: ML-DSA-65 signed ERC-20 transfer of 5 S4T from PQ account to owner3",
+      "tx": "0x7dc73383e618ea8d825987aac1bde4f9e3fbe9f441c8c6db98aea9c9ef16d177",
+      "block": 271,
+      "status": "0x1",
+      "gasUsed": 246680,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "NEG relayed execute with 1-byte tampered ML-DSA-65 signature",
+      "tx": "0xf688c3d30f6d5e6e0f1c5142526ed72aec46713b2de10163ea464402923406db",
+      "block": 272,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "NEG relayed execute signed by a different ML-DSA-65 key",
+      "tx": "0x2e6dbe0d976508f0501a0528f09cb0b27f599482e59af9bc00ac1568fb1f6d25",
+      "block": 273,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "C2",
+      "section": "pq-account",
+      "label": "NEG replay of the nonce-0 ML-DSA-65 signature at nonce 2",
+      "tx": "0x9649e285aa6389f2e431a1af3aeb64f21b0b65242ae45062fe325152ff0b54d6",
+      "block": 274,
+      "status": "0x0",
+      "gasUsed": 240536,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "0x0088 uploadKYC by owner3 (Type 0x00)",
+      "tx": "0x6ccca4ae8cc679b734b2de6ba4bff3b76246e1890ecac8f4c50489d3c0149800",
+      "block": 296,
+      "status": "0x1",
+      "gasUsed": 239444,
+      "type": "0x0",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "NEG 0x0088 propose with 1,000 XDC (below 10,000,000 XDC candidate minimum)",
+      "tx": "0x94d2987198e1f621a92d0b28f548bafd2ee19bd3fd7236a5984cd138aa26c616",
+      "block": 297,
+      "status": "0x0",
+      "gasUsed": 23711,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "NEG 0x0088 propose without KYC (owner2, 1,000 XDC)",
+      "tx": "0xfb740664ce6e9226fbaa6003e15c5d5021cec89c8258853e0c4e47e8c6821bbd",
+      "block": 298,
+      "status": "0x0",
+      "gasUsed": 23711,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "NEG 0x0088 vote 1,000 XDC for 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 (below 25,000 XDC voter minimum)",
+      "tx": "0x27be0b868c5eccc8211e3221d0d533492716a98c30c6601bd967edee378799df",
+      "block": 299,
+      "status": "0x0",
+      "gasUsed": 24082,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "0x0088 vote 30,000 XDC for genesis validator 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 (Type 0x02)",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "insufficient funds for gas * price + value"
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "0x0088 unvote 5,000 XDC from 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 (Type 0x01)",
+      "tx": "0x45de3f50eaf53668887bd9b731d5a37f4e8230dc6296076cc3223c7ccafbafc6",
+      "block": 300,
+      "status": "0x0",
+      "gasUsed": 19352,
+      "type": "0x1",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "NEG 0x0088 unvote by a non-voter (recipient) on 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7",
+      "tx": "0xf5411c9e16aa2146d5f22fd065959b300b215ffb79a13f0f07ae0d5ddb437ac4",
+      "block": 301,
+      "status": "0x0",
+      "gasUsed": 19352,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-0088",
+      "label": "NEG 0x0088 resign of 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 by a non-owner (bob)",
+      "tx": "0xeb167274e92eb756db2868615f55ff289dc3cada22bc49039edf1287c0b05f9d",
+      "block": 302,
+      "status": "0x0",
+      "gasUsed": 18342,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "label": "NEG 0x009b registerOwnerPQ (ML-DSA-65) with tampered proof-of-possession",
+      "tx": "0x79695d8b1f267aa244fc56d11c6ba6bda4ded9192e4f20292e38fbf0312db06c",
+      "block": 303,
+      "status": "0x0",
+      "gasUsed": 363416,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "label": "0x009b registerOwnerPQ: deployer registers an ML-DSA-65 cold owner key",
+      "tx": "0x07f24eefe1b3e0037746ef07a18d69bec6552a9cf03151417a72964bbe5929b5",
+      "block": 304,
+      "status": "0x1",
+      "gasUsed": 470072,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "label": "NEG 0x009b registerOwnerPQ again for the same owner",
+      "tx": "0x06447372e9c6cbfbf4c14b2d5a1233f652dbda77a41f69932310946ef12f2eca",
+      "block": 305,
+      "status": "0x0",
+      "gasUsed": 363416,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-009b",
+      "label": "0x009b registerOwnerPQ: owner3 registers an SLH-DSA-SHA2-128s cold owner key",
+      "tx": "0xe2811ff4df0ec3aa61f5469ef19c67aaee19640113dd1912ae654bf944d68258",
+      "block": 306,
+      "status": "0x1",
+      "gasUsed": 561900,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "system-vault",
+      "label": "NEG 0x009b onboardPQNewcomer before the registry freeze",
+      "tx": "0x8ef953c8d14c7923da5729c0076ee086778d16b81a708e650cb1ab6da1e7c166",
+      "block": 307,
+      "status": "0x0",
+      "gasUsed": 885656,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx with 1 signature byte flipped",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "frame transaction rejected: validation prefix: invalid frame execution: proof frame claim does not hold"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx with nonce too high",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "frame transaction rejected: validation prefix: nonce too high, expected 2, got 7"
+    },
+    {
+      "run": "D",
+      "section": "tx-types",
+      "label": "NEG 0x06 frame tx whose total max_fee is 1 wei",
+      "tx": null,
+      "block": null,
+      "status": null,
+      "gasUsed": null,
+      "type": null,
+      "contractAddress": null,
+      "sendError": "max priority fee per gas higher than max fee per gas"
+    },
+    {
+      "run": "E",
+      "section": "funding",
+      "label": "fund bob with 40,000 XDC from the local genesis test account",
+      "tx": "0x730bbad9c5feb4c0f48693f3c526ac676ed247e84f8cc85261063203507cc1f4",
+      "block": 316,
+      "status": "0x1",
+      "gasUsed": 21000,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "label": "0x0088 vote 30,000 XDC for genesis validator 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 (Type 0x02)",
+      "tx": "0xf4ad6bd633ebaffca35469b044adfccd1bde558dd20f9f9b61030dc789a33953",
+      "block": 317,
+      "status": "0x0",
+      "gasUsed": 26390,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "label": "0x0088 unvote 5,000 XDC from 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 (Type 0x01)",
+      "tx": "0x858cb5f385ce51d250ac4d9e99272b97d8b94b96d1f58830edad5d7da5090aaf",
+      "block": 318,
+      "status": "0x0",
+      "gasUsed": 19352,
+      "type": "0x1",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "label": "NEG 0x0088 unvote 1 XDC more than the remaining voter cap on 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7",
+      "tx": "0x5bd08924ddcc7254e13069cc8b235cb24eb7e577527be966b16b0f3d169e63f7",
+      "block": 319,
+      "status": "0x0",
+      "gasUsed": 19352,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    },
+    {
+      "run": "E",
+      "section": "system-0088",
+      "label": "NEG 0x0088 resign of 0x03800C14E48BB6067eb4A8E2d61f490f130c56d7 by a non-owner (bob)",
+      "tx": "0x906bc72d2029ab9ad269dc75c6f53b32af19ad3374941bc7ca2999b74e2e6457",
+      "block": 320,
+      "status": "0x0",
+      "gasUsed": 18342,
+      "type": "0x2",
+      "contractAddress": null,
+      "sendError": null
+    }
+  ],
+  "summary": {
+    "finalChecks": 81,
+    "finalPassed": 79,
+    "finalFailed": [
+      "0x0088 vote of 30,000 XDC recorded for the voter in Stage 4 (Type 0x02)",
+      "0x0088 unvote of 5,000 XDC leaves 25,000 XDC (Type 0x01)"
+    ],
+    "supersededAttempts": 14
+  },
+  "observedLimits": {
+    "type0x04": "A Type 0x04 whose outer call targets the authority executes the delegated frame-account runtime, which uses frame-only opcodes, so the receipt status is 0x0 although the delegation is written. Pointing the outer call at a plain account gives status 0x1. A gas limit of 200,000 was too low; the successful delegation used 250,606 gas.",
+    "type0x06Fees": "EIP-8141 frame transactions encode a total max_fee. A per-gas fee value is rejected with tip cap 0.",
+    "type0x06NewRecipient": "The SENDER frame budget of 50,000 in the test builder is not enough to pay a fresh empty recipient; the frame fails with status 0x0.",
+    "sstore2": "The first Stage4PQAccount build used creation code that began with STOP, so the SSTORE2 pointer stored no code. The corrected creation code is included in Stage4Suite.sol.",
+    "vote0088": "vote() on the genesis validators reverted with empty data: their validatorsState record stores the owner but isCandidate is false in this genesis. Proposing a new candidate needs 10,000,000 XDC; the largest funded test account held about 950,000 XDC.",
+    "PQOwnerVault": "freezeBlock is 0 on this network, so frozen() is false and PQOwnerVault could not be created. Only the NotFrozenYet() guard was exercised.",
+    "stageScope": "Stages 1 to 3 were observed only through eth_getPqMigrationStage at blocks 10, 20 and 30; the transactions in this manifest were all sent in Stage 4."
+  }
+}

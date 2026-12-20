@@ -368,7 +368,7 @@ Manifest: [`deployments/wave19.json`](deployments/wave19.json)
 | `PQProgrammableWallet` | `0x435D0d71b092BdDc31c1281224f46405A2c43b95` | `0x9e8ea08ee417e8a138b60830879cbce2bd038f10060936ca2dbe42f0b452825e` | 35762 | Track 1: in-place authority rotation ECDSA -> ML-DSA-65 (0x0113) -> SLH-DSA-SHA2-128s (0x0115) with preserved allowances | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 | `PQ3of5Multisig` | `0x615af6b122E8450c100c96912F8fff2F61C0339F` | `0x8cdbd4e9e8be09dad98fcd3d855ee71a3b04a3e38824c2a3d52dabdd47382057` | 35822 | Track 2: single-transaction 3-of-5 ML-DSA-65 multisig, inline public keys vs 4-byte (uint32) public-key registry | [`contracts/wave19/Wave19.sol`](contracts/wave19/Wave19.sol) |
 
-**Total contract addresses documented: 187** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).
 
 
 ## Wave 20: ML-DSA-65 spending-policy vault and unidirectional ML-DSA-65 payment channel
@@ -381,4 +381,19 @@ Manifest: [`deployments/wave20.json`](deployments/wave20.json)
 | `PQAgentPaymentVault` | `0x123A74eF8CA8f73957E8ECbC3E8A93fd401CAA1f` | `0xf8f6f3aeddef1c56119e28b1d9f126b027b91032d2c48efae4d6284e1ea84d05` | 39381 | Track 1: ML-DSA-65 spending-policy vault with merchant allowlist, per-payment cap, epoch cap, deadlines, nonce replay protection, owner freeze and key rotation | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
 | `PQPaymentChannel` | `0x35A5Fb35C485C2c3ca2fFbB75Ed981200E4Edb2d` | `0xb08a65ae43d8710f7fbc45c5e57065dd086ed8af5deca1c48804567823441c79` | 39436 | Track 2: unidirectional ML-DSA-65 payment channel settling cumulative off-chain vouchers on-chain | [`contracts/wave20/Wave20.sol`](contracts/wave20/Wave20.sol) |
 
-**Total contract addresses documented: 187** (plus the accounts referenced by the Hegota probe).
+**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).
+
+
+## Wave 21: post-quantum protocol admin guard (UUPS upgrade, mint and treasury sweep)
+
+Manifest: [`deployments/wave21.json`](deployments/wave21.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `PQProtocolGuard` | `0xf95DC55EA3931Bb2c95487333188372e40d107DC` | `0x69b23ecef5b5edcdb57f47237982c222ea5d0c938b908ed40017352d1156a2c2` | 42810 | Post-quantum protocol admin guard: privileged actions need the classical admin EOA as sender AND a valid 0x0113 ML-DSA-65 signature; break-glass freeze and rotation by the 0x0115 SLH-DSA-SHA2-128s guardian | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
+| `PQGuardedToken` | `0xFe1dB9cC80a33D110D8Ea06383Fe4251ee736943` | `0xd7d4689b092da17a7afc255765a045d7035fbddca041ff9b505f621f9d140af1` | 42811 | ERC-20 W21T (18 decimals) whose mint and treasury sweep are callable only by the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
+| `ProtocolImplV1` | `0xf8546FfCB75bC4aA6e489FC74531aADe1a66e775` | `0x5c141ef3958f86c10fc5ca84a4aa7d76ceb21f453b1f323b468b215b536776e3` | 42813 | UUPS-style logic contract V1 (version 1) behind the EIP-1967 proxy; upgradeTo callable only by the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
+| `ProtocolImplV2` | `0x8c35D299D6702EC809F236B8A70f83B61951D06B` | `0x1d7aab4daaa097cb59bdebeb3987be3067cd5e83d20dca71518dab46110f114c` | 42815 | UUPS-style logic contract V2 (version 2) behind the EIP-1967 proxy; upgradeTo callable only by the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
+| `PQGuardedProxy` | `0x2a32e878a49ce74A82396A90153805f1982E2EF4` | `0x5efb031b4de0732cfe2424771b515c68d85f88a79cc29483e251efd4b0423b88` | 42817 | Minimal EIP-1967 proxy whose upgrades are reachable only through the guard | [`contracts/wave21/Wave21.sol`](contracts/wave21/Wave21.sol) |
+
+**Total contract addresses documented: 192** (plus the accounts referenced by the Hegota probe).

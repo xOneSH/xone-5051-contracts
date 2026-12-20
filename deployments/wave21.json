@@ -1,0 +1,803 @@
+{
+  "wave": "wave21",
+  "title": "Post-quantum protocol admin guard: UUPS upgrades, privileged mints and treasury sweeps need both the classical admin EOA and an ML-DSA-65 (0x0113) signature, with a hash-based SLH-DSA-SHA2-128s (0x0115) break-glass guardian that freezes and rotates the admin",
+  "verifiedDate": "2026-12-20",
+  "network": {
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051
+  },
+  "clientVersion": "xone/v05-rpc-0/v0.2.21-006270e6-19122026/linux-x86_64/rustc1.100.1",
+  "blocks": "42810-42881",
+  "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+  "keyGeneration": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "verifier": {
+    "script": "verifiers/verify_5051_wave21.py",
+    "result": "102/102 PASS"
+  },
+  "articles": {
+    "xoneSh": "https://xone.sh/blog/wave21-pq-protocol-admin-guard-uups-mint-treasury-on-5051/"
+  },
+  "accounts": {
+    "deployer_adminEOA1": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+    "adminEOA2": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+    "relayer_bob": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+    "attacker_nonAdmin": "0x93364D720116B3bb9528276143C9858E5590fede",
+    "sweepRecipient_owner3": "0xe63C1528ff6ACF9fF08c9AA79c99C33f24883bd1"
+  },
+  "pqKeys": {
+    "mlDsaKey1Hash": "0x0b4a1d453acfe021265b865884aa1a45ab2b0013abec2a81d183a09309c65445",
+    "mlDsaKey2Hash": "0x13b73c932e1507a2c0f7ef26a22e7dafe0dda0da37115f75bd75f60bfa29e2d8",
+    "slhDsaGuardianHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+    "slhDsaGuardianPubKey": "0xc5dba84d3f876edd90cacfae9595d0ce36b25003b84e1df806189a0fe21b4072",
+    "mlDsaPkLen": 1952,
+    "mlDsaSigLen": 3309,
+    "slhDsaPkLen": 32,
+    "slhDsaSigLen": 7856
+  },
+  "deployments": [
+    {
+      "name": "PQProtocolGuard",
+      "address": "0xf95DC55EA3931Bb2c95487333188372e40d107DC",
+      "deployTx": "0x69b23ecef5b5edcdb57f47237982c222ea5d0c938b908ed40017352d1156a2c2",
+      "block": 42810,
+      "status": 1,
+      "runtimeBytes": 4141,
+      "gasUsed": 6946004,
+      "estimateGas": 6817241,
+      "usedMinusEstimate": 128763,
+      "source": "contracts/wave21/Wave21.sol",
+      "track": "Post-quantum protocol admin guard: privileged actions need the classical admin EOA as sender AND a valid 0x0113 ML-DSA-65 signature; break-glass freeze and rotation by the 0x0115 SLH-DSA-SHA2-128s guardian"
+    },
+    {
+      "name": "PQGuardedToken",
+      "address": "0xFe1dB9cC80a33D110D8Ea06383Fe4251ee736943",
+      "deployTx": "0xd7d4689b092da17a7afc255765a045d7035fbddca041ff9b505f621f9d140af1",
+      "block": 42811,
+      "status": 1,
+      "runtimeBytes": 1667,
+      "gasUsed": 3012232,
+      "estimateGas": 2852249,
+      "usedMinusEstimate": 159983,
+      "source": "contracts/wave21/Wave21.sol",
+      "track": "ERC-20 W21T (18 decimals) whose mint and treasury sweep are callable only by the guard"
+    },
+    {
+      "name": "ProtocolImplV1",
+      "address": "0xf8546FfCB75bC4aA6e489FC74531aADe1a66e775",
+      "deployTx": "0x5c141ef3958f86c10fc5ca84a4aa7d76ceb21f453b1f323b468b215b536776e3",
+      "block": 42813,
+      "status": 1,
+      "runtimeBytes": 437,
+      "gasUsed": 883669,
+      "estimateGas": 706792,
+      "usedMinusEstimate": 176877,
+      "source": "contracts/wave21/Wave21.sol",
+      "track": "UUPS-style logic contract V1 (version 1) behind the EIP-1967 proxy; upgradeTo callable only by the guard"
+    },
+    {
+      "name": "ProtocolImplV2",
+      "address": "0x8c35D299D6702EC809F236B8A70f83B61951D06B",
+      "deployTx": "0x1d7aab4daaa097cb59bdebeb3987be3067cd5e83d20dca71518dab46110f114c",
+      "block": 42815,
+      "status": 1,
+      "runtimeBytes": 492,
+      "gasUsed": 968655,
+      "estimateGas": 792453,
+      "usedMinusEstimate": 176202,
+      "source": "contracts/wave21/Wave21.sol",
+      "track": "UUPS-style logic contract V2 (version 2) behind the EIP-1967 proxy; upgradeTo callable only by the guard"
+    },
+    {
+      "name": "PQGuardedProxy",
+      "address": "0x2a32e878a49ce74A82396A90153805f1982E2EF4",
+      "deployTx": "0x5efb031b4de0732cfe2424771b515c68d85f88a79cc29483e251efd4b0423b88",
+      "block": 42817,
+      "status": 1,
+      "runtimeBytes": 221,
+      "gasUsed": 883554,
+      "estimateGas": 706676,
+      "usedMinusEstimate": 176878,
+      "source": "contracts/wave21/Wave21.sol",
+      "track": "Minimal EIP-1967 proxy whose upgrades are reachable only through the guard"
+    }
+  ],
+  "transactions": [
+    {
+      "track": "deploy",
+      "label": "deploy PQProtocolGuard",
+      "tx": "0x69b23ecef5b5edcdb57f47237982c222ea5d0c938b908ed40017352d1156a2c2",
+      "block": 42810,
+      "status": 1,
+      "gasUsed": 6946004,
+      "calldataBytes": 4412,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQGuardedToken",
+      "tx": "0xd7d4689b092da17a7afc255765a045d7035fbddca041ff9b505f621f9d140af1",
+      "block": 42811,
+      "status": 1,
+      "gasUsed": 3012232,
+      "calldataBytes": 2060,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy ProtocolImplV1",
+      "tx": "0x5c141ef3958f86c10fc5ca84a4aa7d76ceb21f453b1f323b468b215b536776e3",
+      "block": 42813,
+      "status": 1,
+      "gasUsed": 883669,
+      "calldataBytes": 463,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy ProtocolImplV2",
+      "tx": "0x1d7aab4daaa097cb59bdebeb3987be3067cd5e83d20dca71518dab46110f114c",
+      "block": 42815,
+      "status": 1,
+      "gasUsed": 968655,
+      "calldataBytes": 518,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "deploy",
+      "label": "deploy PQGuardedProxy",
+      "tx": "0x5efb031b4de0732cfe2424771b515c68d85f88a79cc29483e251efd4b0423b88",
+      "block": 42817,
+      "status": 1,
+      "gasUsed": 883554,
+      "calldataBytes": 497,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "baseline",
+      "label": "baseline classical directTransfer 10 W21T",
+      "tx": "0x64b361829851858b4c86a72e186d668e7334b6f008a3528d94bbb63ff4b8605e",
+      "block": 42821,
+      "status": 1,
+      "gasUsed": 140639,
+      "calldataBytes": 68,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "dual",
+      "label": "PASS executeMint 1000 W21T to guard treasury (adminEOA1 + ML-DSA key1)",
+      "tx": "0xd20940487a020c7fa347225f896a17b8d5bd387919064a9c9edc307f85b3969f",
+      "block": 42823,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "dual",
+      "label": "PASS executeTreasurySweep 250 W21T guard treasury -> recipient (adminEOA1 + ML-DSA key1)",
+      "tx": "0x05130e5f56f2c4b1e8288a4207dd27ce650a29a4e03dd06801ad0679d319564b",
+      "block": 42825,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "dual",
+      "label": "PASS executeUpgrade proxy V1 -> V2 (adminEOA1 + ML-DSA key1)",
+      "tx": "0xdf6f8276e5603403e701ae7fe6fa7f49f04e2e0215e8b832d33f683c6c480cf9",
+      "block": 42858,
+      "status": 1,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "neg",
+      "label": "NEG1 adminEOA1 executeUpgrade with tampered ML-DSA-65 sig -> revert",
+      "tx": "0x320eb7d97b66daee6cfd32f8030604c69be45174f8fdbf6b4852362f79971ae6",
+      "block": 42861,
+      "status": 0,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": "InvalidMLDSASignature()"
+    },
+    {
+      "track": "neg",
+      "label": "NEG2 adminEOA1 executeMint replay of mint calldata (nonce 0) -> revert",
+      "tx": "0x82c4ef2f02c60ab9a42504a22a7fe7f5ce2e7b625c711bea563959b0a7853996",
+      "block": 42863,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": "InvalidMLDSASignature()"
+    },
+    {
+      "track": "neg",
+      "label": "NEG3 adminEOA1 executeTreasurySweep with expired deadline -> revert",
+      "tx": "0x23012a569b5a665cd0e6136086fa2f8243c211b9a2d22c71f3e26e4642a1d335",
+      "block": 42865,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": "DeadlineExpired(uint256,uint256)"
+    },
+    {
+      "track": "neg",
+      "label": "NEG4 non-admin EOA executeMint with VALID ML-DSA-65 sig -> revert",
+      "tx": "0x3c02c066fbe9a077c18e0ff077195ef584b723772eaf025b91414fc97fd4b830",
+      "block": 42867,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "txType": "0x2",
+      "revertError": "NotAdmin(address,address)"
+    },
+    {
+      "track": "neg",
+      "label": "NEG5 attacker calls proxy.upgradeTo(V1) directly, bypassing guard -> revert",
+      "tx": "0xd2b260beae95f6957bf8e02b84a49ad3bcc577c812653af915975f8738aeca09",
+      "block": 42868,
+      "status": 0,
+      "gasUsed": 23079,
+      "calldataBytes": 36,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede",
+      "txType": "0x2",
+      "revertError": "NotGuard(address,address)"
+    },
+    {
+      "track": "neg",
+      "label": "NEG6 relayer emergencyFreeze with tampered SLH-DSA-SHA2-128s sig -> revert",
+      "tx": "0x385817815b9db0604cc72e7609e7232d0a02174dcf754432d3b567c1d55e6856",
+      "block": 42871,
+      "status": 0,
+      "gasUsed": 531352,
+      "calldataBytes": 8068,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "txType": "0x2",
+      "revertError": "InvalidSLHDSASignature()"
+    },
+    {
+      "track": "guardian",
+      "label": "PASS relayer emergencyFreeze with valid SLH-DSA-SHA2-128s sig",
+      "tx": "0x5b8391ab16d0366001078104c61dbb41edcd1ae39a9179e6465ca566df8aee2b",
+      "block": 42873,
+      "status": 1,
+      "gasUsed": 531352,
+      "calldataBytes": 8068,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "neg",
+      "label": "NEG7 valid dual-auth executeMint 100 W21T while frozen -> revert",
+      "tx": "0xc722fb8817667c1f8243432ddf46a6bbee5d04800da197fb13817717063cce85",
+      "block": 42876,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": "ProtocolFrozen()"
+    },
+    {
+      "track": "guardian",
+      "label": "PASS relayer unfreezeAndRotate to adminEOA2 + ML-DSA key2 (valid SLH-DSA-SHA2-128s)",
+      "tx": "0xee9fbfbb57782633de062798a72ee1e1b596397385573447eb0b0bf4f5843581",
+      "block": 42878,
+      "status": 1,
+      "gasUsed": 535448,
+      "calldataBytes": 8132,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a",
+      "txType": "0x2",
+      "revertError": null
+    },
+    {
+      "track": "neg",
+      "label": "NEG8 retired adminEOA1 + ML-DSA key1 executeMint 100 W21T -> revert",
+      "tx": "0xadea9ccd825f89096e324352c00939a1665909091f17df1053fef0ddb6869776",
+      "block": 42880,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "txType": "0x2",
+      "revertError": "NotAdmin(address,address)"
+    },
+    {
+      "track": "dual",
+      "label": "PASS executeMint 100 W21T to guard treasury (adminEOA2 + ML-DSA key2)",
+      "tx": "0x46cbbf5168c2c569fee68d32f914650d8681797d4a65fb51bd8e98ce08102834",
+      "block": 42881,
+      "status": 1,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "effectiveGasPrice": 626000000000,
+      "from": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "txType": "0x2",
+      "revertError": null
+    }
+  ],
+  "negatives": {
+    "NEG1": {
+      "tx": "0x320eb7d97b66daee6cfd32f8030604c69be45174f8fdbf6b4852362f79971ae6",
+      "block": 42861,
+      "status": 0,
+      "gasUsed": 367512,
+      "calldataBytes": 5508,
+      "revert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "args": null,
+        "message": "execution reverted"
+      },
+      "label": "NEG1 adminEOA1 executeUpgrade with tampered ML-DSA-65 sig -> revert",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    },
+    "NEG2": {
+      "tx": "0x82c4ef2f02c60ab9a42504a22a7fe7f5ce2e7b625c711bea563959b0a7853996",
+      "block": 42863,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0x01dd6720",
+        "error": "InvalidMLDSASignature()",
+        "args": null,
+        "message": "execution reverted"
+      },
+      "label": "NEG2 adminEOA1 executeMint replay of mint calldata (nonce 0) -> revert",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    },
+    "NEG3": {
+      "tx": "0x23012a569b5a665cd0e6136086fa2f8243c211b9a2d22c71f3e26e4642a1d335",
+      "block": 42865,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0x1503f5f8",
+        "error": "DeadlineExpired(uint256,uint256)",
+        "args": [
+          1797727353,
+          1797727415
+        ],
+        "message": "execution reverted"
+      },
+      "label": "NEG3 adminEOA1 executeTreasurySweep with expired deadline -> revert",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    },
+    "NEG4": {
+      "tx": "0x3c02c066fbe9a077c18e0ff077195ef584b723772eaf025b91414fc97fd4b830",
+      "block": 42867,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0x04f2fa99",
+        "error": "NotAdmin(address,address)",
+        "args": [
+          "0x93364D720116B3bb9528276143C9858E5590fede",
+          "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+        ],
+        "message": "execution reverted"
+      },
+      "label": "NEG4 non-admin EOA executeMint with VALID ML-DSA-65 sig -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG5": {
+      "tx": "0xd2b260beae95f6957bf8e02b84a49ad3bcc577c812653af915975f8738aeca09",
+      "block": 42868,
+      "status": 0,
+      "gasUsed": 23079,
+      "calldataBytes": 36,
+      "revert": {
+        "selector": "0x91707cb9",
+        "error": "NotGuard(address,address)",
+        "args": [
+          "0x93364D720116B3bb9528276143C9858E5590fede",
+          "0xf95DC55EA3931Bb2c95487333188372e40d107DC"
+        ],
+        "message": "execution reverted"
+      },
+      "label": "NEG5 attacker calls proxy.upgradeTo(V1) directly, bypassing guard -> revert",
+      "from": "0x93364D720116B3bb9528276143C9858E5590fede"
+    },
+    "NEG6": {
+      "tx": "0x385817815b9db0604cc72e7609e7232d0a02174dcf754432d3b567c1d55e6856",
+      "block": 42871,
+      "status": 0,
+      "gasUsed": 531352,
+      "calldataBytes": 8068,
+      "revert": {
+        "selector": "0x66ca1c58",
+        "error": "InvalidSLHDSASignature()",
+        "args": null,
+        "message": "execution reverted"
+      },
+      "label": "NEG6 relayer emergencyFreeze with tampered SLH-DSA-SHA2-128s sig -> revert",
+      "from": "0x0a8b206E31c024f7AC89A75b4CaAD75A2c0D358a"
+    },
+    "NEG7": {
+      "tx": "0xc722fb8817667c1f8243432ddf46a6bbee5d04800da197fb13817717063cce85",
+      "block": 42876,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0xe6d28462",
+        "error": "ProtocolFrozen()",
+        "args": null,
+        "message": "execution reverted"
+      },
+      "label": "NEG7 valid dual-auth executeMint 100 W21T while frozen -> revert",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    },
+    "NEG8": {
+      "tx": "0xadea9ccd825f89096e324352c00939a1665909091f17df1053fef0ddb6869776",
+      "block": 42880,
+      "status": 0,
+      "gasUsed": 369560,
+      "calldataBytes": 5540,
+      "revert": {
+        "selector": "0x04f2fa99",
+        "error": "NotAdmin(address,address)",
+        "args": [
+          "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+          "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2"
+        ],
+        "message": "execution reverted"
+      },
+      "label": "NEG8 retired adminEOA1 + ML-DSA key1 executeMint 100 W21T -> revert",
+      "from": "0xCa69057aB974c775899F52D66682b386F2bBA7A3"
+    }
+  },
+  "states": {
+    "proxyBeforeUpgrade": {
+      "implSlot": "0x000000000000000000000000f8546ffcb75bc4aa6e489fc74531aade1a66e775",
+      "implementation": "0xf8546FfCB75bC4aA6e489FC74531aADe1a66e775",
+      "version": 1,
+      "guard": "0xf95DC55EA3931Bb2c95487333188372e40d107DC",
+      "protocolFeeBps": 30
+    },
+    "proxyAfterUpgrade": {
+      "implSlot": "0x0000000000000000000000008c35d299d6702ec809f236b8a70f83b61951d06b",
+      "implementation": "0x8c35D299D6702EC809F236B8A70f83B61951D06B",
+      "version": 2,
+      "guard": "0xf95DC55EA3931Bb2c95487333188372e40d107DC",
+      "protocolFeeBps": 30
+    },
+    "guardAfterDualAuth": {
+      "adminEOA": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "mldsaPubkeyHash": "0x0b4a1d453acfe021265b865884aa1a45ab2b0013abec2a81d183a09309c65445",
+      "slhdsaGuardianPubkeyHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+      "nonce": 3,
+      "frozen": false
+    },
+    "guardAfterNegatives": {
+      "adminEOA": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "mldsaPubkeyHash": "0x0b4a1d453acfe021265b865884aa1a45ab2b0013abec2a81d183a09309c65445",
+      "slhdsaGuardianPubkeyHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+      "nonce": 3,
+      "frozen": false
+    },
+    "guardFrozen": {
+      "adminEOA": "0xCa69057aB974c775899F52D66682b386F2bBA7A3",
+      "mldsaPubkeyHash": "0x0b4a1d453acfe021265b865884aa1a45ab2b0013abec2a81d183a09309c65445",
+      "slhdsaGuardianPubkeyHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+      "nonce": 4,
+      "frozen": true
+    },
+    "guardAfterRotate": {
+      "adminEOA": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "mldsaPubkeyHash": "0x13b73c932e1507a2c0f7ef26a22e7dafe0dda0da37115f75bd75f60bfa29e2d8",
+      "slhdsaGuardianPubkeyHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+      "nonce": 5,
+      "frozen": false
+    },
+    "guardFinal": {
+      "adminEOA": "0x81c45aA86A15FAa5fFb6F09946cD4b1B13104Ac2",
+      "mldsaPubkeyHash": "0x13b73c932e1507a2c0f7ef26a22e7dafe0dda0da37115f75bd75f60bfa29e2d8",
+      "slhdsaGuardianPubkeyHash": "0x14aa3e79c3e425772f4038e451d8f8eab97bb3a8b2f947f13429dfdb1697456f",
+      "nonce": 6,
+      "frozen": false
+    },
+    "proxyFinal": {
+      "implSlot": "0x0000000000000000000000008c35d299d6702ec809f236b8a70f83b61951d06b",
+      "implementation": "0x8c35D299D6702EC809F236B8A70f83B61951D06B",
+      "version": 2,
+      "guard": "0xf95DC55EA3931Bb2c95487333188372e40d107DC",
+      "protocolFeeBps": 30
+    }
+  },
+  "finalBalances": {
+    "guardTreasuryW21T": "850000000000000000000",
+    "sweepRecipientW21T": "260000000000000000000",
+    "deployerW21T": "990000000000000000000",
+    "attackerW21T": "0",
+    "totalSupply": "2100000000000000000000"
+  },
+  "precompileProbes": {
+    "0x0113": {
+      "precompile": "0x0000000000000000000000000000000000000113",
+      "inputBytes": 5293,
+      "ethCallResult": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "ethCallTamperedResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "ethEstimateGas": 354332
+    },
+    "0x0115": {
+      "precompile": "0x0000000000000000000000000000000000000115",
+      "inputBytes": 7920,
+      "ethCallResult": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "ethCallTamperedResult": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "ethEstimateGas": 523589
+    }
+  },
+  "calldataAnalysis": {
+    "baseline classical directTransfer 10 W21T": {
+      "bytes": 68,
+      "zeroBytes": 38,
+      "nonzeroBytes": 30,
+      "tokens": 158,
+      "eip7623Floor": 22580,
+      "standardCalldataGas": 21632,
+      "gasUsed": 140639
+    },
+    "PASS executeMint 1000 W21T to guard treasury (adminEOA1 + ML-DSA key1)": {
+      "bytes": 5540,
+      "zeroBytes": 253,
+      "nonzeroBytes": 5287,
+      "tokens": 21401,
+      "eip7623Floor": 235010,
+      "standardCalldataGas": 106604,
+      "gasUsed": 369560
+    },
+    "PASS executeTreasurySweep 250 W21T guard treasury -> recipient (adminEOA1 + ML-DSA key1)": {
+      "bytes": 5540,
+      "zeroBytes": 255,
+      "nonzeroBytes": 5285,
+      "tokens": 21395,
+      "eip7623Floor": 234950,
+      "standardCalldataGas": 106580,
+      "gasUsed": 369560
+    },
+    "PASS executeUpgrade proxy V1 -> V2 (adminEOA1 + ML-DSA key1)": {
+      "bytes": 5508,
+      "zeroBytes": 231,
+      "nonzeroBytes": 5277,
+      "tokens": 21339,
+      "eip7623Floor": 234390,
+      "standardCalldataGas": 106356,
+      "gasUsed": 367512
+    },
+    "NEG1 adminEOA1 executeUpgrade with tampered ML-DSA-65 sig -> revert": {
+      "bytes": 5508,
+      "zeroBytes": 221,
+      "nonzeroBytes": 5287,
+      "tokens": 21369,
+      "eip7623Floor": 234690,
+      "standardCalldataGas": 106476,
+      "gasUsed": 367512
+    },
+    "NEG2 adminEOA1 executeMint replay of mint calldata (nonce 0) -> revert": {
+      "bytes": 5540,
+      "zeroBytes": 253,
+      "nonzeroBytes": 5287,
+      "tokens": 21401,
+      "eip7623Floor": 235010,
+      "standardCalldataGas": 106604,
+      "gasUsed": 369560
+    },
+    "NEG3 adminEOA1 executeTreasurySweep with expired deadline -> revert": {
+      "bytes": 5540,
+      "zeroBytes": 251,
+      "nonzeroBytes": 5289,
+      "tokens": 21407,
+      "eip7623Floor": 235070,
+      "standardCalldataGas": 106628,
+      "gasUsed": 369560
+    },
+    "NEG4 non-admin EOA executeMint with VALID ML-DSA-65 sig -> revert": {
+      "bytes": 5540,
+      "zeroBytes": 253,
+      "nonzeroBytes": 5287,
+      "tokens": 21401,
+      "eip7623Floor": 235010,
+      "standardCalldataGas": 106604,
+      "gasUsed": 369560
+    },
+    "NEG5 attacker calls proxy.upgradeTo(V1) directly, bypassing guard -> revert": {
+      "bytes": 36,
+      "zeroBytes": 12,
+      "nonzeroBytes": 24,
+      "tokens": 108,
+      "eip7623Floor": 22080,
+      "standardCalldataGas": 21432,
+      "gasUsed": 23079
+    },
+    "NEG6 relayer emergencyFreeze with tampered SLH-DSA-SHA2-128s sig -> revert": {
+      "bytes": 8068,
+      "zeroBytes": 202,
+      "nonzeroBytes": 7866,
+      "tokens": 31666,
+      "eip7623Floor": 337660,
+      "standardCalldataGas": 147664,
+      "gasUsed": 531352
+    },
+    "PASS relayer emergencyFreeze with valid SLH-DSA-SHA2-128s sig": {
+      "bytes": 8068,
+      "zeroBytes": 195,
+      "nonzeroBytes": 7873,
+      "tokens": 31687,
+      "eip7623Floor": 337870,
+      "standardCalldataGas": 147748,
+      "gasUsed": 531352
+    },
+    "NEG7 valid dual-auth executeMint 100 W21T while frozen -> revert": {
+      "bytes": 5540,
+      "zeroBytes": 260,
+      "nonzeroBytes": 5280,
+      "tokens": 21380,
+      "eip7623Floor": 234800,
+      "standardCalldataGas": 106520,
+      "gasUsed": 369560
+    },
+    "PASS relayer unfreezeAndRotate to adminEOA2 + ML-DSA key2 (valid SLH-DSA-SHA2-128s)": {
+      "bytes": 8132,
+      "zeroBytes": 215,
+      "nonzeroBytes": 7917,
+      "tokens": 31883,
+      "eip7623Floor": 339830,
+      "standardCalldataGas": 148532,
+      "gasUsed": 535448
+    },
+    "NEG8 retired adminEOA1 + ML-DSA key1 executeMint 100 W21T -> revert": {
+      "bytes": 5540,
+      "zeroBytes": 253,
+      "nonzeroBytes": 5287,
+      "tokens": 21401,
+      "eip7623Floor": 235010,
+      "standardCalldataGas": 106604,
+      "gasUsed": 369560
+    },
+    "PASS executeMint 100 W21T to guard treasury (adminEOA2 + ML-DSA key2)": {
+      "bytes": 5540,
+      "zeroBytes": 249,
+      "nonzeroBytes": 5291,
+      "tokens": 21413,
+      "eip7623Floor": 235130,
+      "standardCalldataGas": 106652,
+      "gasUsed": 369560
+    }
+  },
+  "pqStage": {
+    "block": "0xa738",
+    "chainId": "0x13bb",
+    "stage": "stage4PurePq",
+    "stage1Block": "0x78",
+    "stage2Block": "0x12c",
+    "stage3Block": "0x1e0",
+    "stageIndex": "0x4"
+  },
+  "gaps": {
+    "GAP-02": "open: eth_estimateGas underestimated all 5 top-level CREATE deployments by 128,763 to 176,878 gas from the deployer; the same init code estimated about 185,058 gas higher from a secondary sender; workaround +250,000 gas buffer",
+    "GAP-04": "open: eth_getPqPrecompiles reports gasIsPlaceholder: true for 0x0113 and 0x0115",
+    "GAP-10": "not re-tested in Wave 21; Wave 20 observed ingress rejection of a fresh Type 0x02 transaction from the EIP-7851 0xef0101-deactivated account; Type 0x04 ingress parity remains open for re-verification",
+    "GAP-12": "open: EIP-8565 VOUCH opcode 0xa5 not active on 5051; the guard does not depend on it"
+  },
+  "gap02SenderProbe": [
+    {
+      "name": "PQProtocolGuard",
+      "actual": 6946004,
+      "recordedEstFromDeployer": 6817241,
+      "usedMinusEst": 128763,
+      "estFrom_deployer": 6817241,
+      "estFrom_bob": 7002298,
+      "bobMinusDeployer": 185057,
+      "bobMinusActual": 56294
+    },
+    {
+      "name": "PQGuardedToken",
+      "actual": 3012232,
+      "recordedEstFromDeployer": 2852249,
+      "usedMinusEst": 159983,
+      "estFrom_deployer": 2852249,
+      "estFrom_bob": 3037306,
+      "bobMinusDeployer": 185057,
+      "bobMinusActual": 25074
+    },
+    {
+      "name": "ProtocolImplV1",
+      "actual": 883669,
+      "recordedEstFromDeployer": 706792,
+      "usedMinusEst": 176877,
+      "estFrom_deployer": 706792,
+      "estFrom_bob": 891850,
+      "bobMinusDeployer": 185058,
+      "bobMinusActual": 8181
+    },
+    {
+      "name": "ProtocolImplV2",
+      "actual": 968655,
+      "recordedEstFromDeployer": 792453,
+      "usedMinusEst": 176202,
+      "estFrom_deployer": 792453,
+      "estFrom_bob": 977510,
+      "bobMinusDeployer": 185057,
+      "bobMinusActual": 8855
+    },
+    {
+      "name": "PQGuardedProxy",
+      "actual": 883554,
+      "recordedEstFromDeployer": 706676,
+      "usedMinusEst": 176878,
+      "estFrom_deployer": 706676,
+      "estFrom_bob": 891734,
+      "bobMinusDeployer": 185058,
+      "bobMinusActual": 8180
+    }
+  ],
+  "pqPrecompiles": [
+    {
+      "name": "PQ_VERIFY",
+      "address": "0x0000000000000000000000000000000000000101",
+      "gasIsPlaceholder": true
+    },
+    {
+      "name": "VERIFY_MLDSA65",
+      "address": "0x0000000000000000000000000000000000000113",
+      "gasIsPlaceholder": true
+    },
+    {
+      "name": "VERIFY_SLHDSA_SHA2_128S",
+      "address": "0x0000000000000000000000000000000000000115",
+      "gasIsPlaceholder": true
+    }
+  ],
+  "runNote": "The first run stopped before the upgrade because the runner used a wrong executeUpgrade selector string, so eth_estimateGas reverted before broadcast; no failed upgrade transaction was mined. The run resumed on the same contracts."
+}

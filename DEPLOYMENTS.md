@@ -932,3 +932,19 @@ Manifest: [`deployments/wave29.json`](deployments/wave29.json)
 | SSTORE2 ML-DSA-65 pubkey data contract (bob) | `0xBdEd2d99a6a46c9c9bCf07Da5dbD7ff39B13391d` | `0x0125702e9bf3aed38e13a68a1909f13f2bbee4eadf8dfb028ff9a79b0222650e` | 15336 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
 
 **Total contract addresses documented: 238** (plus the accounts referenced by the Hegota probe).
+
+## Wave 30: post-quantum stealth addresses with ERC-5564 announcer, ERC-6538 registry and counterfactual CREATE2 vaults
+
+Manifest: [`deployments/wave30.json`](deployments/wave30.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W30USD` | `0x2fe6aF5c672376C3569fC1ad2d00c42E21A7Ed30` | `0x3ffe02e38975b66c39463256285542bedad13bc154b03c4fa3a7b4e4e720cb6c` | 19045 | 6-decimal ERC-20 test token used for stealth ERC-20 payments and sweeps | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthMetaRegistry` | `0x153C61640d5a8Ef7e7525Fd10d1409864543485d` | `0xc5bb089ce89aade6c1cd3021fc9ad117a149de37ae37d833244aae36cbae7ded` | 19046 | ERC-6538-style registry storing only `keccak256` hashes of ML-DSA-65 and SLH-DSA-128s meta-addresses, with `0x0115` SLH-DSA-128s break-glass revocation | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthAnnouncer` | `0x878eFc98447d16F687c81E424E43E3C5AB2517f7` | `0x5e85609572662f77f4c74bf16d68a908550ca245592698504f3552d64a8f6581` | 19047 | ERC-5564-style announcer emitting stealth payment announcements (33 B classical or 1,088 B ML-KEM-768 payload plus 1 B view tag) and funding counterfactual vaults | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthVaultFactory` | `0x7949C0867B13F287B1ceb4e7f96cC31C7D98D1fA` | `0xfd09ee9d89e6735b51ca55e6969c63a48ea9732087bc1dcdf3ef04903c0f3025` | 19049 | CREATE2 factory for gasless relayer deploy-and-sweep of counterfactual `PQStealthVault` instances | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthVault` (vault1_MLDSA_ERC20) | `0xCeE321d7F94Fd1F17412AE313dce6371b4Dd2Cbd` | `0xe9502d23d19d76f5f1276c252158556232c93ce558eb7d974c9df50828d70d29` | 19074 | Counterfactual CREATE2 `PQStealthVault` for ML-DSA-65 (`0x0113`) ERC-20 sweep, created internally by `deployAndSweepERC20` | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthVault` (vault2_MLDSA_Native) | `0x3D2096351A9d054F931f14467c2D0d721c440591` | `0xb77949df4b1897235702a462d4835da644e7943807905c1b95d0bf8af2fa35f5` | 19086 | Counterfactual CREATE2 `PQStealthVault` for ML-DSA-65 (`0x0113`) native XDC sweep, created internally by `deployAndSweepNative` | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+| `PQStealthVault` (vault3_SLH_ERC20) | `0x5779A39AeB8744FA6551A049448CD35ad3B84D12` | `0x20f2e9dd3dedf899af27c5b734789111149cecf5e312bdc769e9da656be5b519` | 19090 | Counterfactual CREATE2 `PQStealthVault` for cold SLH-DSA-128s (`0x0115`) ERC-20 sweep, created internally by `deployAndSweepERC20` | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
+
+**Total contract addresses documented: 245** (plus the accounts referenced by the Hegota probe).

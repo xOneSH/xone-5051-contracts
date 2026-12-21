@@ -903,3 +903,18 @@ Manifest: [`deployments/wave27.json`](deployments/wave27.json)
 | SSTORE2 ML-DSA-65 pubkey data contract (taker1) | `0x604052E5C67987Bc1A6EF6709254165015390FCa` | `0x1dc72c940e193a6efd8c644a6a43dcc562171df09eace021caf3472f76732f03` | 8153 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
 
 **Total contract addresses documented: 227** (plus the accounts referenced by the Hegota probe).
+
+## Wave 28: post-quantum Merkle airdrop and cliff/linear token vesting with SSTORE2 ML-DSA-65 claims and SLH-DSA-128s clawback
+
+Manifest: [`deployments/wave28.json`](deployments/wave28.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `Wave28Token` | `0x7C57C994F0A20E46Ab7cf130474c3fC2C4B3f9ea` | `0x2d716b9a5566c3dfddcbb09d9315c278b7e28c10844bfe84bdb03a5d1c42b06f` | 11719 | ERC-20 governance/vesting token W28GOV (6 decimals) | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+| `SSTORE2PQKeyRegistry` | `0x3CD2d0e93D321fBcA08f0F520aA4AaC5f46bC65A` | `0x6798d0639711c720451e62d594920c9a7984a815d5d938c73ad51e22d6c57049` | 11721 | SSTORE2 registry storing each 1,952 B ML-DSA-65 (`0x0113`) public key once as contract code | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+| `PQMerkleAirdropAndVesting` | `0x361aF63965a07AD3E23Be954D1E9b8B6F71cABB8` | `0x8bcd303222a105be64481c69cf41864f6b0b1a6c5b15c90759234859a0fde717` | 11722 | 4-leaf Merkle airdrop (Classical, Raw ML-DSA-65, SSTORE2 ML-DSA-65) and cliff/linear vesting engine with `0x0115` SLH-DSA-SHA2-128s guardian clawback and emergency pause | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (claimant1) | `0xEA490aC4FDb8dcc902B45f64240654A5C5fAA999` | `0x830b2335039e995ed22e424470e956641c3b8cedab75208d661208b9affd20c5` | 11723 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (claimant2) | `0x7c3c52C9d885f46E342Db9CF77b0Bc43C230d8d3` | `0x6d8239ae250770f0a786d9d98de288991e5bade6559791fd5fc5bada6411b4e3` | 11725 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (claimant3) | `0xa46f26Ab59e34D711587eecC1aA4406647B8cabB` | `0x50a1dd4343853ccb4c596557b461d58da8899f0f1bf00ff18d8a4899245d4053` | 11727 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
+
+**Total contract addresses documented: 233** (plus the accounts referenced by the Hegota probe).

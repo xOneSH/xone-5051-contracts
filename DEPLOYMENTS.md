@@ -471,3 +471,19 @@ Manifest: [`deployments/wave26.json`](deployments/wave26.json)
 | SSTORE2 ML-DSA-65 pubkey data contract (ownerNew) | `0x0529a381523266DA855Dc572b4b48dB82f7aE609` | `0x4fc5e99f50ed51dc2a49e0c625da4739548c5006b92347cc2e4266b5a9da7061` | 60913 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave26/Wave26.sol`](contracts/wave26/Wave26.sol) |
 
 **Total contract addresses documented: 220** (plus the accounts referenced by the Hegota probe).
+
+## Wave 27: two-sided post-quantum gasless RFQ / OTC atomic swap desk with SLH-DSA-128s break-glass
+
+Manifest: [`deployments/wave27.json`](deployments/wave27.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `Wave27Token` | `0x57a242D0e46f5430EC2183D716565f593F6a35FF` | `0xaf1501e07acf19c6f587d0d8ce39b039698c5a0f4d529db908e51b4c2a86f7a8` | 8143 | ERC-20 settlement asset W27BASE (6 decimals) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| `Wave27Token` | `0x790A16dcc1D9B4356a879276FfDdBbc657Cd29fb` | `0x7936f690984e5d0374bbf1a38417c1f06b6f50f895d8f5a65166eb17538a7fcd` | 8145 | ERC-20 settlement asset W27USD (6 decimals) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| `SSTORE2PQKeyRegistry` | `0x249cb844C254a580158b5c62e65aF8341d5D6494` | `0x49802c3c37b78f80cce43e3771ada61d24958de63c832de88cdd7d8fc2dc7ac5` | 8147 | SSTORE2 registry storing each 1,952 B ML-DSA-65 (`0x0113`) public key once as contract code | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| `PQRfqSwapDesk` | `0xf7504B9E1f38644EA7114184103b3aa12aa296a9` | `0x2b9ebe1afd472b494ee26d673e1083fd52437da42cbd99259cc0e58e9ead7d05` | 8149 | Two-sided RFQ / OTC atomic swap desk: dual ML-DSA-65 maker and taker quotes, partial fills, gasless cancellation and withdrawal, `0x0115` SLH-DSA-SHA2-128s guardian freeze and key revocation | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (maker1) | `0x85734A277B566c019d90dEAFe5cb5Aa10DD2853B` | `0x0c48a7bedd22e7831c073e70b921a49a34205f5b08a35b5e57aecbb3bf87dfbc` | 8151 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (maker2) | `0xf84742cAaC8a0565f779031e9f2dd3fde1D5AA73` | `0x619327150933cf8922d130fe0be2795e7860446e48a961eaf296e97ce7f62d72` | 8152 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (taker1) | `0x604052E5C67987Bc1A6EF6709254165015390FCa` | `0x1dc72c940e193a6efd8c644a6a43dcc562171df09eace021caf3472f76732f03` | 8153 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave27/Wave27.sol`](contracts/wave27/Wave27.sol) |
+
+**Total contract addresses documented: 227** (plus the accounts referenced by the Hegota probe).

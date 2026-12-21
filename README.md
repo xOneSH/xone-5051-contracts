@@ -4,6 +4,39 @@ Live smart contract deployments, post-quantum verification suites, and reproduci
 
 Every contract listed here was deployed and exercised end to end on the live public RPC on December 19, 2026. The repository ships the Solidity sources, sanitized deployment and receipt manifests, and standalone **read-only** verifiers that re-check the recorded results against the live chain. The verifiers never send transactions and need no keys.
 
+## Live after the 5051 reset (2026-12-21)
+
+The 5051 devnet was reset on 2026-12-20 (new genesis `0x71de95836cf737a797ee11a96001a81140b74b4956ea12ce563c10505117fe8a`). Every contract below was redeployed and exercised live on 2026-12-21 (blocks 9223 to 11459, proof-pass head 11462). **The addresses and deploy transaction hashes in the sections further down this file, and the addresses pinned in `verifiers/`, are the pre-reset deployment and no longer exist on 5051.** They are kept as the historical record and are not linked to the explorer. Source: [`deployments/reset-20261221-manifest.json`](deployments/reset-20261221-manifest.json) (sanitized campaign manifest).
+
+### Campaign totals
+
+- Contracts deployed and verified: **225/225** (runtime code match: 93 exact, 127 with masked immutables, 5 raw init-code replay).
+- Transaction records proven against the RPC: **1413/1413**, 0 mismatches.
+
+| Tx type | Succeeded | Reverted (expected) |
+| --- | ---: | ---: |
+| `0x0` | 263 | 161 |
+| `0x1` | 226 | 146 |
+| `0x2` | 419 | 191 |
+| `0x4` | 6 | 0 |
+| `0x6` | 1 | 0 |
+
+Precompile matrix (eth_call vectors and on-chain transactions, valid and tampered):
+
+| Precompile | Schemes | eth_call pass | On-chain pass | Gas used range |
+| --- | --- | ---: | ---: | --- |
+| `0x0101` | falcon1024, falcon512, mldsa44, mldsa65, mldsa87, slh128s, slh192s | 13/13 | 14/14 | 142,232 to 1,080,216 |
+| `0x0113` | mldsa65 | 3/3 | 2/2 | 361,368 to 361,368 |
+| `0x0114` | mldsa44 | 2/2 | 2/2 | 263,064 to 424,302 |
+| `0x0115` | slh128s | 3/3 | 2/2 | 529,304 to 529,304 |
+| `0x0026` | mldsa87 | 2/2 | 2/2 | 486,296 to 486,296 |
+
+### Verifiers still pin the pre-reset addresses
+
+The verifiers in `verifiers/` were run unchanged against the reset chain (round 1): `verify_all.py` passed 144 of 888 checks across 27 verifiers (exit code 1). Every failure comes from the reset: the verifiers read old addresses and transaction hashes, or old configuration pins. No real failure was found. Until the verifiers are re-pinned to the addresses below, expect them to fail on 5051.
+
+Per-wave and per-folder addresses and deploy transactions, with explorer links, are in [`DEPLOYMENTS.md`](DEPLOYMENTS.md#live-after-the-5051-reset-2026-12-21).
+
 ## Network parameters
 
 | Parameter | Value |

@@ -918,3 +918,17 @@ Manifest: [`deployments/wave28.json`](deployments/wave28.json)
 | SSTORE2 ML-DSA-65 pubkey data contract (claimant3) | `0xa46f26Ab59e34D711587eecC1aA4406647B8cabB` | `0x50a1dd4343853ccb4c596557b461d58da8899f0f1bf00ff18d8a4899245d4053` | 11727 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave28/Wave28.sol`](contracts/wave28/Wave28.sol) |
 
 **Total contract addresses documented: 233** (plus the accounts referenced by the Hegota probe).
+
+## Wave 29: post-quantum regulated fiat-backed stablecoin with gasless ML-DSA-65 authorizations and SLH-DSA-128s master control
+
+Manifest: [`deployments/wave29.json`](deployments/wave29.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `SSTORE2PQKeyRegistry` | `0xAF57Ef351e8128823Da7Ffa5fc7f89E472C02c4c` | `0xd8878d115ac9acaeac5d323c13644ad7c80e494a4abf8707a6143c6cd43690e0` | 15328 | SSTORE2 registry storing each 1,952 B ML-DSA-65 (`0x0113`) public key once as contract code, with owner-controlled revocation | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
+| `PQFiatToken` (`W29USD`) | `0x6F37fDcba8e6b67da66F02d9fbBA2B8a78ac80fa` | `0xd77a9f9e3e1502a7d13e8b4868b2fa1b426acf4bcc75daf917f807dda3981b1d` | 15330 | 6-decimal ERC-20 regulated stablecoin with Raw and SSTORE2 ML-DSA-65 EIP-3009-style authorizations, role-scoped ML-DSA-65 minter quotas and `0x0115` SLH-DSA-SHA2-128s master compliance controls | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (issuerMinter) | `0xC101b7D85e543B98EB975383A4FDc969E7e25E68` | `0x6da779ccb0910bf05dd96529aebb5a1ffbc4fd1c44bbf63874a96160968c85c3` | 15332 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (alice) | `0xD4338Dd403dCfe670c54feA57db063eC390b1b54` | `0x9939539496f012f94133527b223f21830c2828340bbc3e6fdd14b5eab04884b0` | 15334 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
+| SSTORE2 ML-DSA-65 pubkey data contract (bob) | `0xBdEd2d99a6a46c9c9bCf07Da5dbD7ff39B13391d` | `0x0125702e9bf3aed38e13a68a1909f13f2bbee4eadf8dfb028ff9a79b0222650e` | 15336 | Internal `CREATE` in `registerPubkey`; 1,953 B runtime (`0x00` prefix + 1,952 B public key) | [`contracts/wave29/Wave29.sol`](contracts/wave29/Wave29.sol) |
+
+**Total contract addresses documented: 238** (plus the accounts referenced by the Hegota probe).

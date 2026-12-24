@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "wave": 32,
+    "title": "Zero-ECDSA Native Post-Quantum Onboarding & Counterfactual Gasless First-Spend Account",
+    "date": "2026-12-23",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "clientVersion": "xone/v05-rpc-0/v0.2.21-5a035460-23122026/linux-x86_64/rustc1.100.1",
+    "startBlock": 10420,
+    "endBlock": 10422,
+    "liveStatus": "BLOCKED_BY_GAP13_STAGE4_FREEZE",
+    "localMock": false,
+    "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "userSalt": "0x75929debb348ab784e332facb651953c35a080a440ec2505a9428e6d3ee1ec05",
+    "pqMigrationStage": {
+      "block": "0x28b4",
+      "chainId": "0x13bb",
+      "stage": "stage4PurePq",
+      "stage1Block": "0x1518",
+      "stage2Block": "0x189c",
+      "stage3Block": "0x1c20",
+      "stage4Block": "0x1fa4",
+      "stageIndex": "0x4"
+    },
+    "pqPrecompiles": [
+      {
+        "address": "0x0000000000000000000000000000000000000026",
+        "algId": "0x3",
+        "baseGas": "0x7530",
+        "gasIsPlaceholder": false,
+        "input": "message(32) || signature || publicKey",
+        "name": "VERIFY_MLDSA87",
+        "perWordGas": "0x0",
+        "publicKeyBytes": "0xa20",
+        "signatureBytes": "0x1213"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000101",
+        "algId": "0x0",
+        "baseGas": "0x0",
+        "gasIsPlaceholder": true,
+        "input": "abi.encode(uint256 schemeId, bytes publicKey, bytes message, bytes signature)",
+        "name": "PQ_VERIFY",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x0",
+        "signatureBytes": "0x0"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000113",
+        "algId": "0x2",
+        "baseGas": "0x3e80",
+        "gasIsPlaceholder": true,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_MLDSA65",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x7a0",
+        "signatureBytes": "0xced"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000114",
+        "algId": "0x8",
+        "baseGas": "0x32c8",
+        "gasIsPlaceholder": false,
+        "input": "publicKey || message(32) || signature",
+        "name": "MLDSA44VERIFY",
+        "perWordGas": "0x0",
+        "publicKeyBytes": "0x520",
+        "signatureBytes": "0x974"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000115",
+        "algId": "0x4",
+        "baseGas": "0xea60",
+        "gasIsPlaceholder": true,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_SLHDSA_SHA2_128S",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x20",
+        "signatureBytes": "0x1eb0"
+      }
+    ],
+    "admissionProbeBlock": 10422,
+    "admissionError": {
+      "code": -32000,
+      "message": "classical ECDSA transaction type 0x02 frozen in post-quantum Stage 3/4"
+    },
+    "admissionChecks": {
+      "type0x00": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x00 frozen in post-quantum Stage 3/4"
+      },
+      "type0x01": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x01 frozen in post-quantum Stage 3/4"
+      },
+      "type0x02": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x02 frozen in post-quantum Stage 3/4"
+      }
+    }
+  },
+  "actors": {
+    "deployer": "0x5620666682EeE6d06d5026C54fb640ABc5063fC6",
+    "relayer": "0xABEd938438b6C5c2aa07eCC5b2b60EC17cE3A626",
+    "merchant": "0x4BD673886e91b8c6B8Ff3Ff3b2b882ce305a40ED",
+    "recipient": "0x31cae23A4baaA693ae024002761Db5D8C38bb6fe"
+  },
+  "pqKeys": {
+    "epoch1MlDsaPkHash": "0x9773c3d9b4914ca562bb505c82d2fada4e9078862330ef2ec14f6640a666c9fe",
+    "epoch2MlDsaPkHash": "0x231d087c0426505aa0f88892efd3b94d2da59cb38a6a71bff56ff041186ad8ce",
+    "wrongMlDsaPkHash": "0xbf9be9e9da0233f2e11a40b2b365215650ea3dd410d522eec8fe82b968b40661",
+    "slhDsaRecoveryPkHash": "0x7d651da2fb9b2b558199bde66827bd47b71a1fb46841d5cabcb6bb693dea617e"
+  },
+  "contracts": {},
+  "creates": [],
+  "internalCreates": [],
+  "counterfactual": {},
+  "tracks": {},
+  "erc1271": {},
+  "negativeTests": [],
+  "finalState": {},
+  "txs": []
+}

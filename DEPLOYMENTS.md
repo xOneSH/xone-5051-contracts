@@ -947,4 +947,24 @@ Manifest: [`deployments/wave30.json`](deployments/wave30.json)
 | `PQStealthVault` (vault2_MLDSA_Native) | `0x3D2096351A9d054F931f14467c2D0d721c440591` | `0xb77949df4b1897235702a462d4835da644e7943807905c1b95d0bf8af2fa35f5` | 19086 | Counterfactual CREATE2 `PQStealthVault` for ML-DSA-65 (`0x0113`) native XDC sweep, created internally by `deployAndSweepNative` | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
 | `PQStealthVault` (vault3_SLH_ERC20) | `0x5779A39AeB8744FA6551A049448CD35ad3B84D12` | `0x20f2e9dd3dedf899af27c5b734789111149cecf5e312bdc769e9da656be5b519` | 19090 | Counterfactual CREATE2 `PQStealthVault` for cold SLH-DSA-128s (`0x0115`) ERC-20 sweep, created internally by `deployAndSweepERC20` | [`contracts/wave30/Wave30.sol`](contracts/wave30/Wave30.sol) |
 
-**Total contract addresses documented: 245** (plus the accounts referenced by the Hegota probe).
+## Wave 31: post-quantum shared keystore and atomic 1-tx fleet key rotation
+
+Manifest: [`deployments/wave31.json`](deployments/wave31.json)
+
+| Contract | Live address on 5051 | Deploy tx hash | Block | Track / standard | Source |
+| --- | --- | --- | --- | --- | --- |
+| `W31USD` | `0x57a242D0e46f5430EC2183D716565f593F6a35FF` | `0xc4fe02b00e1b39c19bf9c265007187a22092728aef98c6794b0bb478eaa44b22` | 6692 | 6-decimal ERC-20 test token for fleet transfers and gasless relayer fee settlement | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| `PQSharedKeystore` | `0x790A16dcc1D9B4356a879276FfDdBbc657Cd29fb` | `0xdfe5a8b142a32fb81aae2462c59fc11b455600e66fd4635b8f1dd9752b8852d7` | 6694 | Shared keystore mapping `keySlot` to `keccak256(mlDsaPubkey)`, SSTORE2 ML-DSA-65 (`0x0113`) pointer and `0x0115` SLH-DSA-128s break-glass guardian | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| `PQKeystoreAccountFactory` | `0x249cb844C254a580158b5c62e65aF8341d5D6494` | `0x00499ddade3a7cf0895a3ec9bdbe8c16a9ee686c6f4abc3a42f47f1de8d4ae2d` | 6696 | Deterministic CREATE2 factory for `PQKeystoreAccount` fleet instances | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| `PQKeystoreAccount` (Trading) | `0x372471fA2485f3699225344A3321CFc39D130692` | `0x4a6a6ad7631c1351aabed60e06a8b738e9de183a62b84e150fadf9b5ad07b9e2` | 6700 | CREATE2 smart account reading active PQ key and `keyEpoch` from `PQSharedKeystore` | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| `PQKeystoreAccount` (Treasury) | `0xE7C4Bea6D1d35a0742506EA8055CF806d03Ed346` | `0xd73b3f891a0f8ddb3b67a31025228005a7e82364b472e1182142eea2eb2f5213` | 6702 | CREATE2 smart account reading active PQ key and `keyEpoch` from `PQSharedKeystore` | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| `PQKeystoreAccount` (Vault) | `0xf60c9fC78A452c3c69dd93FdEaF599e3FBB8CfF9` | `0xc8a7c832876a2549af567ba1505f1e662c621aeed66f6b7292ef459995205b91` | 6704 | CREATE2 smart account reading active PQ key and `keyEpoch` from `PQSharedKeystore` | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| SSTORE2 ML-DSA-65 pubkey pointer (Epoch 1) | `0x6D73fcAE09724dA2d1b81C714BfcD9b88f406AC4` | Internal CREATE in `registerKeySlot` | 6698 | 1,953 B runtime (`0x00` STOP prefix + 1,952 B ML-DSA-65 pubkey) | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| SSTORE2 ML-DSA-65 pubkey pointer (Epoch 2) | `0x981f8756D251dCF866bdfA83799BeFC342E8a624` | Internal CREATE in `rotateKeyMLDSA` | 6726 | 1,953 B runtime (`0x00` STOP prefix + 1,952 B ML-DSA-65 pubkey) | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+| SSTORE2 ML-DSA-65 pubkey pointer (Epoch 3) | `0x4a2d95E9BC0Fa6C2370cb2E7a430205a3E53d7d8` | Internal CREATE in `emergencyRotateKeySLHDSA` | 6746 | 1,953 B runtime (`0x00` STOP prefix + 1,952 B ML-DSA-65 pubkey) | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
+
+## Waves 32–39: live 5051 PQ precompile probes & local Anvil dry-runs (staged pending GAP-13)
+
+After `5051` crossed into `stage4PurePq` (block `8,100`), RPC admission began rejecting classical ECDSA transaction types (`0x00`, `0x01`, `0x02`, `0x04`) without a pre-provisioned genesis EIP-8141 Type `0x06` frame factory (`GAP-13`). Waves 32–39 include full Solidity sources (`contracts/wave32/` .. `contracts/wave39/`), live `5051` PQ precompile `eth_call` / `eth_estimateGas` / calldata-floor manifests (`deployments/wave32.json` .. `deployments/wave39.json`), and standalone verifiers (`verifiers/verify_5051_wave32.py` .. `verifiers/verify_5051_wave39.py`) verified against live `5051` precompiles and local Anvil dry-runs.
+
+**Total contract addresses documented: 254** (plus the accounts referenced by the Hegota probe).

@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "wave": 33,
+    "title": "Private Post-Quantum Account Abstraction \u2014 Unlinkable Policy-Authorized PQ Accounts",
+    "date": "2026-12-24",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "clientVersion": "xone/v05-rpc-0/v0.2.21-5a035460-23122026/linux-x86_64/rustc1.100.1",
+    "admissionProbeBlock": 17101,
+    "liveStatus": "BLOCKED_BY_GAP13_STAGE4_FREEZE",
+    "admissionError": {
+      "code": -32000,
+      "message": "classical ECDSA transaction type 0x02 frozen in post-quantum Stage 3/4"
+    },
+    "compiler": "solc 0.8.28 --optimize --optimize-runs 200 --via-ir --evm-version cancun",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"
+  },
+  "live5051Probe": {
+    "checkedAtUtc": "2026-12-23T18:48:17Z",
+    "rpc": "https://rpc.xone.sh/5051",
+    "chainId": 5051,
+    "block": 17101,
+    "blockHex": "0x42cd",
+    "clientVersion": "xone/v05-rpc-0/v0.2.21-5a035460-23122026/linux-x86_64/rustc1.100.1",
+    "pqMigrationStage": {
+      "block": "0x42cd",
+      "chainId": "0x13bb",
+      "stage": "stage4PurePq",
+      "stage1Block": "0x1518",
+      "stage2Block": "0x189c",
+      "stage3Block": "0x1c20",
+      "stage4Block": "0x1fa4",
+      "stageIndex": "0x4"
+    },
+    "pqPrecompiles": [
+      {
+        "address": "0x0000000000000000000000000000000000000026",
+        "algId": "0x3",
+        "baseGas": "0x7530",
+        "gasIsPlaceholder": false,
+        "input": "message(32) || signature || publicKey",
+        "name": "VERIFY_MLDSA87",
+        "perWordGas": "0x0",
+        "publicKeyBytes": "0xa20",
+        "signatureBytes": "0x1213"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000101",
+        "algId": "0x0",
+        "baseGas": "0x0",
+        "gasIsPlaceholder": true,
+        "input": "abi.encode(uint256 schemeId, bytes publicKey, bytes message, bytes signature)",
+        "name": "PQ_VERIFY",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x0",
+        "signatureBytes": "0x0"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000113",
+        "algId": "0x2",
+        "baseGas": "0x4e20",
+        "gasIsPlaceholder": false,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_MLDSA65",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x7a0",
+        "signatureBytes": "0xced"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000114",
+        "algId": "0x8",
+        "baseGas": "0x32c8",
+        "gasIsPlaceholder": false,
+        "input": "publicKey || message(32) || signature",
+        "name": "MLDSA44VERIFY",
+        "perWordGas": "0x0",
+        "publicKeyBytes": "0x520",
+        "signatureBytes": "0x974"
+      },
+      {
+        "address": "0x0000000000000000000000000000000000000115",
+        "algId": "0x4",
+        "baseGas": "0x19a28",
+        "gasIsPlaceholder": false,
+        "input": "publicKey || signature || message",
+        "name": "VERIFY_SLHDSA_SHA2_128S",
+        "perWordGas": "0x6",
+        "publicKeyBytes": "0x20",
+        "signatureBytes": "0x1eb0"
+      }
+    ],
+    "liveEthCallTests": {
+      "0x0113_VERIFY_MLDSA65": {
+        "validResult": 1,
+        "tamperedResult": 0,
+        "estimateGas": 356514,
+        "payloadBytes": 5293,
+        "pass": true
+      },
+      "0x0115_VERIFY_SLHDSA_SHA2_128S": {
+        "validResult": 1,
+        "tamperedResult": 0,
+        "estimateGas": 525956,
+        "payloadBytes": 7920,
+        "pass": true
+      },
+      "0x06_BN254_ecAdd": {
+        "inputDesc": "G1(1,2) + G1(1,2)",
+        "output": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4",
+        "outputBytes": 64,
+        "pass": true
+      },
+      "0x07_BN254_ecMul": {
+        "inputDesc": "2 * G1(1,2)",
+        "output": "0x030644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd315ed738c0e0a7c92e7845f96b2ae9c0a68a6a449e3538fc7ff3ebf7a5a18a2c4",
+        "matchesEcAdd": true,
+        "pass": true
+      },
+      "0x08_BN254_ecPairing": {
+        "validInputDesc": "e(G1,G2) * e(-G1,G2) == 1",
+        "validResult": 1,
+        "invalidInputDesc": "e(G1,G2) * e(G1,G2) == 0",
+        "invalidResult": 0,
+        "pass": true
+      }
+    },
+    "admissionProbes": {
+      "type0x00_legacy": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x00 frozen in post-quantum Stage 3/4"
+      },
+      "type0x01_eip2930": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x01 frozen in post-quantum Stage 3/4"
+      },
+      "type0x02_eip1559": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x02 frozen in post-quantum Stage 3/4"
+      },
+      "type0x04_eip7702": {
+        "code": -32000,
+        "message": "classical ECDSA transaction type 0x04 frozen in post-quantum Stage 3/4"
+      }
+    },
+    "gap13Blocked": true
+  },
+  "contracts": {}
+}

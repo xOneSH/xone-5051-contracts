@@ -963,8 +963,8 @@ Manifest: [`deployments/wave31.json`](deployments/wave31.json)
 | SSTORE2 ML-DSA-65 pubkey pointer (Epoch 2) | `0x981f8756D251dCF866bdfA83799BeFC342E8a624` | Internal CREATE in `rotateKeyMLDSA` | 6726 | 1,953 B runtime (`0x00` STOP prefix + 1,952 B ML-DSA-65 pubkey) | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
 | SSTORE2 ML-DSA-65 pubkey pointer (Epoch 3) | `0x4a2d95E9BC0Fa6C2370cb2E7a430205a3E53d7d8` | Internal CREATE in `emergencyRotateKeySLHDSA` | 6746 | 1,953 B runtime (`0x00` STOP prefix + 1,952 B ML-DSA-65 pubkey) | [`contracts/wave31/Wave31.sol`](contracts/wave31/Wave31.sol) |
 
-## Waves 32–39: live 5051 PQ precompile probes & local Anvil dry-runs (staged pending GAP-13)
+## Waves 32–49: live 5051 PQ precompile probes & local Anvil dry-runs (staged pending GAP-13)
 
-After `5051` crossed into `stage4PurePq` (block `8,100`), RPC admission began rejecting classical ECDSA transaction types (`0x00`, `0x01`, `0x02`, `0x04`) without a pre-provisioned genesis EIP-8141 Type `0x06` frame factory (`GAP-13`). Waves 32–39 include full Solidity sources (`contracts/wave32/` .. `contracts/wave39/`), live `5051` PQ precompile `eth_call` / `eth_estimateGas` / calldata-floor manifests (`deployments/wave32.json` .. `deployments/wave39.json`), and standalone verifiers (`verifiers/verify_5051_wave32.py` .. `verifiers/verify_5051_wave39.py`) verified against live `5051` precompiles and local Anvil dry-runs.
+After `5051` crossed into `stage4PurePq` (block `8,100`), RPC admission began rejecting classical ECDSA transaction types (`0x00`, `0x01`, `0x02`, `0x04`) without a pre-provisioned genesis EIP-8141 Type `0x06` frame factory (`GAP-13`). Waves 32–49 include full Solidity sources (`contracts/wave32/` .. `contracts/wave49/`), live `5051` PQ precompile `eth_call` / `eth_estimateGas` / calldata-floor manifests (`deployments/wave32.json` .. `deployments/wave49.json`), and standalone verifiers (`verifiers/verify_5051_wave32.py` .. `verifiers/verify_5051_wave49.py`) verified against live `5051` precompiles and local Anvil dry-runs.
 
 **Total contract addresses documented: 254** (plus the accounts referenced by the Hegota probe).

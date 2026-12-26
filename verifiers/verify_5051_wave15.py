@@ -142,7 +142,7 @@ def main():
     check("PQ stage == stage4PurePq", stage.get("stage") == "stage4PurePq", str(stage.get("stage")))
 
     # 2. Wave 14 Track 4 on-chain ERC-8547 anchor
-    uni = "0xe9A5f19E7957758e58925F975BaA819b218486b6"
+    uni = "0xF4b0ceD4C62215B54c73e3180AEe3861089C1726"
     anchor = "0x54d088a816a4ce307b46958fd75e7761e6fb11a40b000e8322f8d984698e1ecf"
     dup = "0x7d35cf8d2826803516999d01a906fe12ee38efb9b4522e3a138e81bf9f2bc5d5"
     ok, d = rc_ok(anchor, 1, 28469)

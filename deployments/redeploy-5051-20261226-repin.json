@@ -1,0 +1,2152 @@
+{
+ "0x003880c8ca7eda7826285e701794af6c30a0cbe5": {
+  "new": "0x81Ba324C90061fec404c12C0631F71dF2c38f5Ae",
+  "contract": "Wave19Token",
+  "from": "2026-12-21 campaign"
+ },
+ "0x009c394d3c0659e63dcf61f3d7d8cf1bf857d3d0": {
+  "new": "0x85b90313FEa151854D0a56DDB6952654F6398d91",
+  "contract": "X402PaywallPass",
+  "from": "2026-12-21 campaign"
+ },
+ "0x00d37b0ee46e68fea0e18a832ff6680189b1acab": {
+  "new": "0xC94Bf037120a0273Fd2bA59DaB523f34A5530FaC",
+  "contract": "ArbPool",
+  "from": "wave06.json"
+ },
+ "0x01a30afc5a0a466de00766679c07bfc0b5f0672f": {
+  "new": "0x59571947eB83987cA25Fe728E00dA4F606A655e4",
+  "contract": "Reentering7702Attacker",
+  "from": "2026-12-21 campaign"
+ },
+ "0x020b29ad53eadf606f177aecd8f3321664ab44ff": {
+  "new": "0x477fD1C86ecde8bD76E842472d8a1b4bff9609AE",
+  "contract": "Wave10ERC20",
+  "from": "wave10.json"
+ },
+ "0x02bf482b221bc6403ea89263dd27269e04e0d1ba": {
+  "new": "0xaD314904683A9fB33bBAad1D37A53087b51aC3Cd",
+  "contract": "BondingCurveLaunchpad",
+  "from": "wave13.json"
+ },
+ "0x0303048c282eca00399d3d98ae816cf8a86c25ac": {
+  "new": "0xe64e0cdc5CA57cA51AA3C1c3396317B918b22273",
+  "contract": "RelayedCounter",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0592908854d6f8f30e34dbe4fce59fc65bd73db1": {
+  "new": "0x762aE6b0c6C87C563D4b4B70d5CEB428d901C540",
+  "contract": "LinearCliffVesting",
+  "from": "2026-12-21 campaign"
+ },
+ "0x06bf22cad7f76219df3b645c5c3cd1fc324bf3a0": {
+  "new": "0x2D4Fb84D2C2d3aeebF31825D36f80778350C04Cd",
+  "contract": "Wave7NFT",
+  "from": "wave07.json"
+ },
+ "0x06c83244cedbf285eedec0c1e850b27c7d5507df": {
+  "new": "0x25d3d3Dd95a3b39EA7f716541Bbc714F1f601448",
+  "contract": "SimplePermit2",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0737f0968cd342b21f3cefc9cd3bc5a64eeda18f": {
+  "new": "0xaeEBb44A66a064026768116D24101529041dadF2",
+  "contract": "PQSmartAccount",
+  "from": "wave02.json"
+ },
+ "0x08701518e9cc3f589021e38deef86b04c598d601": {
+  "new": "0xC41117fd1dCEa3fb48f937b13dE10f13351Ab2bE",
+  "contract": "HybridDualPQAdapter",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0873421b551943b94cb0ba619fc8564b982ffc38": {
+  "new": "0x0d4a928eE02BeF2C31F769d936562fbEb648f1FB",
+  "contract": "X402Facilitator",
+  "from": "2026-12-21 campaign"
+ },
+ "0x08f0e3c3d7b208f248447809263b55bc779c2e54": {
+  "new": "0x36906891BEA71dF31D6E4808F0843aA4ed4a2f50",
+  "contract": "Wave11ERC20",
+  "from": "wave11.json"
+ },
+ "0x09abaa405c3c344c082d154ca7eb28347abd29db": {
+  "new": "0x73c897367eE862F17F387d910092CFF0de3CC49d",
+  "contract": "SoulboundBadge",
+  "from": "wave07.json"
+ },
+ "0x0a57f836df4a2bc223ea253e3958f87970ebf2b1": {
+  "new": "0x48F8BC7eC8443Ff4D5eCdD8F8504ffeD408f987B",
+  "contract": "SessionTargetVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0a7eb5afd176adcf6fe376651f546150d077703e": {
+  "new": "0xA8E005AF5d1f02AFa039deb53cbd5199ff377B74",
+  "contract": "Wave12ERC20",
+  "from": "wave12.json"
+ },
+ "0x0ad1492bfe1efb0f4488fdd7b8f6f523f2028ca0": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0aebd5a4b8f17ad545502f12aee4d6286acad273": {
+  "new": "0x76DCfD68FF77cA5aBF73781F97819E59594e07DC",
+  "contract": "W22Debt",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0afea6e499fd4126e332ebb3042969adbaf0ef11": {
+  "new": "0x12f9522d21f630B41541C3091626d1cFf1F29105",
+  "contract": "PQEntryPoint",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0b631fc7077dba44db2fed3b4b20352ce90cd499": {
+  "new": "0x1d2542938A35FFC69d3114F87E8FF80b1626CBC7",
+  "contract": "LaunchpadERC20",
+  "from": "wave17.json"
+ },
+ "0x0b64fcc5cc9e50161233b44fe8f349a2152d9baf": {
+  "new": "0x08F24Af7017B07b86Eec5CD07aa6d34eB2c35c94",
+  "contract": "HybridPQTreasury",
+  "from": "wave13.json"
+ },
+ "0x0ba86eb93e0b64e9842819bfc6730ab9cbd6d995": {
+  "new": "0x232dCb3eCA80850c07d542FCce587958A5F5A0d9",
+  "contract": "TimelockTarget",
+  "from": "wave03.json"
+ },
+ "0x0ba9283ebae75bb6d1be2e25bb8942e709379ae8": {
+  "new": "0x0E5294C88893f016ecf2ccebA10060F4d6C60B28",
+  "contract": "Stage4Proxy",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0bc89961c268171e40ddb944f48a2a66b9d4e5d2": {
+  "new": "0x5F36cd3458281243590fA6635716486e851B81Be",
+  "contract": "Wave8ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0d0ec13786711e4945fe27bda7d7f7f69a16f21c": {
+  "new": "0x0d69552447cfd040dbf410C6167aAFea05976b21",
+  "contract": "XDCNameRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0d9d2cd241113514fbf96287289de796daeb9451": {
+  "new": "0xd0bebbBA7Ab0659B16c2071768e78Dc65f171245",
+  "contract": "GovernorTarget",
+  "from": "wave02.json"
+ },
+ "0x0daf1645358dc3605ffe00cf603eea90114473cc": {
+  "new": "0xc47b516A657b73dcDc7dc094f5685F92494f62c6",
+  "contract": "BoxV1",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0e31c56d0d24bd27784f188da0e1850d4ffcb580": {
+  "new": "0x0Bfe0C71A9D5DE4baF7741de8681bdC82D53aeaC",
+  "contract": "LeanPQVerifier",
+  "from": "2026-12-21 campaign"
+ },
+ "0x0e9d3188b07b2f469086328c7d5851a8dd5be1fd": {
+  "new": "0x499A5BD6419A012CeA1a95399259C783BC73CAcb",
+  "contract": "BeaconProxy",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1022619ec8dcb23c2f31e91a9c40173cd74bba29": {
+  "new": "0x4802b7440CD1aA5DE3d99F16a88e405e3DE2Aa0B",
+  "contract": "CounterFacetV1",
+  "from": "wave07.json"
+ },
+ "0x10517f0326039bb520b3827f3911640108100fdf": {
+  "new": "0x73867710bDc6CB19D921Eafe2dE8f98c3cd9A2D7",
+  "contract": "MerkleDistributor",
+  "from": "wave05.json"
+ },
+ "0x113ac3a3f8983c0e2a639dff965a3fd0561d316c": {
+  "new": "0x8bBc7c010a677080D2EF8E1B71565fF0D34B05A5",
+  "contract": "Wave12ERC20",
+  "from": "wave12.json"
+ },
+ "0x11d68e30c2bd40f1b0ee92e2bcc4cb2b5f959139": {
+  "new": "0x8231ad1F835f51DE159a414c7341cf83b17E4bDf",
+  "contract": "ERC6909MultiToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x120a41fd2a506db8dcc7b3c663252d699e91b21c": {
+  "new": "0x223c8771d48ca3d00B566D1AbD8E0e8c9f44AE23",
+  "contract": "ProtocolImplV2",
+  "from": "2026-12-21 campaign"
+ },
+ "0x123a74ef8ca8f73957e8ecbc3e8a93fd401caa1f": {
+  "new": "0x3aea2825e0f4EBda3E72a1E182585385559EDF93",
+  "contract": "PQAgentPaymentVault",
+  "from": "wave20.json"
+ },
+ "0x1274d0cd3b1200cc09dc10eaa5e4fbd5686176bb": {
+  "new": "0x0261024f5adA95F7c04eda587d154D492D1C4CFA",
+  "contract": "TStoreDelegateLib",
+  "from": "wave16.json"
+ },
+ "0x12834b1432cbfd8fe63a57825413d93d3e1333fa": {
+  "new": "0xF4b0ceD4C62215B54c73e3180AEe3861089C1726",
+  "contract": "ERC8801And8547Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x12a36b6c2bda103ebbb02d5433530339e16cbd92": {
+  "new": "0x5Fa3a55f7153Ed547D9140D102c61977581395CA",
+  "contract": "PQ3of5Multisig",
+  "from": "2026-12-21 campaign"
+ },
+ "0x133bbde6f09cde914ea98333e98261edc8f38ea7": {
+  "new": "0x0614044B691ce4dC6Ba5fb998c161D3d2A467A34",
+  "contract": "Stage4Escrow",
+  "from": "2026-12-21 campaign"
+ },
+ "0x14662fc57dbdc0d5d3560d73c2bf7c4218c16e04": {
+  "new": "0xC41117fd1dCEa3fb48f937b13dE10f13351Ab2bE",
+  "contract": "HybridDualPQAdapter",
+  "from": "wave24.json"
+ },
+ "0x14a8b9b15b60671da50094bf3fafa0fe3dc25331": {
+  "new": "0x73867710bDc6CB19D921Eafe2dE8f98c3cd9A2D7",
+  "contract": "MerkleDistributor",
+  "from": "2026-12-21 campaign"
+ },
+ "0x153c61640d5a8ef7e7525fd10d1409864543485d": {
+  "new": "0x168853857f68c86CDFbeD80A7a67b116DF6a0Eaa",
+  "contract": "PQStealthMetaRegistry",
+  "from": "wave30.json"
+ },
+ "0x15e160cf3b8f1c59307bc2349f8ba9baba5f55ba": {
+  "new": "0xD6283B6903914518404284022B8dF9cfb1E0fDA8",
+  "contract": "UnupgradeableMultisig",
+  "from": "2026-12-21 campaign"
+ },
+ "0x15e641e5602f639e4d12bfaed52396e9cd8a5d9b": {
+  "new": "0x3d0e94Fe33B30fae0fB953b0029E8efd9307c7f7",
+  "contract": "PQPermit2",
+  "from": "2026-12-21 campaign"
+ },
+ "0x16b3a48d2c5ff627cad3c6a59060dd3bf505b001": {
+  "new": "0x5e2D997273900a3FeB453B3d5077b485E8D892f1",
+  "contract": "FullWXDC",
+  "from": "wave03.json"
+ },
+ "0x180b2c803483e0bf832d17c17a10347ec559d41d": {
+  "new": "0x51d00e1CE8a5195de3D4887c5415C8E54790F0f8",
+  "contract": "PQPermitERC20",
+  "from": "wave07.json"
+ },
+ "0x18c1a442c2a1794c650f93e6c8f2ed117713a787": {
+  "new": "0x703314046F85bCf6F40959756B45ED554b0Ad426",
+  "contract": "WrappedBridgeToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x195f03752be3de185057878af311ee88f001c197": {
+  "new": "0xaD314904683A9fB33bBAad1D37A53087b51aC3Cd",
+  "contract": "BondingCurveLaunchpad",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1a518664554d3b457aed7fba3b6b6f54bdbc0100": {
+  "new": "0x477fD1C86ecde8bD76E842472d8a1b4bff9609AE",
+  "contract": "Wave10ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1aae1bcc6c37844e3be49081b16bb80be534656c": {
+  "new": "0x1Df9e7CCF0074640384A9991740061256219f451",
+  "contract": "LinearStream",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1ae681e5b93835b6ed3311f6ba3514b98232e064": {
+  "new": "0x720225C43F747cCdEAf6909ae721a0982d3C3B90",
+  "contract": "ConcentratedPool",
+  "from": "wave11.json"
+ },
+ "0x1c20e268bc20e41866d48928bad77dce17e85abd": {
+  "new": "0x62FD13F6B491e676b8D604B30c52d829F0c44Ea1",
+  "contract": "PQTokenLaunchpad",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1c25443ee0cc71f32561d1bb8e019ecd088c9b7d": {
+  "new": "0xAC33f6f704C7596C9C7126A05314127E2737e4b7",
+  "contract": "TradeFinancePQEscrow",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1c6d9b470b564d0358d79dcf01bdf6b03bd0d919": {
+  "new": "0x1c5f964832ea038A27E6cF7A6e4626786b252b36",
+  "contract": "PQEASRegistry",
+  "from": "wave12.json"
+ },
+ "0x1c966a4d42638c1d41869f20b4797e37dc43e407": {
+  "new": "0x94B963171388fE3876BCD6977e391de12693077a",
+  "contract": "Stage4NFTReceiver",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x1e55173aec502a38c2f4070361386cbb091c4d29": {
+  "new": "0xEb775344f1Cb0d16ca39C2e9F31FfBe47fE19273",
+  "contract": "SimpleTimelock",
+  "from": "2026-12-21 campaign"
+ },
+ "0x1ee05cbe6b30f1e3ae2adcb5c58631ba440f172a": {
+  "new": "0x7D00708D974B166255721182ED4B9836b0b01B64",
+  "contract": "BinaryPredictionMarket",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2127e22f82122dcc2fe6848f1bbfb4eb01ff8d16": {
+  "new": "0x6f307d0f702B79936501AD7276fb22327379828a",
+  "contract": "VulnerableVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2152ed6305fec6d918e17a9b1cde6105616146b4": {
+  "new": "0x2Ad910c6e175b054FBA3fed4b9c5cb3dF1620cF4",
+  "contract": "PQSafeModule",
+  "from": "2026-12-21 campaign"
+ },
+ "0x221a27978ba77d78a9e68d70dd4b16304b17d1a2": {
+  "new": "0x2F4f19398c16332C793175C8B1EA072a8561D3A5",
+  "contract": "LeanERC721",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2258d9a3123cb6e8196c9d9ae813d39cd1d0cbbf": {
+  "new": "0x6B30E366963EB7B82D7B3175477321757Bf5351a",
+  "contract": "PQMLDSAValidatorModule",
+  "from": "wave09.json"
+ },
+ "0x22eee7f0e5bab231747c8e856a404b213f19302b": {
+  "new": "0x83d1759560a4cfD2Cd25BFC4e50d7C59412C975a",
+  "contract": "PQQNFTCollection",
+  "from": "2026-12-21 campaign"
+ },
+ "0x231db34244c1b92b8ca8fe2f722a3b89bdf76851": {
+  "new": "0x7720337cA3fF3763c9f79cCA8bd436AfdA036FBe",
+  "contract": "CounterFacetV2",
+  "from": "wave07.json"
+ },
+ "0x249cb844c254a580158b5c62e65af8341d5d6494": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "wave27.json"
+ },
+ "0x24c51ebbb3976e10736f9b6c12951d94e3fcbe48": {
+  "new": "0xdD503fd22Dd147e52555Ce8789e7668A7514efCF",
+  "contract": "Wave14GaslessToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2581f6c85d9064c65c8096bd15d28b802f98d8b7": {
+  "new": "0x9a3862206dE5Da37962F7FbB45f1aAe38aca8A41",
+  "contract": "PQSession7702Executor",
+  "from": "wave08.json"
+ },
+ "0x2586e369668f98b0dfe37eb4454a1a61f8357f61": {
+  "new": "0x4889c98c553D01320e20bb8D276b929D1221C2CA",
+  "contract": "PQ4337Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x25b6bfd067af294d594b551fb7986d104f6821be": {
+  "new": "0x671CB0fF5aA62e5C08Fde3EC73B55b0E5069C02C",
+  "contract": "W22Collateral",
+  "from": "2026-12-21 campaign"
+ },
+ "0x25be6b9420348a7c70e51ae5a1148a825dc57912": {
+  "new": "0xacd152Fd05D4215C38c30212023B63115450411E",
+  "contract": "MigratedSpoofAccount",
+  "from": "wave16.json"
+ },
+ "0x26a2186f59cee3d9374108fecdc2c18ffdb04faa": {
+  "new": "0x84B834a82f48D3EBFAcEca819E98C6bEc6017aC8",
+  "contract": "BatchExecutorModule",
+  "from": "wave09.json"
+ },
+ "0x278cf0067987e5d4550f4bcf0ae1f051613a1c8e": {
+  "new": "0xe13220Cf9Cee1867243bC5F4e67Ee690bED7dA53",
+  "contract": "X402Escrow",
+  "from": "wave18.json"
+ },
+ "0x27e8881e129d34840e81410bbfc2d5cf77d75696": {
+  "new": "0x046E4f007C451263973Ae7a7355862D96eF0f8a6",
+  "contract": "SubscriptionBilling",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2804e627d40d33b1b0b80e66f440351d02213214": {
+  "new": "0xF2CD3B01456F263de6F4A4E63632Ea49B8a4CBA4",
+  "contract": "Stage4LogicV2",
+  "from": "2026-12-21 campaign"
+ },
+ "0x281f8c8e10b871234782e0f633396e82d3ae4f38": {
+  "new": "0x4f9B14ee80641C9840505BC2D2316Af9cE1a4Ca8",
+  "contract": "VaultCloneImpl",
+  "from": "wave07.json"
+ },
+ "0x29aa2713b3caee2e4781ed400341be12375efa72": {
+  "new": "0x6E4E9CdeDA819422bdC5AB0AA9656D6E2C5feE00",
+  "contract": "ERC7683PQSettler",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2a32e878a49ce74a82396a90153805f1982e2ef4": {
+  "new": "0xfDE2940354645E6DD47C8C653AAe86FFdcc35dc7",
+  "contract": "PQGuardedProxy",
+  "from": "wave21.json"
+ },
+ "0x2b70667c3e27a163e04174c0e41c6e3faa08d77c": {
+  "new": "0xB9a25DE40254F1b80867f3A91FE432954FBc16b9",
+  "contract": "YieldBearingVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2c42d92f83c470d635e25c06ecd9c5fd5b1a0abf": {
+  "new": "0x733D785E770fcbE8162bd7AaE1Fe500DB7DE36d4",
+  "contract": "PQBatchSettlement",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2d17e7d4cab711684636d0bf46dd724f385d995b": {
+  "new": "0x97739eaC189572a75dC34A02ad9caAC3581D1043",
+  "contract": "SimpleLendingPool",
+  "from": "wave04.json"
+ },
+ "0x2e0bc9483fc4c008ef36738a74e36f94553075b3": {
+  "new": "0xF15253fDc35d8fdec1312FA5B4df8fc7F2082cE6",
+  "contract": "PerpClearinghouse",
+  "from": "wave08.json"
+ },
+ "0x2e28b1af915e2230158610848fd09e300be1a312": {
+  "new": "0x332154955acCfB94dB376731Ba4C9233C1fe36E8",
+  "contract": "X402MeteredTab",
+  "from": "wave18.json"
+ },
+ "0x2e7e921c7f31eb803321dd4003a6b103268689a8": {
+  "new": "0xD43D2a76C9680cB3eB8bdB1dA271909FA4118BB9",
+  "contract": "DiamondCutFacet",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2eb58f874559ff21b2a08ffd814331d3a6de5174": {
+  "new": "0xDf8d848d8cdA4FAF5148C58FFC240859E0cE6Fd6",
+  "contract": "DutchOrderBookPQ",
+  "from": "wave15.json"
+ },
+ "0x2f0d92c468e97177a77aaf8405be89a190ac8ba0": {
+  "new": "0xe30485A9DA45bEE88ddC172531773dA62122e3f7",
+  "contract": "PQVerifyingPaymaster",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2f205a0c2ddf5cc4362761b71a9330e667b76452": {
+  "new": "0x3E57922bCD550c7E439236f705E27618587c3FC9",
+  "contract": "Wave9TargetCounter",
+  "from": "wave09.json"
+ },
+ "0x2f68b23160e0f9cd66bcfabef1c359a9b2e7fca1": {
+  "new": "0xD43D2a76C9680cB3eB8bdB1dA271909FA4118BB9",
+  "contract": "DiamondCutFacet",
+  "from": "wave07.json"
+ },
+ "0x2fbf4a5e87fbfd3734ade9f3bba8616998db72de": {
+  "new": "0xf918a6A0cFb8245dE4221b5b030aA0E25f1ed570",
+  "contract": "CDPVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x2fe6af5c672376c3569fc1ad2d00c42e21a7ed30": {
+  "new": "0x29Dde5314517d4706A071308cd4b4F2BAaDEb60e",
+  "contract": "W30USD",
+  "from": "wave30.json"
+ },
+ "0x311b39586187b36e789d33e8607409e4c0b80a45": {
+  "new": "0x41df8e3469001445BD3Fb6d4dB52c56ad35d8b37",
+  "contract": "PQPaymentChannel",
+  "from": "2026-12-21 campaign"
+ },
+ "0x31f8ef6a90395d2057a784809bfa23a330b5b00a": {
+  "new": "0x2703d8719FbeFa8D76aD9e9918E3666D7213b3a8",
+  "contract": "PQMerkleDistributor",
+  "from": "2026-12-21 campaign"
+ },
+ "0x32aa28f8fdcacedaf567e1ccf931148e4d199c92": {
+  "new": "0x3Cf78441A80fFE8def476296b726f46216717c45",
+  "contract": "Stage4LogicV1",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x33e377b8638882400ad11d91f1be0910e394ce6a": {
+  "new": "0xE2CAedf4c5F975aEe0DFc62702145662B6b4F945",
+  "contract": "TransientGuardedVault",
+  "from": "wave06.json"
+ },
+ "0x34020f3acc415b3230135c4f2d0077fbf9c82a8c": {
+  "new": "0x079b6663986a514aF0B60D5FD836FCD35e8E7e53",
+  "contract": "DeterministicVault",
+  "from": "wave03.json"
+ },
+ "0x34bcf204b8d9dc5dcc324963c905910ef0a5d9d7": {
+  "new": "0x42b3d5eb7547Eb5B036e69Bee6B5333fE11c1CA5",
+  "contract": "Wave11ERC20",
+  "from": "wave11.json"
+ },
+ "0x35a5fb35c485c2c3ca2ffbb75ed981200e4edb2d": {
+  "new": "0x41df8e3469001445BD3Fb6d4dB52c56ad35d8b37",
+  "contract": "PQPaymentChannel",
+  "from": "wave20.json"
+ },
+ "0x361af63965a07ad3e23be954d1e9b8b6f71cabb8": {
+  "new": "0xFbA1a09a748619B046B506EE469F5f8AaFBA642d",
+  "contract": "PQMerkleAirdropAndVesting",
+  "from": "wave28.json"
+ },
+ "0x367f9ffb4b511f509d5ca2f3c407cc3cccd57388": {
+  "new": "0x74f5E2163AD057920D278196D3b6b317D64Fa430",
+  "contract": "MultiStrategyERC4626Vault",
+  "from": "wave11.json"
+ },
+ "0x36abd66617408ed223dae529a647914fe1b76b5f": {
+  "new": "0xfC06549cC4a748289c8e82196BbaC56aC80cF4c5",
+  "contract": "ModularSafe",
+  "from": "wave05.json"
+ },
+ "0x36c1b828bfb819c911751f304f8df2772b246f5b": {
+  "new": "0x8dc72A465175d88249799A2e7c36fd62563827a2",
+  "contract": "ERC2981RoyaltyNFT",
+  "from": "2026-12-21 campaign"
+ },
+ "0x36cc6a606e70a705a3f76a46a6e9cb83431444f0": {
+  "new": "0x6B614328bbe841ee64aF27C4035274Fd2a3E21c2",
+  "contract": "UpgradeableBeacon",
+  "from": "2026-12-21 campaign"
+ },
+ "0x37675e0966649a863e9c0aa3bee7642862256b7c": {
+  "new": "0x28E756cd5d255DDC2b0E68f2F932458C7CDdDd3c",
+  "contract": "LiquidStakingXDC",
+  "from": "2026-12-21 campaign"
+ },
+ "0x377ecd858a5db4f37402478f87f892177b9fd35b": {
+  "new": "0x7de21d90bc48F815b4Cb777ddd5ecC294716bffc",
+  "contract": "FlashLender",
+  "from": "2026-12-21 campaign"
+ },
+ "0x378b1f994e774970d552a7ade09e90212e143455": {
+  "new": "0x762aE6b0c6C87C563D4b4B70d5CEB428d901C540",
+  "contract": "LinearCliffVesting",
+  "from": "wave04.json"
+ },
+ "0x37cd92e2f8177dff3f57c83b65258d4750010cdf": {
+  "new": "0x85500e275E537806783ba4450f15760883802Bce",
+  "contract": "X402RevenueSplit",
+  "from": "2026-12-21 campaign"
+ },
+ "0x380e6f363eed8fb90d03b2263a4c131ac759bb23": {
+  "new": "0x5C6835c7f2EFC0DD125b4663AF2B0215e17cf5C5",
+  "contract": "VulnerableOriginVault",
+  "from": "wave14.json"
+ },
+ "0x38afade79404b9d894c85a0cceae6617a61f5ef5": {
+  "new": "0x95F71259C9A9202600445450682362846744c3EE",
+  "contract": "ClearingDutchAuction",
+  "from": "wave11.json"
+ },
+ "0x38fead3944bd19d9150208f1722755e9c0a6bc2a": {
+  "new": "0x1cE90229EC2A6A832d4169D08B8F59613D33164a",
+  "contract": "PQProtocolGuard",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3a9e3dd122bb553f12d2e4a702d3e79ff800e128": {
+  "new": "0x0beD4b989202D9Cc93bA206D74758160C3756722",
+  "contract": "LeanERC20",
+  "from": "wave02.json"
+ },
+ "0x3ad61fcb81a2ec2448bf665847e521f56f6849c3": {
+  "new": "0xacd152Fd05D4215C38c30212023B63115450411E",
+  "contract": "MigratedSpoofAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3bbbb8bc392eb26b3475b25450870fd50b99d39a": {
+  "new": "0xaeEBb44A66a064026768116D24101529041dadF2",
+  "contract": "PQSmartAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3c8da041ccd2ca37b57153630f98ba43897f595a": {
+  "new": "0x7720337cA3fF3763c9f79cCA8bd436AfdA036FBe",
+  "contract": "CounterFacetV2",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3caeeee5d03510060afc8968ca4de4db9f41ac08": {
+  "new": "0xAe7c8B4Af91dB2946D5B7fd5653353ba17FE4A17",
+  "contract": "PQReversibleVault",
+  "from": "wave13.json"
+ },
+ "0x3cd2d0e93d321fbca08f0f520aa4aac5f46bc65a": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "wave28.json"
+ },
+ "0x3ce5d406ff914e78578836233cb96a208e81b6fe": {
+  "new": "0xc55Ec39bB4B3bb615101DceE805052Cbf62A5B65",
+  "contract": "ERC3643RWAToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3f5c7227b32a476519185754a8e7f4fe10f62d8c": {
+  "new": "0x28b1824265b2edA38473bC9351866015A8d3c400",
+  "contract": "MLDSA65Adapter",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3f74b2549ab1691770e9d65bf55fb19d50b2c446": {
+  "new": "0xf62628938BF6DE9800E57310127D7D58fE066E17",
+  "contract": "ZKPrecompileSuite",
+  "from": "2026-12-21 campaign"
+ },
+ "0x3f9fa8fa86239346addeea7402c07bce5427758f": {
+  "new": "0xd0da4ffE4588D80E58632366c87649629C1293dC",
+  "contract": "FlashArbExecutor",
+  "from": "wave06.json"
+ },
+ "0x401be180efacd2b735664d0eb0a8d9a7b2a33fa3": {
+  "new": "0x290C13DD7c60c1915D841EFc940F5969302FA69C",
+  "contract": "ERC6551Account",
+  "from": "wave07.json"
+ },
+ "0x408ead5ff020003d3c146eb0085738308eda634f": {
+  "new": "0xB0A2449F30a9205142a9d53EF7805c7218D9fE66",
+  "contract": "AggregatorV3Oracle",
+  "from": "2026-12-21 campaign"
+ },
+ "0x40924384249613f6f316a17cdf592c8afb5fee43": {
+  "new": "0xbe9d4b0145Ff0B0A764E6fF55B0f54d894765f36",
+  "contract": "PQMetaTxRelayer",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4129f5faf898b832b4f568ce7c83672f8b3f0b64": {
+  "new": "0x44cC852CD5d83D2593a1716F4F216bf392B45B42",
+  "contract": "BunkerUSD",
+  "from": "2026-12-21 campaign"
+ },
+ "0x427a931a3cc624b6beb70de8b5e8f1ddda200afd": {
+  "new": "0x4f9B14ee80641C9840505BC2D2316Af9cE1a4Ca8",
+  "contract": "VaultCloneImpl",
+  "from": "2026-12-21 campaign"
+ },
+ "0x43370b0119a267853af9f4cac6a7e70b920c17d7": {
+  "new": "0x232dCb3eCA80850c07d542FCce587958A5F5A0d9",
+  "contract": "TimelockTarget",
+  "from": "2026-12-21 campaign"
+ },
+ "0x435d0d71b092bddc31c1281224f46405a2c43b95": {
+  "new": "0xbFFAE7e71810a5aF93f60008eD3c50d0cBb444F0",
+  "contract": "PQProgrammableWallet",
+  "from": "wave19.json"
+ },
+ "0x4414cd5eb0c2465ad9e27c73a21f07f9f9812358": {
+  "new": "0x720225C43F747cCdEAf6909ae721a0982d3C3B90",
+  "contract": "ConcentratedPool",
+  "from": "2026-12-21 campaign"
+ },
+ "0x468cadfd33b177785f9564d45777dfc6bbbf691a": {
+  "new": "0x73c897367eE862F17F387d910092CFF0de3CC49d",
+  "contract": "SoulboundBadge",
+  "from": "2026-12-21 campaign"
+ },
+ "0x46ef93e0360f7cfaaa3b500ef99f0201c79f1c6a": {
+  "new": "0x0614044B691ce4dC6Ba5fb998c161D3d2A467A34",
+  "contract": "Stage4Escrow",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x47970628438b0225a81de2ec84ea3a4099c1fbfc": {
+  "new": "0x671CB0fF5aA62e5C08Fde3EC73B55b0E5069C02C",
+  "contract": "W22Collateral",
+  "from": "wave22.json"
+ },
+ "0x484bd859067a890e8b7b56c6fb26f416eb3828bd": {
+  "new": "0x85b90313FEa151854D0a56DDB6952654F6398d91",
+  "contract": "X402PaywallPass",
+  "from": "wave18.json"
+ },
+ "0x48537303eaef8559bfccc3d1e4700270e661c929": {
+  "new": "0x87268cC092a872e49Eb6aF0f0Fcb0e4900c5652C",
+  "contract": "StableSwap2Pool",
+  "from": "wave10.json"
+ },
+ "0x48b0ad673030299325c7ed130f956bb48c18ebc7": {
+  "new": "0x3aea2825e0f4EBda3E72a1E182585385559EDF93",
+  "contract": "PQAgentPaymentVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4add5bfff95bf8be21839608f0ff828924d5939c": {
+  "new": "0x95F71259C9A9202600445450682362846744c3EE",
+  "contract": "ClearingDutchAuction",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4b9d98928a97716ef5b46920db52e7522a06987e": {
+  "new": "0x12f9522d21f630B41541C3091626d1cFf1F29105",
+  "contract": "PQEntryPoint",
+  "from": "wave08.json"
+ },
+ "0x4cfeafd2b094b079b2448c004fdb3bc0f4f69381": {
+  "new": "0x1887f036e7b249B5e1741b40E9529557a9827073",
+  "contract": "SimpleTWAPOracle",
+  "from": "wave06.json"
+ },
+ "0x4d798053a7687c7aa99a96db03ac59c498f681d5": {
+  "new": "0x5a23663F30772D3596d98F527DCdDC6dF2f65E0d",
+  "contract": "FlashBorrower",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4db076593f31e4f3093837b8f97d992928602dfa": {
+  "new": "0x19605f60fDD0da80485e89226d4bD949d5cC0163",
+  "contract": "PQ7851Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4ea67019058aa1b374f386280b2344ac902f022b": {
+  "new": "0x5AD01De2e688c3F6cce469fbe1E1a67C6d120F02",
+  "contract": "HTLCAtomicSwap",
+  "from": "wave12.json"
+ },
+ "0x4ecac1413a60c20e0e37bd416762ff66dffc844d": {
+  "new": "0x5e2D997273900a3FeB453B3d5077b485E8D892f1",
+  "contract": "FullWXDC",
+  "from": "2026-12-21 campaign"
+ },
+ "0x4fa228b5c8eb13dc1e18f1aae42398cb58397a3e": {
+  "new": "0x1de7fDA0B0FAd1639381951B32Eed7e53E2CDf4d",
+  "contract": "ERC6551Registry",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5006cbbc19628c974edb8fac8963a9e1da60490a": {
+  "new": "0xE98C61d7B23Cd0Baf225C99F56e088415f4e5BB3",
+  "contract": "MultisigWallet",
+  "from": "2026-12-21 campaign"
+ },
+ "0x50baf5c3f3db64d70b86b9f6d3025f8ba1d91856": {
+  "new": "0x0a22Ad322334AeAeD237980C7950DFFC1126578c",
+  "contract": "FullERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x50de6866cb64f74da5807d733b660b6136dd08ab": {
+  "new": "0xA6AAEF3Dd3F9Ed5dFb6783bE42d61DF219b025A5",
+  "contract": "PQPubkeyCodeRegistry",
+  "from": "wave23.json"
+ },
+ "0x50f7e34698669ec1c0703909bc9a37a47bdfa72b": {
+  "new": "0xF2CD3B01456F263de6F4A4E63632Ea49B8a4CBA4",
+  "contract": "Stage4LogicV2",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x533d9ebc28cc11828b203d4c22defc0416cbbddf": {
+  "new": "0xbFFAE7e71810a5aF93f60008eD3c50d0cBb444F0",
+  "contract": "PQProgrammableWallet",
+  "from": "2026-12-21 campaign"
+ },
+ "0x53f1b0af57f1ef1d177e066f1a4dcbd91b499e14": {
+  "new": "0x6f307d0f702B79936501AD7276fb22327379828a",
+  "contract": "VulnerableVault",
+  "from": "wave06.json"
+ },
+ "0x54ca772eb613f6fb01d7eaed5d445688b6725e2d": {
+  "new": "0x5237270558c57C4A4a2662DdcCB7165a3A154D44",
+  "contract": "Wave10ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x54cce7eb211e3d0db75dd62ecc67b6baafd03ac7": {
+  "new": "0x836916937fD7BA4DE5c4555d7d093695fCf10A45",
+  "contract": "PQERC1271Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x54e40eaabfa1983c07085c80c20647c3cd1454da": {
+  "new": "0x2D4Fb84D2C2d3aeebF31825D36f80778350C04Cd",
+  "contract": "Wave7NFT",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5587b377cff2824c49fdb4c4d31b99c59d0829d2": {
+  "new": "0x1f86376FBe7687f129887e582AFE9626a0C50D05",
+  "contract": "HybridK1AndMLDSAAccount",
+  "from": "wave16.json"
+ },
+ "0x56aa55800069a0a170945d6e84785682f0639bc3": {
+  "new": "0x4B9EA9c600bfDe2b3Fec72599F4A65b2689584E8",
+  "contract": "DynamicFeeHook",
+  "from": "2026-12-21 campaign"
+ },
+ "0x57179a5c7e100f3b709f0ac3f31f05658d096306": {
+  "new": "0x8678ad0786935E647B1162992839058a6C810Ba2",
+  "contract": "MockYieldStrategy",
+  "from": "2026-12-21 campaign"
+ },
+ "0x578046fe1802c5df4526fe334f72d5ec3185507f": {
+  "new": "0x08F24Af7017B07b86Eec5CD07aa6d34eB2c35c94",
+  "contract": "HybridPQTreasury",
+  "from": "2026-12-21 campaign"
+ },
+ "0x578adfacdcaf66fd94189f3980cb579b2f0e6bc5": {
+  "new": "0x81406d1c5E27315E08E5fb7F11A88031Fa31E93D",
+  "contract": "SubBillingToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x57a242d0e46f5430ec2183d716565f593f6a35ff": {
+  "new": "0x7BA381637b25E6fac068304190145fF6481427eA",
+  "contract": "Wave27Token",
+  "from": "wave27.json"
+ },
+ "0x5831fdb920981cf371049fdee540b4aeda0ffc68": {
+  "new": "0xC410870704F0A65113f997C087ad0296573ca659",
+  "contract": "PQVerifierRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0x58bca54e154aa2450eed008f42dd8fc33cb46bea": {
+  "new": "0x9AE765268823a9CDC0283F28aa5378511De2D0B1",
+  "contract": "PQIntentSettlement7683",
+  "from": "wave15.json"
+ },
+ "0x58d0abb718a1ca0238d9a5c0f3a85d4f7e2945f2": {
+  "new": "0x25d3d3Dd95a3b39EA7f716541Bbc714F1f601448",
+  "contract": "SimplePermit2",
+  "from": "wave02.json"
+ },
+ "0x5c0d80a21ed0fb601a9bb1536f541e0e368d2068": {
+  "new": "0xAff5c2BdE41B7A7195A85e535b6e2f60295eB1b2",
+  "contract": "W24USD",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5c1975cb48461b841b37d78505fa9343cc8e9ecd": {
+  "new": "0x28b1824265b2edA38473bC9351866015A8d3c400",
+  "contract": "MLDSA65Adapter",
+  "from": "wave24.json"
+ },
+ "0x5c401bafd802479bc04a981642f031f5f38e218e": {
+  "new": "0x69B7a13EE23976ba45C8f299c1cB5f12A24BbE86",
+  "contract": "FullMulticall3",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5d71101c104d0eecf52b5faea508b7ce3d18f576": {
+  "new": "0x9972Ccf4dFAe70C82Cad970c616F77e3a5241e08",
+  "contract": "KeylessPQVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5daf966a95dbe24c1e79962e7b3379f98680fcc6": {
+  "new": "0x0beD4b989202D9Cc93bA206D74758160C3756722",
+  "contract": "LeanERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x5e38ce48018b34533e82246155613ca7dbaa6c80": {
+  "new": "0x54fA8066A5428b1419CbEC7E8Fa238980c4a4C78",
+  "contract": "SimpleCLOB",
+  "from": "wave08.json"
+ },
+ "0x5fe5d7ef33e17b4cbc676220617a7f83e8c2ed72": {
+  "new": "0x17113A9Eb9931ef00Bd26658B78ad4436F1b5c86",
+  "contract": "NFTDutchAuction",
+  "from": "wave05.json"
+ },
+ "0x601c5b4698d0920ae3b3f74f3a45742e1a1a5dd2": {
+  "new": "0x7E278208b4b18b83016E9A0c00Bbb1Da593c4DD7",
+  "contract": "ERC1155Holder",
+  "from": "2026-12-21 campaign"
+ },
+ "0x60a1c71b4b09888cac637f1c8ede4e1b2dcaa177": {
+  "new": "0x2e3147359Bc1858FF19fe75F8225c9Db224F5f5A",
+  "contract": "DiamondLoupeFacet",
+  "from": "2026-12-21 campaign"
+ },
+ "0x60ebfe7900a0f596060372c5c115a81076d3eea5": {
+  "new": "0x0261024f5adA95F7c04eda587d154D492D1C4CFA",
+  "contract": "TStoreDelegateLib",
+  "from": "2026-12-21 campaign"
+ },
+ "0x61203d553b01f4563324dd7eceba353780941188": {
+  "new": "0x8181D860bd530FeAf055f7b527D00E3801bd4193",
+  "contract": "X402PQFacilitator",
+  "from": "2026-12-21 campaign"
+ },
+ "0x615af6b122e8450c100c96912f8fff2f61c0339f": {
+  "new": "0x62662944292446Ce3E05dC2Ed3D1ae84FD269665",
+  "contract": "PQ3of5Multisig",
+  "from": "wave19.json"
+ },
+ "0x61ecdce2eb34a37f1a07806f078fde32cf251ed3": {
+  "new": "0xc193BdA7a0bb8eB2c6C54d154f0429dDe8Fad2EF",
+  "contract": "FullERC721",
+  "from": "wave02.json"
+ },
+ "0x6208c02afedd90d7f11ee0e5e1712d87e0dfddd6": {
+  "new": "0xc47b516A657b73dcDc7dc094f5685F92494f62c6",
+  "contract": "BoxV1",
+  "from": "wave03.json"
+ },
+ "0x631b61c0680bdc68022b075eae1ffa83a6ea99d0": {
+  "new": "0x87268cC092a872e49Eb6aF0f0Fcb0e4900c5652C",
+  "contract": "StableSwap2Pool",
+  "from": "2026-12-21 campaign"
+ },
+ "0x635d36db3ee09ff58faf21be6195f57a76e21b9b": {
+  "new": "0x0d69552447cfd040dbf410C6167aAFea05976b21",
+  "contract": "XDCNameRegistry",
+  "from": "wave10.json"
+ },
+ "0x637440386bb0febd00144dfcf5d2ca5858872a7c": {
+  "new": "0xCf9dD878d6aE425de45f355141d6D56089454b11",
+  "contract": "Wave11ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x642fc194fde480d9b79c7a840d02c2487bf5aa15": {
+  "new": "0xc55Ec39bB4B3bb615101DceE805052Cbf62A5B65",
+  "contract": "ERC3643RWAToken",
+  "from": "wave10.json"
+ },
+ "0x656ff2d00731095cd05fe3547d638403a2df0701": {
+  "new": "0x21ec4Cb5A8e4E6AfF1503266eeB7844f66bEaB72",
+  "contract": "StakingRewards",
+  "from": "wave04.json"
+ },
+ "0x65e9d0fa2607ecd6c64655eae8c6b46c47b964e0": {
+  "new": "0x0998B7FfEC42C2Ff794ACcd3ba2F1A3eA26D1343",
+  "contract": "FullAMMPair",
+  "from": "2026-12-21 campaign"
+ },
+ "0x65fdb557519fac9ae6989e8b798856c984a47a9c": {
+  "new": "0x0Bfe0C71A9D5DE4baF7741de8681bdC82D53aeaC",
+  "contract": "LeanPQVerifier",
+  "from": "wave02.json"
+ },
+ "0x6600211ffe785e91b953b97bed2c6b15f822b10d": {
+  "new": "0x0E5294C88893f016ecf2ccebA10060F4d6C60B28",
+  "contract": "Stage4Proxy",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x6743d7f6e90bd23738ccd162d089e582b8d21981": {
+  "new": "0x357D39Bcf4f1E104D99aB765018FE0373DbDB86C",
+  "contract": "PQGuardedToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0x68847f77fc81b5456bf7150385250098bae89b42": {
+  "new": "0x083b8F655C10352c5388392218A0735D1ADF6A81",
+  "contract": "PQPullOracle",
+  "from": "wave22.json"
+ },
+ "0x68f873584cf5ee83f9d83c742b1390a00399c0fc": {
+  "new": "0xbffdC1eB7719338906D2478D8c1028D79D6C026E",
+  "contract": "ERC1967Proxy",
+  "from": "wave03.json"
+ },
+ "0x6913c68308e4ee2e71b46d7b3a07f95d63c703d4": {
+  "new": "0x84B834a82f48D3EBFAcEca819E98C6bEc6017aC8",
+  "contract": "BatchExecutorModule",
+  "from": "2026-12-21 campaign"
+ },
+ "0x6976af3dd045db4016b8e5a937f63d98b5fa3239": {
+  "new": "0x44cC852CD5d83D2593a1716F4F216bf392B45B42",
+  "contract": "BunkerUSD",
+  "from": "bunker-mode-e2e.json"
+ },
+ "0x69c16c59db4e5a20eec86e027670d1c626534d2c": {
+  "new": "0xe64e0cdc5CA57cA51AA3C1c3396317B918b22273",
+  "contract": "RelayedCounter",
+  "from": "wave05.json"
+ },
+ "0x6ae73218ab39ef58811e5294b5381697d0a8a686": {
+  "new": "0xb8AAb7aAD9Adeb5641511551379E2E2A08b329CB",
+  "contract": "LeanWXDC",
+  "from": "2026-12-21 campaign"
+ },
+ "0x6b03f97519d92bc60659aa1d95eb9b7e76e85985": {
+  "new": "0xCdc61F03d0428cC148096A73a2317ca47346751c",
+  "contract": "UnupgradeableEcRecoverVerifier",
+  "from": "wave16.json"
+ },
+ "0x6c45ecf11e58a41e06691cbfadce62b361c4fb82": {
+  "new": "0x4B9EA9c600bfDe2b3Fec72599F4A65b2689584E8",
+  "contract": "DynamicFeeHook",
+  "from": "wave12.json"
+ },
+ "0x6c8d0c64af3ee7297dfedfce02926d212aee9590": {
+  "new": "0x2F4f19398c16332C793175C8B1EA072a8561D3A5",
+  "contract": "LeanERC721",
+  "from": "wave02.json"
+ },
+ "0x6d2cb9067aad1d11a281d8f060613d4560b43142": {
+  "new": "0x1c5f964832ea038A27E6cF7A6e4626786b252b36",
+  "contract": "PQEASRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0x6ded47fc03142a1fe3ec4845a20889056dd2cee9": {
+  "new": "0xAf0B4220C08690d9A9580138B990720Fa6cc50BC",
+  "contract": "ERC7579Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x6e4f85cecfc47664aa945eee6f04a62d1f69b1a3": {
+  "new": "0x16d66F970Bfcff885fA8A5BE221753B747dF2B0e",
+  "contract": "Wave26Token",
+  "from": "2026-12-21 campaign"
+ },
+ "0x6e682d5c58ea5b2b0cb7088fd2282de2e71a48bb": {
+  "new": "0x8F430e0dc93A09C6f5b02E300a6AE3bF09482f36",
+  "contract": "FoundryCounter",
+  "from": "wave07.json"
+ },
+ "0x6ef699b338aac54e8ee2b5fd4732eb0afdcd7dd1": {
+  "new": "0x2F5E50251e520799eED3DE05477ab55519A1c0AC",
+  "contract": "LeanMulticall3",
+  "from": "wave02.json"
+ },
+ "0x6f37fdcba8e6b67da66f02d9fbba2b8a78ac80fa": {
+  "new": "0xD5E8c739644C8E4321F326183CA2f4AA587d56c6",
+  "contract": "PQFiatToken",
+  "from": "wave29.json"
+ },
+ "0x6f53dda0e4076f3dd35d1c19afc362c275cde8c6": {
+  "new": "0x98C0721EbA53FaEB3806d7f98dEB18AFe62fcb5e",
+  "contract": "RoyaltyMarketplace",
+  "from": "2026-12-21 campaign"
+ },
+ "0x704022410c58962fba0a4eaffa012b9d584f77ac": {
+  "new": "0x8231ad1F835f51DE159a414c7341cf83b17E4bDf",
+  "contract": "ERC6909MultiToken",
+  "from": "wave12.json"
+ },
+ "0x706a34d14c08e548fe9c816c128f7aed469ecc43": {
+  "new": "0x5aC047B2Bea6f854c2E3bE69dA0F07BF693d9f52",
+  "contract": "TSCounterBox",
+  "from": "2026-12-21 campaign"
+ },
+ "0x70ee7fa3e0725980758d705fd042354d11726a32": {
+  "new": "0x4655eCbCce761F50c55A1F5c701CA15E554863fD",
+  "contract": "Stage4Escrow",
+  "from": "2026-12-21 campaign"
+ },
+ "0x71b93512a0c4e2093ace04a5bb212161d29b0ea1": {
+  "new": "0xC2f840bccEB21CC5D659fED6d96a65C887fCA098",
+  "contract": "ERC8801PQAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0x74398b52e5f6fb9df7dcff32179d64c4e44a7c5e": {
+  "new": "0x8c641B2b77923FDc148F0Df5982c984b25a0D0F6",
+  "contract": "Stage4PQMultisig",
+  "from": "2026-12-21 campaign"
+ },
+ "0x74c98b94cb68b78ffacd4646a9a43bee792f92b0": {
+  "new": "0x9DD6f2A0512E2c97A8FEE728639f4C28288c9F4E",
+  "contract": "TwoPartyEscrow",
+  "from": "wave07.json"
+ },
+ "0x74cfad1bb20850b7693fec263e89556c17df3f0e": {
+  "new": "0x2062BA8aDFa0eDa0A3e81FfDeC9517e760D14515",
+  "contract": "Stage4NFT",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0x751f6f07804ce21db2c43d5e1fd7b6d6f2f59dd6": {
+  "new": "0x36d18744dED1EAaeCb619008386B3047dbdF4aA4",
+  "contract": "ReentrancyAttacker",
+  "from": "wave06.json"
+ },
+ "0x7523aba547ae7facc07c7f7a103a9ce7f1dcbfdc": {
+  "new": "0x5049274C33d3563622f443483D3B66C7Ff926811",
+  "contract": "PQBatchSVGNFT",
+  "from": "2026-12-21 campaign"
+ },
+ "0x766fe6dbe65f7cea6db078d9326a136e35ae1475": {
+  "new": "0x772c010E77c2B18A870a3e5b96D773f03966f7d4",
+  "contract": "W23USD",
+  "from": "2026-12-21 campaign"
+ },
+ "0x784276072bd5e96d175d0e3e3b4040aafbec297a": {
+  "new": "0x232ec5F112A45563692f0e0e8aC9fCc65c1d40f8",
+  "contract": "CommitRevealAuction",
+  "from": "2026-12-21 campaign"
+ },
+ "0x790a16dcc1d9b4356a879276ffddbbc657cd29fb": {
+  "new": "0xf43930615D39b774Deb12D7042a02eb6B376D8F7",
+  "contract": "Wave27Token",
+  "from": "wave27.json"
+ },
+ "0x7949c0867b13f287b1ceb4e7f96cc31c7d98d1fa": {
+  "new": "0x328979892aB35D231B39305fc016706B4aB4B61e",
+  "contract": "PQStealthVaultFactory",
+  "from": "wave30.json"
+ },
+ "0x79df26a007cbcb15f92d150a3619ca328b8b0168": {
+  "new": "0xF86E27743AFC75b13Adaf767663ea80b218cB5DD",
+  "contract": "FlashAccountingRouter",
+  "from": "wave12.json"
+ },
+ "0x79f673406e1b0e67cc0dd9a9cc927adebe5c97de": {
+  "new": "0x1d9e67294DD1B0FedA9eD69638a5a9fFff7498a0",
+  "contract": "QuantumCircuitBreaker",
+  "from": "2026-12-21 campaign"
+ },
+ "0x7aa042493ba7c731a7cb2fae8ef769ea8ce589d7": {
+  "new": "0x51d00e1CE8a5195de3D4887c5415C8E54790F0f8",
+  "contract": "PQPermitERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x7b1ff6a5fa524e5275c3a73c6d66e90e519b7874": {
+  "new": "0xFEeDC4300742f9196FBc8FcfDBbf8e2A97CD0243",
+  "contract": "BeaconCloneFactory",
+  "from": "2026-12-21 campaign"
+ },
+ "0x7c57c994f0a20e46ab7cf130474c3fc2c4b3f9ea": {
+  "new": "0x7786c3eB7b6B22ecaEF11Ea466143a18d73d7478",
+  "contract": "Wave28Token",
+  "from": "wave28.json"
+ },
+ "0x7c987432920597b0491fc9f64df35ece888ca936": {
+  "new": "0x22513EA6F77fbaB212f0B7A47cA995D6F227b3b9",
+  "contract": "BunkerSmartAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0x7cf77813139de40b509fa7718a3794b128a25198": {
+  "new": "0x81Ba324C90061fec404c12C0631F71dF2c38f5Ae",
+  "contract": "Wave19Token",
+  "from": "wave19.json"
+ },
+ "0x7db645b966da3b0af1a08dfbd45a6026e3fa173b": {
+  "new": "0x19605f60fDD0da80485e89226d4bD949d5cC0163",
+  "contract": "PQ7851Account",
+  "from": "wave14.json"
+ },
+ "0x7e0cf8265751a86501f70b34a69f7be1d3253b87": {
+  "new": "0xc193BdA7a0bb8eB2c6C54d154f0429dDe8Fad2EF",
+  "contract": "FullERC721",
+  "from": "2026-12-21 campaign"
+ },
+ "0x7f24a72fa7b2f7efaf92b3b20c8d16b817f18538": {
+  "new": "0xAC33f6f704C7596C9C7126A05314127E2737e4b7",
+  "contract": "TradeFinancePQEscrow",
+  "from": "wave11.json"
+ },
+ "0x7f5ab6eb624474cefc962dfecd0bf3ddcc59998f": {
+  "new": "0x2Ad910c6e175b054FBA3fed4b9c5cb3dF1620cF4",
+  "contract": "PQSafeModule",
+  "from": "wave05.json"
+ },
+ "0x7f82b03e9a851e59f4a1de2046485501f4f3d28b": {
+  "new": "0x836916937fD7BA4DE5c4555d7d093695fCf10A45",
+  "contract": "PQERC1271Account",
+  "from": "wave03.json"
+ },
+ "0x7fabb43b3b06d69f6bedff78fcedf2be1bae33a0": {
+  "new": "0x61f5044285A89567E64a9506e4D44B8205D4AD62",
+  "contract": "VickreyAuction",
+  "from": "wave12.json"
+ },
+ "0x80908cb3fea1bf06bbb9fb2931af0fae4af5dff1": {
+  "new": "0xB9a25DE40254F1b80867f3A91FE432954FBc16b9",
+  "contract": "YieldBearingVault",
+  "from": "wave12.json"
+ },
+ "0x80d0481bd2dec6c7219c1dac3f93bb053df1f0f2": {
+  "new": "0x36d18744dED1EAaeCb619008386B3047dbdF4aA4",
+  "contract": "ReentrancyAttacker",
+  "from": "2026-12-21 campaign"
+ },
+ "0x814ef91a1d9e5dc638aeba5ec9945d2523308a8f": {
+  "new": "0x5237270558c57C4A4a2662DdcCB7165a3A154D44",
+  "contract": "Wave10ERC20",
+  "from": "wave10.json"
+ },
+ "0x82fb54313b1c6cc289b95c47f76057e891a90703": {
+  "new": "0xdcc4a818CbAf7Ab30F521368e83E9997dC944933",
+  "contract": "FullERC4626",
+  "from": "2026-12-21 campaign"
+ },
+ "0x831e14cc160314251705651aa1ec23eab80d3b79": {
+  "new": "0x54fA8066A5428b1419CbEC7E8Fa238980c4a4C78",
+  "contract": "SimpleCLOB",
+  "from": "2026-12-21 campaign"
+ },
+ "0x83839b655349b40749655ac5c6c34a37bcf57113": {
+  "new": "0xC94Bf037120a0273Fd2bA59DaB523f34A5530FaC",
+  "contract": "ArbPool",
+  "from": "2026-12-21 campaign"
+ },
+ "0x843fe6b2f6fd9c055122f86603259752824a401e": {
+  "new": "0x32715d1316f69EAA34891dA4528E66eDfB6a08A2",
+  "contract": "ProtocolImplV1",
+  "from": "2026-12-21 campaign"
+ },
+ "0x84914b8a5f51c5daf68e2fa42bc6d35ee156430e": {
+  "new": "0x15738065AD0814DF05991b84e74BE691e2fcb273",
+  "contract": "MockPUSDC",
+  "from": "wave09.json"
+ },
+ "0x84a4255af6af1dac5eb54b26c37978680e5d1638": {
+  "new": "0x703314046F85bCf6F40959756B45ED554b0Ad426",
+  "contract": "WrappedBridgeToken",
+  "from": "wave08.json"
+ },
+ "0x84c9c7d502a233b4d17be138bd0727bc551ebe65": {
+  "new": "0x61f5044285A89567E64a9506e4D44B8205D4AD62",
+  "contract": "VickreyAuction",
+  "from": "2026-12-21 campaign"
+ },
+ "0x869ec0a6f58b9e05e3f002253c74ae310b6d777d": {
+  "new": "0x17113A9Eb9931ef00Bd26658B78ad4436F1b5c86",
+  "contract": "NFTDutchAuction",
+  "from": "2026-12-21 campaign"
+ },
+ "0x871e71d8107c3059c99a4d2ec67eb52f3a01d146": {
+  "new": "0x24314DaC3c5F1A643dC725B6EFB4fc85c8B97b91",
+  "contract": "PQTimelockTarget",
+  "from": "2026-12-21 campaign"
+ },
+ "0x878efc98447d16f687c81e424e43e3c5ab2517f7": {
+  "new": "0xdA83C6e8dF521b6A4c48cc1a5636Fa5a02B1B13F",
+  "contract": "PQStealthAnnouncer",
+  "from": "wave30.json"
+ },
+ "0x88074cbdbe71cbc37ca4dcb083077dbf0df4981a": {
+  "new": "0x22513EA6F77fbaB212f0B7A47cA995D6F227b3b9",
+  "contract": "BunkerSmartAccount",
+  "from": "bunker-mode-e2e.json"
+ },
+ "0x889308947ab5a0717f7a7529d2de46624514d19b": {
+  "new": "0x5a23663F30772D3596d98F527DCdDC6dF2f65E0d",
+  "contract": "FlashBorrower",
+  "from": "wave05.json"
+ },
+ "0x88e73912b22e1a70410cf38d77dded65aa831fbe": {
+  "new": "0xf918a6A0cFb8245dE4221b5b030aA0E25f1ed570",
+  "contract": "CDPVault",
+  "from": "wave09.json"
+ },
+ "0x8930f9603c23b3aedae9ac081aad037f6a7b8320": {
+  "new": "0x48F8BC7eC8443Ff4D5eCdD8F8504ffeD408f987B",
+  "contract": "SessionTargetVault",
+  "from": "wave08.json"
+ },
+ "0x899e1399ff158233c58beeaa0e97da4c049cf866": {
+  "new": "0x81406d1c5E27315E08E5fb7F11A88031Fa31E93D",
+  "contract": "SubBillingToken",
+  "from": "wave13.json"
+ },
+ "0x8ad0949ae9f3b18f23db45390ac68285d9c7ded6": {
+  "new": "0x2cDC29aA70f8bBA981f4D2B77C0c6BA94B62983f",
+  "contract": "FullERC1155",
+  "from": "wave03.json"
+ },
+ "0x8c35d299d6702ec809f236b8a70f83b61951d06b": {
+  "new": "0x223c8771d48ca3d00B566D1AbD8E0e8c9f44AE23",
+  "contract": "ProtocolImplV2",
+  "from": "wave21.json"
+ },
+ "0x8c3bd77363c05a8260705d2f1a642b284f6c7821": {
+  "new": "0xAf0B4220C08690d9A9580138B990720Fa6cc50BC",
+  "contract": "ERC7579Account",
+  "from": "wave09.json"
+ },
+ "0x8c8cba1f37fe3dccd17d923d7ba148b0be782b04": {
+  "new": "0x8bBc7c010a677080D2EF8E1B71565fF0D34B05A5",
+  "contract": "Wave12ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x8ccc8aa449a532d5c2b74c0e017f58a29048acb9": {
+  "new": "0xa0Dfd48Aec6cad9DBecdD788c3BF44B1Cf65AEE5",
+  "contract": "Wave9TargetCounter",
+  "from": "wave09.json"
+ },
+ "0x8edd1a99352644dd3830fcb1ab8d6e44c54643e6": {
+  "new": "0x3Cf78441A80fFE8def476296b726f46216717c45",
+  "contract": "Stage4LogicV1",
+  "from": "2026-12-21 campaign"
+ },
+ "0x8f463961d5f5a6bbda895a90f101175263329578": {
+  "new": "0xd0da4ffE4588D80E58632366c87649629C1293dC",
+  "contract": "FlashArbExecutor",
+  "from": "2026-12-21 campaign"
+ },
+ "0x8f49d8536f77df095d9b7a75b1250dcb8394f0f6": {
+  "new": "0x4F69ccC97C031c10401E062384FA3cC46De7607e",
+  "contract": "MockYieldStrategy",
+  "from": "2026-12-21 campaign"
+ },
+ "0x906c6a32f8679ff755991803b84c880a71bb4a82": {
+  "new": "0xfDE2940354645E6DD47C8C653AAe86FFdcc35dc7",
+  "contract": "PQGuardedProxy",
+  "from": "2026-12-21 campaign"
+ },
+ "0x909dfb0ba56857da74da127742a67e3953e15b18": {
+  "new": "0xD849F60F727bCC4C90E7b98d4AF0E6E318c72D9b",
+  "contract": "Wave12ERC20",
+  "from": "wave12.json"
+ },
+ "0x9131ec2b177b27092090adda56a54580be29d804": {
+  "new": "0x1f86376FBe7687f129887e582AFE9626a0C50D05",
+  "contract": "HybridK1AndMLDSAAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9155fb543da2c3ce3cb6ed0a97d193c3668c1cd9": {
+  "new": "0x7D00708D974B166255721182ED4B9836b0b01B64",
+  "contract": "BinaryPredictionMarket",
+  "from": "wave09.json"
+ },
+ "0x92410c0a5c2a27b4039606eba0638f2a6fc02837": {
+  "new": "0x59571947eB83987cA25Fe728E00dA4F606A655e4",
+  "contract": "Reentering7702Attacker",
+  "from": "wave14.json"
+ },
+ "0x9348caf772a9c06f1ba53a08202f52aae0030d12": {
+  "new": "0x337595f598591b8d7EB90f9EA909b63f0217D5cb",
+  "contract": "PTYTTokenizer",
+  "from": "2026-12-21 campaign"
+ },
+ "0x93930f7bb8097b328c06fe668dc5465c7cacc9c6": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "wave26.json"
+ },
+ "0x941430b9b88b394fa8eda1d7864f3eef3e0b7c64": {
+  "new": "0x8F430e0dc93A09C6f5b02E300a6AE3bF09482f36",
+  "contract": "FoundryCounter",
+  "from": "2026-12-21 campaign"
+ },
+ "0x94ff86443fd7a3f10f9fbb1a3872e2a62fc788e9": {
+  "new": "0xcbf4D364C02865dc558ed17F02bB3b0a97c1f666",
+  "contract": "Wave25Asset",
+  "from": "wave25.json"
+ },
+ "0x950214aedd3c9b639f02aaee13a4ca7beec31ca1": {
+  "new": "0x36906891BEA71dF31D6E4808F0843aA4ed4a2f50",
+  "contract": "Wave11ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x955cdf0ab3eab3a4ce091bdc9839fcb5b4fb689f": {
+  "new": "0x290C13DD7c60c1915D841EFc940F5969302FA69C",
+  "contract": "ERC6551Account",
+  "from": "2026-12-21 campaign"
+ },
+ "0x95a706b7505aed94ac474bf6c43aca5e3086c3af": {
+  "new": "0x2bE38077717EB10535486C6B32a9B0718B11410f",
+  "contract": "CoveredCallVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0x967ad6b4b2294a93e1df03da8ea4aafcbdd879b8": {
+  "new": "0x16d66F970Bfcff885fA8A5BE221753B747dF2B0e",
+  "contract": "Wave26Token",
+  "from": "wave26.json"
+ },
+ "0x96980eb60984db5320633527775d8f51f7d645a4": {
+  "new": "0x6B30E366963EB7B82D7B3175477321757Bf5351a",
+  "contract": "PQMLDSAValidatorModule",
+  "from": "2026-12-21 campaign"
+ },
+ "0x969b0e463fac4b988bed22fe63dc746cc91420b6": {
+  "new": "0xe9433CC39cA85D97B1Ff56bD8413fAd13292c211",
+  "contract": "PQGuardianBridge",
+  "from": "2026-12-21 campaign"
+ },
+ "0x97934619779477ba9301f5de579f5a863a7a2e12": {
+  "new": "0x1Fa509e82217902ad44Ee7C34Fc4fD4525822398",
+  "contract": "PQCircuitBreakerERC4626",
+  "from": "2026-12-21 campaign"
+ },
+ "0x97e2c68ebbf368115c3fc240c5d7ef0ab818820a": {
+  "new": "0x3A78593d10AE2b07DD17fc20c7c0a58B1e6CA010",
+  "contract": "SLHDSA128sAdapter",
+  "from": "wave24.json"
+ },
+ "0x984092cbad957a0bb5ebdd4925fd1737304a36bd": {
+  "new": "0x43a1896b4aa2D90d278A5C04cD4c25E93F2959Bf",
+  "contract": "FlashLender",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9882eaafa98a7cbc22eba5d7ba445ae883779521": {
+  "new": "0x8dc72A465175d88249799A2e7c36fd62563827a2",
+  "contract": "ERC2981RoyaltyNFT",
+  "from": "wave10.json"
+ },
+ "0x98c196e2ba77da945f61e7eaa6433d8930611b85": {
+  "new": "0x9bC0912805cDA48fe176824b86eDF11d32ee17Bc",
+  "contract": "W20USDC",
+  "from": "2026-12-21 campaign"
+ },
+ "0x997bb33883457da1eb41a0b4728725e2e19ea2b6": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "wave25.json"
+ },
+ "0x99a7ac161416a487d97a37acb5716412bdf00a73": {
+  "new": "0x09e89582261401742102ACc4CF1fc6d97974e39f",
+  "contract": "X402USD",
+  "from": "2026-12-21 campaign"
+ },
+ "0x99cc9432eaedd13a9077f0e784e06ed16d501957": {
+  "new": "0xb8AAb7aAD9Adeb5641511551379E2E2A08b329CB",
+  "contract": "LeanWXDC",
+  "from": "wave02.json"
+ },
+ "0x9a732ae1834d8414a020e7e5374bd0035ed99c50": {
+  "new": "0x97739eaC189572a75dC34A02ad9caAC3581D1043",
+  "contract": "SimpleLendingPool",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9a9a955d5edc7a32085b05a260a8348b43618da1": {
+  "new": "0x8181D860bd530FeAf055f7b527D00E3801bd4193",
+  "contract": "X402PQFacilitator",
+  "from": "wave18.json"
+ },
+ "0x9c9e5be81b83066116e8631571005168c1dc4207": {
+  "new": "0x418F2d6f04AbadE01244dB65287C3481ECa06bBC",
+  "contract": "ERC721Holder",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9d4836393d879b981bc74deeec50cfc433e0034b": {
+  "new": "0xad065eEbEE4BDBDfd379c37c5322ecb847df3B4e",
+  "contract": "IntentToken",
+  "from": "wave15.json"
+ },
+ "0x9dce7af23b06e101c925cca17ccc833486439cea": {
+  "new": "0x5AD01De2e688c3F6cce469fbe1E1a67C6d120F02",
+  "contract": "HTLCAtomicSwap",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9de0bde189604f3f304bcbd96d0c2de1cb1a078b": {
+  "new": "0xa1Fb2ED3C25BbE2af114cc2E1390f9D6Ae7000DA",
+  "contract": "PQRelayedGovernor",
+  "from": "wave10.json"
+ },
+ "0x9ec6302196d33d397ca93b4b2ae6473ac8c01d14": {
+  "new": "0xB35fD10B0e0c7E97D23b2585bE0563469350cE41",
+  "contract": "DualPQRecoveryWallet",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9ef4ec964a0021c966888a9aef8abead6ad9014f": {
+  "new": "0x3A78593d10AE2b07DD17fc20c7c0a58B1e6CA010",
+  "contract": "SLHDSA128sAdapter",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9f3f76d2ab07e6cb1c6ec7157d414481439ea095": {
+  "new": "0x69B7a13EE23976ba45C8f299c1cB5f12A24BbE86",
+  "contract": "FullMulticall3",
+  "from": "wave03.json"
+ },
+ "0x9fd3b8f434ae5a267fb17b8709e29af100d2595c": {
+  "new": "0x42b3d5eb7547Eb5B036e69Bee6B5333fE11c1CA5",
+  "contract": "Wave11ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0x9fe97505ed5121d3df7ff38302f8eff8355df8bf": {
+  "new": "0x5191e10651c4F6B40bF9541edA3F166ca4be19f6",
+  "contract": "ERC8547MerkleAnchor",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa08250c9cf835602cb020eaffd961c2d1e12e002": {
+  "new": "0x3E57922bCD550c7E439236f705E27618587c3FC9",
+  "contract": "Wave9TargetCounter",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa0b256d792b4ba41521a0a0b663a3aa0b091ae43": {
+  "new": "0x9AE765268823a9CDC0283F28aa5378511De2D0B1",
+  "contract": "PQIntentSettlement7683",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa177730630d12c061be12f35b21c601dc9df2bca": {
+  "new": "0x8c641B2b77923FDc148F0Df5982c984b25a0D0F6",
+  "contract": "Stage4PQMultisig",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0xa4014d924651f72054953878f15bd8d8667f3e8f": {
+  "new": "0xCdc61F03d0428cC148096A73a2317ca47346751c",
+  "contract": "UnupgradeableEcRecoverVerifier",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa40ba231e5f5b4685944126875682c7c30036546": {
+  "new": "0xe9433CC39cA85D97B1Ff56bD8413fAd13292c211",
+  "contract": "PQGuardianBridge",
+  "from": "wave08.json"
+ },
+ "0xa493f7230e9dab5e9bca67a1e85c627133ee3987": {
+  "new": "0x41DEF296Db68F9f77C3A373C095ca11D5B6Bcd3d",
+  "contract": "Wave14GaslessToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa5a6697b5ca9405bad4dff9aaf937db09d1a4e14": {
+  "new": "0xF86E27743AFC75b13Adaf767663ea80b218cB5DD",
+  "contract": "FlashAccountingRouter",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa6b9860a23e19304575288daed83dd8295460188": {
+  "new": "0x0DA3Adb81Ff0eb6a2D3A1bBC5A98323eB2158B1c",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa6e75f7e4e2f7286829817f1d307df82e5b33098": {
+  "new": "0xfA7740AcFA6B3c269Ace4E8aDCDa5b9f167798a2",
+  "contract": "SoulboundCredential5192",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa7825a41e66b6d1417f9743a31df7e37ba77ac31": {
+  "new": "0x2703d8719FbeFa8D76aD9e9918E3666D7213b3a8",
+  "contract": "PQMerkleDistributor",
+  "from": "wave11.json"
+ },
+ "0xa7c367bb1601448d056f24931ac6b87e80e9d2d8": {
+  "new": "0x21ec4Cb5A8e4E6AfF1503266eeB7844f66bEaB72",
+  "contract": "StakingRewards",
+  "from": "2026-12-21 campaign"
+ },
+ "0xa83c3358d428c59ceeacf6815a829775454958ca": {
+  "new": "0xbe9d4b0145Ff0B0A764E6fF55B0f54d894765f36",
+  "contract": "PQMetaTxRelayer",
+  "from": "wave05.json"
+ },
+ "0xa9175af3919c8d5d2251a92384f4eae4709f78b2": {
+  "new": "0x8678ad0786935E647B1162992839058a6C810Ba2",
+  "contract": "MockYieldStrategy",
+  "from": "wave11.json"
+ },
+ "0xaa10b167956274d1025e86dcfb1ef714995bc58b": {
+  "new": "0x2bE38077717EB10535486C6B32a9B0718B11410f",
+  "contract": "CoveredCallVault",
+  "from": "wave11.json"
+ },
+ "0xaa7aa8e4d8705c5e1ab55959e077d45c02a32614": {
+  "new": "0xCf9dD878d6aE425de45f355141d6D56089454b11",
+  "contract": "Wave11ERC20",
+  "from": "wave11.json"
+ },
+ "0xaac42ead742fde2e10af367c94962b179209b52c": {
+  "new": "0xe30485A9DA45bEE88ddC172531773dA62122e3f7",
+  "contract": "PQVerifyingPaymaster",
+  "from": "wave08.json"
+ },
+ "0xaad57275035645928b4b5b26b9a76cd1b132ed8f": {
+  "new": "0xB7E6B326A350F551c2fF1D58Ba360b01B1873819",
+  "contract": "CurveAMM",
+  "from": "2026-12-21 campaign"
+ },
+ "0xab4b599200c258a10cbf683e199fed9c569b1c13": {
+  "new": "0xB35fD10B0e0c7E97D23b2585bE0563469350cE41",
+  "contract": "DualPQRecoveryWallet",
+  "from": "wave09.json"
+ },
+ "0xabccd878778cf877da77bb1c6e505cc4223e9c84": {
+  "new": "0xc813473C683D6ede032e14E97bFd8CAAd72ED074",
+  "contract": "Diamond",
+  "from": "wave07.json"
+ },
+ "0xac0ab4ff8f72b9f77a68992d812cbf882e99a889": {
+  "new": "0x9DD6f2A0512E2c97A8FEE728639f4C28288c9F4E",
+  "contract": "TwoPartyEscrow",
+  "from": "2026-12-21 campaign"
+ },
+ "0xac3ce39e78a829187233d5d49881119b94fa0efc": {
+  "new": "0x5e871F9D4C2dD0b03Bb906240429aF039E94C62b",
+  "contract": "Wave11ERC20",
+  "from": "wave11.json"
+ },
+ "0xacb06b7b0d818037370c6058d4ad0bd088d3b998": {
+  "new": "0x1a6CBA6cbB35C7d008026C3B1fBE6EFAD6644F97",
+  "contract": "PQLendingEngine",
+  "from": "2026-12-21 campaign"
+ },
+ "0xad39c4c778b4bca3ef0b94294f3bb9656daa6aff": {
+  "new": "0xA6AAEF3Dd3F9Ed5dFb6783bE42d61DF219b025A5",
+  "contract": "PQPubkeyCodeRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0xad5f70f15549c735aaedc15a6588428a1c0eae52": {
+  "new": "0xC39BCd80629B65caA3b174f35E87961f35219037",
+  "contract": "ClonesFactory",
+  "from": "2026-12-21 campaign"
+ },
+ "0xad8f6ac6d3c1fee6d70f235c608e5c6dcb2f554e": {
+  "new": "0x4802b7440CD1aA5DE3d99F16a88e405e3DE2Aa0B",
+  "contract": "CounterFacetV1",
+  "from": "2026-12-21 campaign"
+ },
+ "0xad95c27b5f908b73e0ff10974202fe6538a3cfe8": {
+  "new": "0x1a6CBA6cbB35C7d008026C3B1fBE6EFAD6644F97",
+  "contract": "PQLendingEngine",
+  "from": "wave22.json"
+ },
+ "0xae1e22f29e73a73e3f801c6967f40757c2cf93a7": {
+  "new": "0x1BfE14d87CB8Cd31086168170aA9cb3F7B426703",
+  "contract": "SingletonHookPool",
+  "from": "wave12.json"
+ },
+ "0xae3099c156618272ea2f6b099149b277e11422e3": {
+  "new": "0x7E278208b4b18b83016E9A0c00Bbb1Da593c4DD7",
+  "contract": "ERC1155Holder",
+  "from": "wave03.json"
+ },
+ "0xaedf95de9d470e2adbd9cf68bad9ed66d97d268c": {
+  "new": "0x4eC02f473f90Ed70c7D74051d9e3Dc184fD27401",
+  "contract": "DAppPermitConsumer",
+  "from": "wave03.json"
+ },
+ "0xaf3047b04992aa0575da5cbd7d39376f36dea371": {
+  "new": "0xf6a4A404a331f6bd390991A645c1EB164305365c",
+  "contract": "Wave8HardhatBox",
+  "from": "2026-12-21 campaign"
+ },
+ "0xaf57ef351e8128823da7ffa5fc7f89e472c02c4c": {
+  "new": "0xE612b17C08B735155CFDb1F5a5b5fdEEBC15750E",
+  "contract": "SSTORE2PQKeyRegistry",
+  "from": "wave29.json"
+ },
+ "0xaf77ed8e998e6f350907c7665622562bfe551679": {
+  "new": "0xbBea8DC32a67EF9d66aD7696285b2fC42097c853",
+  "contract": "BoxV2",
+  "from": "wave03.json"
+ },
+ "0xafae125a2709a426d6e571fe86f8b03eb2a203ab": {
+  "new": "0x34a8c1fc146bd3F43Eb6Ea7a5ce5F3CA23E6c2a5",
+  "contract": "CounterImplV2",
+  "from": "2026-12-21 campaign"
+ },
+ "0xb1256e710488cd44133381f59fff5dc7b952680b": {
+  "new": "0x232ec5F112A45563692f0e0e8aC9fCc65c1d40f8",
+  "contract": "CommitRevealAuction",
+  "from": "wave07.json"
+ },
+ "0xb1909d4b28f4da2c2f5cd4e81ef4e4c29739e667": {
+  "new": "0xDf8d848d8cdA4FAF5148C58FFC240859E0cE6Fd6",
+  "contract": "DutchOrderBookPQ",
+  "from": "2026-12-21 campaign"
+ },
+ "0xb2037dcfcccdb7ccb62dd752cd12d0ddf4cde16f": {
+  "new": "0xDa20509322932D34E8E4ECF8f306df3A345F9DBc",
+  "contract": "SafeReentrancyVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0xb2e0944bb2d08030de6fcc0f8e1455ea55908f9a": {
+  "new": "0xfA7740AcFA6B3c269Ace4E8aDCDa5b9f167798a2",
+  "contract": "SoulboundCredential5192",
+  "from": "wave12.json"
+ },
+ "0xb30d8745bf3dc5391020eda56287e5ca4b18f4d7": {
+  "new": "0x9bC0912805cDA48fe176824b86eDF11d32ee17Bc",
+  "contract": "W20USDC",
+  "from": "wave20.json"
+ },
+ "0xb32b155e0941b0cf78d8f7bb703abc7133240ebd": {
+  "new": "0x74f5E2163AD057920D278196D3b6b317D64Fa430",
+  "contract": "MultiStrategyERC4626Vault",
+  "from": "2026-12-21 campaign"
+ },
+ "0xb44ff166d72a70c23a20b5687a903469d53e2f35": {
+  "new": "0x1Df9e7CCF0074640384A9991740061256219f451",
+  "contract": "LinearStream",
+  "from": "wave07.json"
+ },
+ "0xb4c31b56aa094c2a4708c3ce03d2aaa3b9bbc7ae": {
+  "new": "0xA8E005AF5d1f02AFa039deb53cbd5199ff377B74",
+  "contract": "Wave12ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xb71b215e058814a30b7bd17f475022f562cedab3": {
+  "new": "0xDa20509322932D34E8E4ECF8f306df3A345F9DBc",
+  "contract": "SafeReentrancyVault",
+  "from": "wave14.json"
+ },
+ "0xb7fee73905548d133a3e7c2ce2be4a7b70dbca0d": {
+  "new": "0x733D785E770fcbE8162bd7AaE1Fe500DB7DE36d4",
+  "contract": "PQBatchSettlement",
+  "from": "wave23.json"
+ },
+ "0xb98db4d407f2108343247d70cee3165bc57f6c02": {
+  "new": "0x3C868Ff1C2d636987e0C312141A8628e8668Da49",
+  "contract": "Wave8ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbabc8682b95dca203dc00eba482df4c74ccb4a8f": {
+  "new": "0x2e1b762B907f9b8dAd2330e3E6fbAE469e386fbb",
+  "contract": "MathFacet",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbaf6e9d7515c843b943055e40603dc7b3153c8e8": {
+  "new": "0xe13220Cf9Cee1867243bC5F4e67Ee690bED7dA53",
+  "contract": "X402Escrow",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbc50bba94185c192fac24eed3ea81660486ebca1": {
+  "new": "0xa1Fb2ED3C25BbE2af114cc2E1390f9D6Ae7000DA",
+  "contract": "PQRelayedGovernor",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbd1e553e2d1d72306ea267c620daa5d5639af063": {
+  "new": "0xd173C7d3e5bf4eB7c93056eFc93D644f8F447BB3",
+  "contract": "LeanERC1155",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbdac64f58bcf4b224ce25a1115df1b4b807bd3ad": {
+  "new": "0xfC06549cC4a748289c8e82196BbaC56aC80cF4c5",
+  "contract": "ModularSafe",
+  "from": "2026-12-21 campaign"
+ },
+ "0xbfab6001e7b1c94d6f1f1dc4061d1bcf697267b4": {
+  "new": "0x046E4f007C451263973Ae7a7355862D96eF0f8a6",
+  "contract": "SubscriptionBilling",
+  "from": "wave13.json"
+ },
+ "0xc015905794aaab4f66616a1978b43bb80ccb779f": {
+  "new": "0x4889c98c553D01320e20bb8D276b929D1221C2CA",
+  "contract": "PQ4337Account",
+  "from": "wave08.json"
+ },
+ "0xc0fc7629921430229ed3f791616fca71de8c699f": {
+  "new": "0xd0bebbBA7Ab0659B16c2071768e78Dc65f171245",
+  "contract": "GovernorTarget",
+  "from": "2026-12-21 campaign"
+ },
+ "0xc117da9566e81e20f9f92f3762bf406601c840d5": {
+  "new": "0xC410870704F0A65113f997C087ad0296573ca659",
+  "contract": "PQVerifierRegistry",
+  "from": "wave24.json"
+ },
+ "0xc142274f9da9fe54130bcef8fcedb6d65c1f216c": {
+  "new": "0x4655eCbCce761F50c55A1F5c701CA15E554863fD",
+  "contract": "Stage4Escrow",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0xc3aeb522fe4d3a7e322fc7525a3e4ad875a9a15a": {
+  "new": "0x1887f036e7b249B5e1741b40E9529557a9827073",
+  "contract": "SimpleTWAPOracle",
+  "from": "2026-12-21 campaign"
+ },
+ "0xc45880b5e309eb5d1f8f959cc157920d0102e206": {
+  "new": "0x3d0e94Fe33B30fae0fB953b0029E8efd9307c7f7",
+  "contract": "PQPermit2",
+  "from": "wave07.json"
+ },
+ "0xc4d7876e5e878cdba096b0928dbad3c27250d2e4": {
+  "new": "0xcbf4D364C02865dc558ed17F02bB3b0a97c1f666",
+  "contract": "Wave25Asset",
+  "from": "2026-12-21 campaign"
+ },
+ "0xc56bd61bf375f4f068d8ec505c7db21e892e7321": {
+  "new": "0x2e3147359Bc1858FF19fe75F8225c9Db224F5f5A",
+  "contract": "DiamondLoupeFacet",
+  "from": "wave07.json"
+ },
+ "0xc7188ed1b9c887e564f38b35243b08476b0580cd": {
+  "new": "0xC39BCd80629B65caA3b174f35E87961f35219037",
+  "contract": "ClonesFactory",
+  "from": "wave07.json"
+ },
+ "0xc762d36521966296fcdf3091c546c433db9b71cb": {
+  "new": "0x09e89582261401742102ACc4CF1fc6d97974e39f",
+  "contract": "X402USD",
+  "from": "wave18.json"
+ },
+ "0xc7e913d32e42af08ece58e139c1ec155b3d37b74": {
+  "new": "0x62662944292446Ce3E05dC2Ed3D1ae84FD269665",
+  "contract": "PQ3of5Multisig",
+  "from": "2026-12-21 campaign"
+ },
+ "0xc9678f1ceb6e22db205d2394a74db79ece83f49e": {
+  "new": "0xd8672A733d589283035451469ce7b18D27Ea79c0",
+  "contract": "PUSDStablecoin",
+  "from": "2026-12-21 campaign"
+ },
+ "0xca423c8e06c8e1c70a603bf33d9b77cdaf33373b": {
+  "new": "0x5C6835c7f2EFC0DD125b4663AF2B0215e17cf5C5",
+  "contract": "VulnerableOriginVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0xcb09d33978fc947937dbec10d86625d1ee475d8e": {
+  "new": "0x24314DaC3c5F1A643dC725B6EFB4fc85c8B97b91",
+  "contract": "PQTimelockTarget",
+  "from": "wave10.json"
+ },
+ "0xcb713aa4bc9881d140a145f9fd294389646166b3": {
+  "new": "0x76DCfD68FF77cA5aBF73781F97819E59594e07DC",
+  "contract": "W22Debt",
+  "from": "wave22.json"
+ },
+ "0xcb8dacd46ebfa35d9a5e5fdaab00db4315ce0c7e": {
+  "new": "0x1409fA91ff4F0bf85467dDc1F8b5a8ae4e97e79C",
+  "contract": "SimpleGovernor",
+  "from": "wave02.json"
+ },
+ "0xcbc217cc980d0c1de9b96198d0ee2ebc2ba191b8": {
+  "new": "0xAff5c2BdE41B7A7195A85e535b6e2f60295eB1b2",
+  "contract": "W24USD",
+  "from": "wave24.json"
+ },
+ "0xcbd972062f2ce57b6637fd16264a70a909c645da": {
+  "new": "0xE98C61d7B23Cd0Baf225C99F56e088415f4e5BB3",
+  "contract": "MultisigWallet",
+  "from": "wave02.json"
+ },
+ "0xccd41aef95c33038bbfd9a2d3c1ec70574bae6e4": {
+  "new": "0x5e871F9D4C2dD0b03Bb906240429aF039E94C62b",
+  "contract": "Wave11ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xce69a7b82203d4d8120bad1390b133f193a0b238": {
+  "new": "0xd65317A218dE8784aF702cbCea75996260969777",
+  "contract": "FullAMMPair",
+  "from": "wave02.json"
+ },
+ "0xcefd47ac47824948a7ac260954408fef4f04d5e6": {
+  "new": "0xdcc4a818CbAf7Ab30F521368e83E9997dC944933",
+  "contract": "FullERC4626",
+  "from": "wave03.json"
+ },
+ "0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675": {
+  "new": "0x0a22Ad322334AeAeD237980C7950DFFC1126578c",
+  "contract": "FullERC20",
+  "from": "wave02.json"
+ },
+ "0xcfd22b67ac61c9764c7b8b8342b51525bf80e784": {
+  "new": "0x7de21d90bc48F815b4Cb777ddd5ecC294716bffc",
+  "contract": "FlashLender",
+  "from": "wave05.json"
+ },
+ "0xd047d84f7b70917549232e39ca541e28e228af97": {
+  "new": "0xc813473C683D6ede032e14E97bFd8CAAd72ED074",
+  "contract": "Diamond",
+  "from": "2026-12-21 campaign"
+ },
+ "0xd0487c4f8850d924860b01bd90c51c009ad00fc8": {
+  "new": "0x2F5E50251e520799eED3DE05477ab55519A1c0AC",
+  "contract": "LeanMulticall3",
+  "from": "2026-12-21 campaign"
+ },
+ "0xd269df9b46076d19f61cff7ee9278cf28b4cb12f": {
+  "new": "0xEb775344f1Cb0d16ca39C2e9F31FfBe47fE19273",
+  "contract": "SimpleTimelock",
+  "from": "wave03.json"
+ },
+ "0xd274371d1289c2941943679812afaed8c2819765": {
+  "new": "0xE2CAedf4c5F975aEe0DFc62702145662B6b4F945",
+  "contract": "TransientGuardedVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0xd29c8a01d55e7ae775586094ffe860949df8fc96": {
+  "new": "0x772c010E77c2B18A870a3e5b96D773f03966f7d4",
+  "contract": "W23USD",
+  "from": "wave23.json"
+ },
+ "0xd2f8437058789b8c13bd19c8bcfbe02b52c8acb3": {
+  "new": "0x4F69ccC97C031c10401E062384FA3cC46De7607e",
+  "contract": "MockYieldStrategy",
+  "from": "wave11.json"
+ },
+ "0xd3975ae27b24ef494f78228cedeeef649b8c5582": {
+  "new": "0x0d4a928eE02BeF2C31F769d936562fbEb648f1FB",
+  "contract": "X402Facilitator",
+  "from": "wave18.json"
+ },
+ "0xd8318fcd4406288011c550405ec22bcb14fb3ee0": {
+  "new": "0x1de7fDA0B0FAd1639381951B32Eed7e53E2CDf4d",
+  "contract": "ERC6551Registry",
+  "from": "wave07.json"
+ },
+ "0xd9e878d9351a0d6fc020cad4caf45980e8054205": {
+  "new": "0x350Cc1eABC81e6D7D036bc7216B54dE850FEe7FD",
+  "contract": "Stage4PQAccount",
+  "from": "2026-12-21 campaign"
+ },
+ "0xdab8127ddb4366dd413e83921964e2451e2dde8c": {
+  "new": "0x6E4E9CdeDA819422bdC5AB0AA9656D6E2C5feE00",
+  "contract": "ERC7683PQSettler",
+  "from": "wave16.json"
+ },
+ "0xdc01f43ac6d2f8a2a9de3a34ef0cd40e423b6d2d": {
+  "new": "0x877266Bf56602d5Ce40F8A7E52f6Fd97774A59A1",
+  "contract": "LeanERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xdc5b43ba0e220caaf6e76fec0250f8fdc0407161": {
+  "new": "0x83d1759560a4cfD2Cd25BFC4e50d7C59412C975a",
+  "contract": "PQQNFTCollection",
+  "from": "wave17.json"
+ },
+ "0xdcdfc8e0820cf31af50e61ec8d5af569a718b971": {
+  "new": "0xE917a388052e5D450cBEC10301C60D5FbF45Ca9c",
+  "contract": "Stage4Token",
+  "from": "2026-12-21 campaign"
+ },
+ "0xdcec3209f28bec83063b764a4ce09c019fd69c89": {
+  "new": "0x98C0721EbA53FaEB3806d7f98dEB18AFe62fcb5e",
+  "contract": "RoyaltyMarketplace",
+  "from": "wave10.json"
+ },
+ "0xdcefae7a607b3364fadd385ac81764d8cdb2a735": {
+  "new": "0x28E756cd5d255DDC2b0E68f2F932458C7CDdDd3c",
+  "contract": "LiquidStakingXDC",
+  "from": "wave09.json"
+ },
+ "0xde08191777a79e0f15706190a2ab34e46ce5dd2d": {
+  "new": "0xE05592620A0dc9B69c127d2fe283662349BE9AD6",
+  "contract": "BatchDisperse",
+  "from": "wave10.json"
+ },
+ "0xdef19f5bebd8cd31b0c92027b5f23e15dabc52d0": {
+  "new": "0xd173C7d3e5bf4eB7c93056eFc93D644f8F447BB3",
+  "contract": "LeanERC1155",
+  "from": "wave02.json"
+ },
+ "0xdefcc4f9ec2bce9b7918d3c2eb6b0f6ec3418cb6": {
+  "new": "0xC901959F4b12fe5ca285Fdf4fF8E006d002e78CC",
+  "contract": "DeterministicFactory",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe43eb03c40113d71cc1707ba4913056a69efaf19": {
+  "new": "0xbffdC1eB7719338906D2478D8c1028D79D6C026E",
+  "contract": "ERC1967Proxy",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe4785209d30e8ec9e124d3aa0df4b6f901b6f296": {
+  "new": "0xCe35Dcf602cF9a9F673864cC8E63D487CceadF02",
+  "contract": "LaunchToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe557f828abf47165cdb68b9048c281e8003d860c": {
+  "new": "0x94B963171388fE3876BCD6977e391de12693077a",
+  "contract": "Stage4NFTReceiver",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe5fb04c84a0b9429021ff924fd9a3a61ccafd2c6": {
+  "new": "0xB0A2449F30a9205142a9d53EF7805c7218D9fE66",
+  "contract": "AggregatorV3Oracle",
+  "from": "wave06.json"
+ },
+ "0xe680e3fbb1768fed7fc57659916917b812d8c020": {
+  "new": "0x332154955acCfB94dB376731Ba4C9233C1fe36E8",
+  "contract": "X402MeteredTab",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe6b6a846903f61711e1f0dedcf4c5eaa3f86ebb1": {
+  "new": "0x34a8c1fc146bd3F43Eb6Ea7a5ce5F3CA23E6c2a5",
+  "contract": "CounterImplV2",
+  "from": "wave13.json"
+ },
+ "0xe80157ba7fe315da6eb876561096d46a9d5e6b04": {
+  "new": "0xD6283B6903914518404284022B8dF9cfb1E0fDA8",
+  "contract": "UnupgradeableMultisig",
+  "from": "wave14.json"
+ },
+ "0xe8c338e302b269fd68b8a258688168969933f362": {
+  "new": "0x1BfE14d87CB8Cd31086168170aA9cb3F7B426703",
+  "contract": "SingletonHookPool",
+  "from": "2026-12-21 campaign"
+ },
+ "0xe9329c2b0ef4549a5eb67d3a9997f4ff69bb72ae": {
+  "new": "0x62FD13F6B491e676b8D604B30c52d829F0c44Ea1",
+  "contract": "PQTokenLaunchpad",
+  "from": "wave17.json"
+ },
+ "0xe941276d347610e3062782ccc5b41187cf7c5e25": {
+  "new": "0xd8672A733d589283035451469ce7b18D27Ea79c0",
+  "contract": "PUSDStablecoin",
+  "from": "wave09.json"
+ },
+ "0xe980a2fdc0eefc0fca780768383aca2e20674303": {
+  "new": "0x85500e275E537806783ba4450f15760883802Bce",
+  "contract": "X402RevenueSplit",
+  "from": "wave18.json"
+ },
+ "0xe9a5f19e7957758e58925f975baa819b218486b6": {
+  "new": "0xF4b0ceD4C62215B54c73e3180AEe3861089C1726",
+  "contract": "ERC8801And8547Account",
+  "from": "wave14.json"
+ },
+ "0xea1bb09bbbbac66bc300482a8e1278b129bb4b14": {
+  "new": "0x337595f598591b8d7EB90f9EA909b63f0217D5cb",
+  "contract": "PTYTTokenizer",
+  "from": "wave12.json"
+ },
+ "0xebbceaee022d4500a4707ba618706777c7d4044e": {
+  "new": "0x083b8F655C10352c5388392218A0735D1ADF6A81",
+  "contract": "PQPullOracle",
+  "from": "2026-12-21 campaign"
+ },
+ "0xebee0196cf740eefe5700786f8fdca4ccccf9a0b": {
+  "new": "0xbBea8DC32a67EF9d66aD7696285b2fC42097c853",
+  "contract": "BoxV2",
+  "from": "2026-12-21 campaign"
+ },
+ "0xebfb7d402d841e24023643f3fcaa76da1c3c8f78": {
+  "new": "0xC901959F4b12fe5ca285Fdf4fF8E006d002e78CC",
+  "contract": "DeterministicFactory",
+  "from": "wave03.json"
+ },
+ "0xed0775204701ff6c80563397c4c7a40ceafebad5": {
+  "new": "0x1d9e67294DD1B0FedA9eD69638a5a9fFff7498a0",
+  "contract": "QuantumCircuitBreaker",
+  "from": "wave25.json"
+ },
+ "0xefc8ce1e533f0d60387d075cac696be36132a161": {
+  "new": "0xA0d11C52f6777562451DD38ffe4bfc0411573C36",
+  "contract": "CounterImplV1",
+  "from": "wave13.json"
+ },
+ "0xf039c15497b440ba0c1227c4f5e03ba75a6850d5": {
+  "new": "0xFEeDC4300742f9196FBc8FcfDBbf8e2A97CD0243",
+  "contract": "BeaconCloneFactory",
+  "from": "wave13.json"
+ },
+ "0xf0f16bbe3b63d134a2e3a683715bb714a6a77172": {
+  "new": "0x2cDC29aA70f8bBA981f4D2B77C0c6BA94B62983f",
+  "contract": "FullERC1155",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf137c83247841a06f65cbe96b4817bea94be148e": {
+  "new": "0xAe7c8B4Af91dB2946D5B7fd5653353ba17FE4A17",
+  "contract": "PQReversibleVault",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf13fce4818b518384182a8c1a93db7d5163b341c": {
+  "new": "0xF15253fDc35d8fdec1312FA5B4df8fc7F2082cE6",
+  "contract": "PerpClearinghouse",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf141949fa3c7d19bf42f200ad8cbc9ecfd83b190": {
+  "new": "0xd65317A218dE8784aF702cbCea75996260969777",
+  "contract": "FullAMMPair",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf366048a59f14e606eca858de7a3f7269f569fc2": {
+  "new": "0xa0Dfd48Aec6cad9DBecdD788c3BF44B1Cf65AEE5",
+  "contract": "Wave9TargetCounter",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf477ac0c30e7b587059e01bc0f71490578d1944f": {
+  "new": "0xD849F60F727bCC4C90E7b98d4AF0E6E318c72D9b",
+  "contract": "Wave12ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf4c99d94484ec1dfbf88f99b2e045dbf2f037926": {
+  "new": "0x2e1b762B907f9b8dAd2330e3E6fbAE469e386fbb",
+  "contract": "MathFacet",
+  "from": "wave07.json"
+ },
+ "0xf53ce5d43234d0256024c493082b7b5d23792cbb": {
+  "new": "0xCe35Dcf602cF9a9F673864cC8E63D487CceadF02",
+  "contract": "LaunchToken",
+  "from": "wave13.json"
+ },
+ "0xf5fa1d070df9c84f17fe305830d8cceefc981bbf": {
+  "new": "0xE917a388052e5D450cBEC10301C60D5FbF45Ca9c",
+  "contract": "Stage4Token",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0xf64af7f4f84bb096b0928533bfb968c19ca4ee25": {
+  "new": "0xad065eEbEE4BDBDfd379c37c5322ecb847df3B4e",
+  "contract": "IntentToken",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf7504b9e1f38644ea7114184103b3aa12aa296a9": {
+  "new": "0x7A28AE6d8b212E7ad6905A059e167E6D7F4BFfe9",
+  "contract": "PQRfqSwapDesk",
+  "from": "wave27.json"
+ },
+ "0xf7a2e2f2aa9f463d5c88981d58ded8f87fc07245": {
+  "new": "0x15738065AD0814DF05991b84e74BE691e2fcb273",
+  "contract": "MockPUSDC",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf7c6c0d4c4d4c654aa11909936f44fdab58bb8fe": {
+  "new": "0x1409fA91ff4F0bf85467dDc1F8b5a8ae4e97e79C",
+  "contract": "SimpleGovernor",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf8546ffcb75bc4aa6e489fc74531aade1a66e775": {
+  "new": "0x32715d1316f69EAA34891dA4528E66eDfB6a08A2",
+  "contract": "ProtocolImplV1",
+  "from": "wave21.json"
+ },
+ "0xf8854b93009cc6424fd3a48b91c29e04a620e571": {
+  "new": "0xA0d11C52f6777562451DD38ffe4bfc0411573C36",
+  "contract": "CounterImplV1",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf89e84498ac42e893fdf2b691aaae00350e7dc66": {
+  "new": "0xdD503fd22Dd147e52555Ce8789e7668A7514efCF",
+  "contract": "Wave14GaslessToken",
+  "from": "wave14.json"
+ },
+ "0xf8aeee93621c04d9694660a74682ab76e2cff999": {
+  "new": "0x9a3862206dE5Da37962F7FbB45f1aAe38aca8A41",
+  "contract": "PQSession7702Executor",
+  "from": "2026-12-21 campaign"
+ },
+ "0xf95dc55ea3931bb2c95487333188372e40d107dc": {
+  "new": "0x1cE90229EC2A6A832d4169D08B8F59613D33164a",
+  "contract": "PQProtocolGuard",
+  "from": "wave21.json"
+ },
+ "0xf97fd9e6c9df782d6e1b35c136ca7fafb40f017e": {
+  "new": "0x418F2d6f04AbadE01244dB65287C3481ECa06bBC",
+  "contract": "ERC721Holder",
+  "from": "wave02.json"
+ },
+ "0xf9bf35fa468299bc83a4de3183c72d730b377c86": {
+  "new": "0x499A5BD6419A012CeA1a95399259C783BC73CAcb",
+  "contract": "BeaconProxy",
+  "from": "wave13.json"
+ },
+ "0xfa214472244041a168f3b2a94ba429959e71c0e3": {
+  "new": "0x7EC1285A17Fa2Aa3308c51dd9c0838ADDdf409Ce",
+  "contract": "RWAIdentityRegistry",
+  "from": "wave10.json"
+ },
+ "0xfa6c7005d924a6f944e1ed9d372c027a9c0e3c4f": {
+  "new": "0x2062BA8aDFa0eDa0A3e81FfDeC9517e760D14515",
+  "contract": "Stage4NFT",
+  "from": "2026-12-21 campaign"
+ },
+ "0xfacdfe9e21ec154372a9ce6fef25a404c24c972d": {
+  "new": "0x6B614328bbe841ee64aF27C4035274Fd2a3E21c2",
+  "contract": "UpgradeableBeacon",
+  "from": "wave13.json"
+ },
+ "0xfb1c721b61f9e0e88ca2f3774273d3e5690af0a5": {
+  "new": "0xf6a4A404a331f6bd390991A645c1EB164305365c",
+  "contract": "Wave8HardhatBox",
+  "from": "wave08.json"
+ },
+ "0xfb5b6e2009012ded551c36c85a82afe3586b15a2": {
+  "new": "0xe8368baa0F35e83FB84386223606d6aEdDB73921",
+  "contract": "LeanAMMPair",
+  "from": "2026-12-21 campaign"
+ },
+ "0xfc5612dfdc02c230d068fa3818fa82028cd53b31": {
+  "new": "0xf62628938BF6DE9800E57310127D7D58fE066E17",
+  "contract": "ZKPrecompileSuite",
+  "from": "wave15.json"
+ },
+ "0xfc5dc2bade79c6fb4692229689777defafd870f8": {
+  "new": "0xC364F545ec7E56a4DD80658e9357000d85c6418d",
+  "contract": "Wave8ERC20",
+  "from": "2026-12-21 campaign"
+ },
+ "0xfcf177650359caf44f8a63dadf4b052528345981": {
+  "new": "0xE05592620A0dc9B69c127d2fe283662349BE9AD6",
+  "contract": "BatchDisperse",
+  "from": "2026-12-21 campaign"
+ },
+ "0xfde127849003fcfbcf08d1eb1735ecbdd4b40160": {
+  "new": "0x1Fa509e82217902ad44Ee7C34Fc4fD4525822398",
+  "contract": "PQCircuitBreakerERC4626",
+  "from": "wave25.json"
+ },
+ "0xfe116e604de132ed287e900a1901854ddf80a04d": {
+  "new": "0x350Cc1eABC81e6D7D036bc7216B54dE850FEe7FD",
+  "contract": "Stage4PQAccount",
+  "from": "privnet-article6-stage4.json"
+ },
+ "0xfe19042075ef04bf9a764883ddc9b6fba138931f": {
+  "new": "0x5049274C33d3563622f443483D3B66C7Ff926811",
+  "contract": "PQBatchSVGNFT",
+  "from": "wave12.json"
+ },
+ "0xfe1db9cc80a33d110d8ea06383fe4251ee736943": {
+  "new": "0x357D39Bcf4f1E104D99aB765018FE0373DbDB86C",
+  "contract": "PQGuardedToken",
+  "from": "wave21.json"
+ },
+ "0xfe889160bc4631906c3262e1750bd062c937c3c0": {
+  "new": "0x4eC02f473f90Ed70c7D74051d9e3Dc184fD27401",
+  "contract": "DAppPermitConsumer",
+  "from": "2026-12-21 campaign"
+ },
+ "0xfe8bc16c3e3fad6b5a63c4c723a7f60f2ffd8ee7": {
+  "new": "0x5aC047B2Bea6f854c2E3bE69dA0F07BF693d9f52",
+  "contract": "TSCounterBox",
+  "from": "wave11.json"
+ },
+ "0xfe9b33df4186566e3c24de4ac891fa68e62e0f60": {
+  "new": "0x9972Ccf4dFAe70C82Cad970c616F77e3a5241e08",
+  "contract": "KeylessPQVault",
+  "from": "wave17.json"
+ },
+ "0xff17861f598ed9bc566e20d2b62af7dc3f776e74": {
+  "new": "0x7EC1285A17Fa2Aa3308c51dd9c0838ADDdf409Ce",
+  "contract": "RWAIdentityRegistry",
+  "from": "2026-12-21 campaign"
+ },
+ "0xff99af4186be6e021d8be53f7323bb74cdde9134": {
+  "new": "0xB7E6B326A350F551c2fF1D58Ba360b01B1873819",
+  "contract": "CurveAMM",
+  "from": "wave13.json"
+ }
+}

@@ -73,10 +73,10 @@ def pad_u256(v):
 def pad_b32(h):
     return h.lower().replace("0x", "").rjust(64, "0")
 
-CONTRACTS = {'PQStealthAnnouncer': '0x878eFc98447d16F687c81E424E43E3C5AB2517f7',
- 'PQStealthMetaRegistry': '0x153C61640d5a8Ef7e7525Fd10d1409864543485d',
- 'PQStealthVaultFactory': '0x7949C0867B13F287B1ceb4e7f96cC31C7D98D1fA',
- 'W30USD': '0x2fe6aF5c672376C3569fC1ad2d00c42E21A7Ed30'}
+CONTRACTS = {'PQStealthAnnouncer': '0xdA83C6e8dF521b6A4c48cc1a5636Fa5a02B1B13F',
+ 'PQStealthMetaRegistry': '0x168853857f68c86CDFbeD80A7a67b116DF6a0Eaa',
+ 'PQStealthVaultFactory': '0x328979892aB35D231B39305fc016706B4aB4B61e',
+ 'W30USD': '0x29Dde5314517d4706A071308cd4b4F2BAaDEb60e'}
 META = {'chainId': 5051,
  'clientVersion': 'xone/v05-rpc-0/v0.2.21-e43e5b7b-20122026/linux-x86_64/rustc1.100.1',
  'date': '2026-12-21',
@@ -100,19 +100,19 @@ VAULTS = {'vault1_mldsa_erc20': {'address': '0xCeE321d7F94Fd1F17412AE313dce6371b
                       'pubkeyHash': '0x5aa96532a42e87e9862c60487594e13bc1ceccea349818652e806e1b3f00c927',
                       'salt': '0xe843f72c636340479b8837da60b438f165fadc48e9a8342cfe07c2c85eaa1a1f',
                       'schemeId': 277}}
-CREATES = [{'address': '0x2fe6aF5c672376C3569fC1ad2d00c42E21A7Ed30',
+CREATES = [{'address': '0x29Dde5314517d4706A071308cd4b4F2BAaDEb60e',
   'block': 19045,
   'name': 'W30USD',
   'runtimeBytes': 1426},
- {'address': '0x153C61640d5a8Ef7e7525Fd10d1409864543485d',
+ {'address': '0x168853857f68c86CDFbeD80A7a67b116DF6a0Eaa',
   'block': 19046,
   'name': 'PQStealthMetaRegistry',
   'runtimeBytes': 2173},
- {'address': '0x878eFc98447d16F687c81E424E43E3C5AB2517f7',
+ {'address': '0xdA83C6e8dF521b6A4c48cc1a5636Fa5a02B1B13F',
   'block': 19047,
   'name': 'PQStealthAnnouncer',
   'runtimeBytes': 1224},
- {'address': '0x7949C0867B13F287B1ceb4e7f96cC31C7D98D1fA',
+ {'address': '0x328979892aB35D231B39305fc016706B4aB4B61e',
   'block': 19049,
   'name': 'PQStealthVaultFactory',
   'runtimeBytes': 4338},

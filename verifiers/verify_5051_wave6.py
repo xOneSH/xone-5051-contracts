@@ -114,13 +114,13 @@ def main():
 
     # 3. Wave 6 Deployments (7 contracts)
     deploys = [
-        ("ArbPool", "0x00d37B0eE46E68fEA0E18A832FF6680189B1acab", 2620, "0xfea079ea686ff95968eb471c714d540beb851f53a127a8c26e764d328575089b", 21825, 4261836),
-        ("FlashArbExecutor", "0x3F9fa8fa86239346ADdEEA7402c07bCE5427758F", 3365, "0x54e4f4fbcca2005bc21df3ca02ab7e369e317d65e235e75b06b22ad5588894dd", 21826, 5413767),
-        ("VulnerableVault", "0x53F1b0Af57F1Ef1D177e066F1a4Dcbd91B499e14", 645, "0xff723ccdcb8ad91dcc6cf936773623c641bd83748e36433b1e9b1e231e4c7a89", 21832, 1205346),
-        ("TransientGuardedVault", "0x33E377b8638882400Ad11D91f1BE0910e394cE6a", 1815, "0x9592f7a54e95fb4a2300f8e352ae428732217acc015eeb7d68a8e1536577c351", 21833, 3014582),
-        ("ReentrancyAttacker", "0x751F6F07804cE21dB2c43d5E1Fd7b6D6f2F59dd6", 1149, "0xc7980bab1c343c50df2cd5e5ed0c69eb0243a8184f40e0f5d87281d8ad5634b6", 21834, 1983905),
-        ("AggregatorV3Oracle", "0xe5Fb04c84a0b9429021fF924Fd9A3a61CcaFd2C6", 1507, "0x7fdf21176aaa805851bb40bd8195d9b556fa815b7aabef7f7f30c62a98d42ca4", 21844, 3214853),
-        ("SimpleTWAPOracle", "0x4cFeAfD2B094B079B2448c004FdB3bc0F4f69381", 1356, "0x1e8d000d1bd8da3bce6016f090bec02bd1d659609bac587527a376c81de3e169", 21845, 2662121),
+        ("ArbPool", "0xC94Bf037120a0273Fd2bA59DaB523f34A5530FaC", 2620, "0xfea079ea686ff95968eb471c714d540beb851f53a127a8c26e764d328575089b", 21825, 4261836),
+        ("FlashArbExecutor", "0xd0da4ffE4588D80E58632366c87649629C1293dC", 3365, "0x54e4f4fbcca2005bc21df3ca02ab7e369e317d65e235e75b06b22ad5588894dd", 21826, 5413767),
+        ("VulnerableVault", "0x6f307d0f702B79936501AD7276fb22327379828a", 645, "0xff723ccdcb8ad91dcc6cf936773623c641bd83748e36433b1e9b1e231e4c7a89", 21832, 1205346),
+        ("TransientGuardedVault", "0xE2CAedf4c5F975aEe0DFc62702145662B6b4F945", 1815, "0x9592f7a54e95fb4a2300f8e352ae428732217acc015eeb7d68a8e1536577c351", 21833, 3014582),
+        ("ReentrancyAttacker", "0x36d18744dED1EAaeCb619008386B3047dbdF4aA4", 1149, "0xc7980bab1c343c50df2cd5e5ed0c69eb0243a8184f40e0f5d87281d8ad5634b6", 21834, 1983905),
+        ("AggregatorV3Oracle", "0xB0A2449F30a9205142a9d53EF7805c7218D9fE66", 1507, "0x7fdf21176aaa805851bb40bd8195d9b556fa815b7aabef7f7f30c62a98d42ca4", 21844, 3214853),
+        ("SimpleTWAPOracle", "0x1887f036e7b249B5e1741b40E9529557a9827073", 1356, "0x1e8d000d1bd8da3bce6016f090bec02bd1d659609bac587527a376c81de3e169", 21845, 2662121),
     ]
     for name, addr, rbytes, txh, blk, gused in deploys:
         code = rpc("eth_getCode", [addr, "latest"]).get("result", "0x")
@@ -130,9 +130,9 @@ def main():
               rc.get("status") == "0x1" and int(rc.get("blockNumber", "0x0"), 16) == blk and int(rc.get("gasUsed", "0x0"), 16) == gused)
 
     # 4. Cross-Contract Flash-Loan Arbitrage Composability
-    XFA = "0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675"
-    ARB_EXEC = "0x3F9fa8fa86239346ADdEEA7402c07bCE5427758F"
-    FLASH_LENDER = "0xcfD22b67ac61C9764C7b8b8342B51525Bf80E784"
+    XFA = "0x0a22Ad322334AeAeD237980C7950DFFC1126578c"
+    ARB_EXEC = "0xd0da4ffE4588D80E58632366c87649629C1293dC"
+    FLASH_LENDER = "0x7de21d90bc48F815b4Cb777ddd5ecC294716bffc"
     arb_tx = "0xd16064eae236a0be7a3c5f88b9d704a7837a2521659d2c6b24a588a820dbb690"
     rc_arb = rpc("eth_getTransactionReceipt", [arb_tx]).get("result", {})
     check("FlashArb atomic tx status=0x1 blk=21831 gas=541898 logs=13",
@@ -152,9 +152,9 @@ def main():
         check("FlashArb callTracer succeeds or aged out of pruned window", tr_arb.get("error", {}).get("code") == -32000)
 
     # 5. EIP-1153 TSTORE/TLOAD ReentrancyGuard & EIP-5656 MCOPY
-    VULN = "0x53F1b0Af57F1Ef1D177e066F1a4Dcbd91B499e14"
-    GUARD = "0x33E377b8638882400Ad11D91f1BE0910e394cE6a"
-    ATK = "0x751F6F07804cE21dB2c43d5E1Fd7b6D6f2F59dd6"
+    VULN = "0x6f307d0f702B79936501AD7276fb22327379828a"
+    GUARD = "0xE2CAedf4c5F975aEe0DFc62702145662B6b4F945"
+    ATK = "0x36d18744dED1EAaeCb619008386B3047dbdF4aA4"
 
     for label, txh, exp_status, exp_blk in [
         ("VulnerableVault deposit", "0xb4d4fa2280059eedf9add68d50caab38df08290d6f7e3f34eb0cfaf169349667", "0x1", 21835),
@@ -184,8 +184,8 @@ def main():
         check("TransientGuardedVault callTracer succeeds or aged out", tr_rev.get("error", {}).get("code") == -32000)
 
     # 6. Chainlink AggregatorV3Interface + SimpleTWAPOracle
-    AGG = "0xe5Fb04c84a0b9429021fF924Fd9A3a61CcaFd2C6"
-    TWAP = "0x4cFeAfD2B094B079B2448c004FdB3bc0F4f69381"
+    AGG = "0xB0A2449F30a9205142a9d53EF7805c7218D9fE66"
+    TWAP = "0x1887f036e7b249B5e1741b40E9529557a9827073"
 
     # Standard Chainlink AggregatorV3Interface selectors:
     # decimals() = 0x313ce567, description() = 0x7284e416, version() = 0x54fd4d50

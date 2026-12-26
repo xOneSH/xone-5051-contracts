@@ -6,6 +6,10 @@ Every address below was re-checked against the live RPC while this registry was 
 
 Machine-readable manifests with the full run records (interactions, receipts, gas figures) are in [`deployments/`](deployments/).
 
+## Live after the 5051 re-genesis (2026-12-23)
+
+The 5051 chain was re-genesised on 2026-12-23. The contracts were deployed again on 2026-12-26 from a post-quantum frame account through the CREATE2 deployer. Addresses, salts, transactions and blocks: [`deployments/redeploy-5051-20261226.json`](deployments/redeploy-5051-20261226.json). Modified sources and notes: [`redeploy/README.md`](redeploy/README.md). The sections below are earlier chains.
+
 ## Live after the 5051 reset (2026-12-21)
 
 The 5051 devnet was reset on 2026-12-20 (new genesis `0x71de95836cf737a797ee11a96001a81140b74b4956ea12ce563c10505117fe8a`). Every contract below was redeployed and exercised live on 2026-12-21 (blocks 9223 to 11459, proof-pass head 11462). **The addresses and deploy transaction hashes in the sections further down this file, and the addresses pinned in `verifiers/`, are the pre-reset deployment and no longer exist on 5051.** They are kept as the historical record and are not linked to the explorer. Source: [`deployments/reset-20261221-manifest.json`](deployments/reset-20261221-manifest.json) (sanitized campaign manifest).

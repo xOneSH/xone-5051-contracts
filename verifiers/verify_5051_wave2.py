@@ -40,12 +40,12 @@ check("Gas price readable (fee cap raised to --rpc.txfeecap 50 on 2026-12-19)", 
 
 # 2. All 6 deployed contracts have live non-empty runtime bytecode
 CONTRACTS = {
-    "LeanERC20": "0x3a9e3dd122bb553f12d2e4a702d3e79ff800e128",
-    "LeanWXDC": "0x99cc9432eaedd13a9077f0e784e06ed16d501957",
-    "LeanERC721": "0x6c8d0c64af3ee7297dfedfce02926d212aee9590",
-    "LeanERC1155": "0xdef19f5bebd8cd31b0c92027b5f23e15dabc52d0",
-    "LeanMulticall3": "0x6ef699b338aac54e8ee2b5fd4732eb0afdcd7dd1",
-    "LeanPQVerifier": "0x65fdb557519fac9ae6989e8b798856c984a47a9c",
+    "LeanERC20": "0x0beD4b989202D9Cc93bA206D74758160C3756722",
+    "LeanWXDC": "0xb8AAb7aAD9Adeb5641511551379E2E2A08b329CB",
+    "LeanERC721": "0x2F4f19398c16332C793175C8B1EA072a8561D3A5",
+    "LeanERC1155": "0xd173C7d3e5bf4eB7c93056eFc93D644f8F447BB3",
+    "LeanMulticall3": "0x2F5E50251e520799eED3DE05477ab55519A1c0AC",
+    "LeanPQVerifier": "0x0Bfe0C71A9D5DE4baF7741de8681bdC82D53aeaC",
 }
 for name, addr in CONTRACTS.items():
     code = rpc("eth_getCode", [addr, "latest"])
@@ -109,16 +109,16 @@ def logs_of(addr, frm):
     return out
 
 FULL = {
-    "FullERC20-A": ("0xcf7ca02f5cd8d0a4e1d4e547a936a9532134e675", 2803, "0xc6f5c2bc779f2a4e873a17660436da96df60ec8ac769c2701333e91149c6a321"),
+    "FullERC20-A": ("0x0a22Ad322334AeAeD237980C7950DFFC1126578c", 2803, "0xc6f5c2bc779f2a4e873a17660436da96df60ec8ac769c2701333e91149c6a321"),
     "FullERC20-B": ("0x654cda34b7db616eb1ffc10290a9a78790d87f58", 2803, "0x58d0a02423c7d9df475adcc55e48ab28241aceaaa00400cb075848e18e803932"),
-    "FullAMMPair": ("0xce69a7b82203d4d8120bad1390b133f193a0b238", 5915, "0x2d5caa0e3715e70e193fdea02eb31edd4627cfa55cef2478a38785468b2ddca4"),
-    "FullERC721": ("0x61ecdce2eb34a37f1a07806f078fde32cf251ed3", 4364, "0x967c1a24961ae2bfd817431dbbbe43383b18bb514ddf2a20caa9ae6caa460930"),
-    "ERC721Holder": ("0xf97fd9e6c9df782d6e1b35c136ca7fafb40f017e", 392, "0x2c721f3dc6ad6b375293c4b9cbdbddceabfad59b84d9c04ff8aed0c98ffc97bb"),
-    "MultisigWallet": ("0xcbd972062f2ce57b6637fd16264a70a909c645da", 3621, "0x3e49f95a536bc5549510494432c59843e5683da099a150d6e1eefd1360c82fee"),
-    "SimpleGovernor": ("0xcb8dacd46ebfa35d9a5e5fdaab00db4315ce0c7e", 3594, "0x07405a55b00f3970bd839ee26b9aadae0740c0913672bd93139c91b67d7165c5"),
-    "GovernorTarget": ("0x0d9d2cd241113514fbf96287289de796daeb9451", 1206, "0x0c7c88f54fffdbaf5a886c73046af5b415aff5369e70244a68537d9415e0d117"),
-    "PQSmartAccount": ("0x0737f0968cd342b21f3cefc9cd3bc5a64eeda18f", 2242, "0x7ca7b3e8c817127cfddbddc32469c1c0744c71360e37e1678a634fed85ce00c5"),
-    "SimplePermit2": ("0x58d0abb718a1ca0238d9a5c0f3a85d4f7e2945f2", 1581, "0xa5d667528d2a81ff1de8fa22f7e03ad809d4100fcb8782686dd65b0f4c658e9a"),
+    "FullAMMPair": ("0xd65317A218dE8784aF702cbCea75996260969777", 5915, "0x2d5caa0e3715e70e193fdea02eb31edd4627cfa55cef2478a38785468b2ddca4"),
+    "FullERC721": ("0xc193BdA7a0bb8eB2c6C54d154f0429dDe8Fad2EF", 4364, "0x967c1a24961ae2bfd817431dbbbe43383b18bb514ddf2a20caa9ae6caa460930"),
+    "ERC721Holder": ("0x418F2d6f04AbadE01244dB65287C3481ECa06bBC", 392, "0x2c721f3dc6ad6b375293c4b9cbdbddceabfad59b84d9c04ff8aed0c98ffc97bb"),
+    "MultisigWallet": ("0xE98C61d7B23Cd0Baf225C99F56e088415f4e5BB3", 3621, "0x3e49f95a536bc5549510494432c59843e5683da099a150d6e1eefd1360c82fee"),
+    "SimpleGovernor": ("0x1409fA91ff4F0bf85467dDc1F8b5a8ae4e97e79C", 3594, "0x07405a55b00f3970bd839ee26b9aadae0740c0913672bd93139c91b67d7165c5"),
+    "GovernorTarget": ("0xd0bebbBA7Ab0659B16c2071768e78Dc65f171245", 1206, "0x0c7c88f54fffdbaf5a886c73046af5b415aff5369e70244a68537d9415e0d117"),
+    "PQSmartAccount": ("0xaeEBb44A66a064026768116D24101529041dadF2", 2242, "0x7ca7b3e8c817127cfddbddc32469c1c0744c71360e37e1678a634fed85ce00c5"),
+    "SimplePermit2": ("0x25d3d3Dd95a3b39EA7f716541Bbc714F1f601448", 1581, "0xa5d667528d2a81ff1de8fa22f7e03ad809d4100fcb8782686dd65b0f4c658e9a"),
 }
 for name, (addr, size, dh) in FULL.items():
     code = rpc("eth_getCode", [addr, "latest"])
